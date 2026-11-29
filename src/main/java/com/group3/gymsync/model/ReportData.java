@@ -22,33 +22,35 @@ public class ReportData {
 
         int activeCount = 0;
         int expiredCount = 0;
-        double totalExpectedFees = 0.0;
+        long totalExpectedFees = 0;
 
         if (memberships != null) {
             for (Membership m : memberships) {
-                if (m.checkExpiration() || "Expired".equalsIgnoreCase(m.getStatus())) {
+                if (m.checkExpiration() || Membership.STATUS_EXPIRED.equalsIgnoreCase(m.getStatus())) {
                     expiredCount++;
-                } else {
+                } else if (Membership.STATUS_ACTIVE.equalsIgnoreCase(m.getStatus())) {
                     activeCount++;
                 }
-                totalExpectedFees += (m.getActualFee() != null ? m.getActualFee() : m.calculateFee());
+                totalExpectedFees += m.getTotalFee();
             }
         }
         this.activeMemberships = activeCount;
         this.expiredMemberships = expiredCount;
-        this.dailyAttendance = attendances != null ? attendances.size() : 0;
+        this.dailyAttendance = attendances != null ? (int) attendances.stream()
+                .filter(a -> Attendance.ACCESS_GRANTED.equalsIgnoreCase(a.getAccessResult()))
+                .count() : 0;
 
-        double paidSum = 0.0;
+        long paidSum = 0;
         if (payments != null) {
             for (Payment p : payments) {
-                if ("Paid".equalsIgnoreCase(p.getPaymentStatus()) || "Partial".equalsIgnoreCase(p.getPaymentStatus())) {
-                    paidSum += (p.getAmount() != null ? p.getAmount() : 0.0);
+                if (Payment.STATUS_PAID.equalsIgnoreCase(p.getStatus())) {
+                    paidSum += p.getAmount();
                 }
             }
         }
 
         this.totalPayments = BigDecimal.valueOf(paidSum);
-        double balance = Math.max(0.0, totalExpectedFees - paidSum);
+        long balance = Math.max(0L, totalExpectedFees - paidSum);
         this.outstandingBalance = BigDecimal.valueOf(balance);
     }
 

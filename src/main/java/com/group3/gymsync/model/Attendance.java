@@ -4,60 +4,69 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Attendance {
+    public static final String ACCESS_GRANTED = "Granted";
+    public static final String ACCESS_DENIED = "Denied";
+
+    private static final DateTimeFormatter TIMESTAMP_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
     private int attendanceId;
     private int memberId;
-    private int adminId;
-    private String checkInTime;
-    private String status;
-    private String remarks;
+    private Integer membershipId;
+    private String checkIn;
+    private String checkOut;
+    private String accessResult;
+    private String denialReason;
 
     public Attendance() {
     }
 
-    public Attendance(int attendanceId, int memberId, int adminId, String checkInTime, String status, String remarks) {
+    public Attendance(int attendanceId, int memberId, Integer membershipId, String checkIn,
+                      String checkOut, String accessResult, String denialReason) {
         this.attendanceId = attendanceId;
         this.memberId = memberId;
-        this.adminId = adminId;
-        this.checkInTime = checkInTime;
-        this.status = status;
-        this.remarks = remarks;
+        this.membershipId = membershipId;
+        this.checkIn = checkIn;
+        this.checkOut = checkOut;
+        setAccessResult(accessResult);
+        this.denialReason = denialReason;
     }
 
-    public void recordCheckIn() {
-        if (this.checkInTime == null || this.checkInTime.isBlank()) {
-            this.checkInTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+    public boolean evaluateMembership(Membership membership) {
+        if (this.checkIn == null || this.checkIn.isBlank()) {
+            this.checkIn = LocalDateTime.now().format(TIMESTAMP_FORMAT);
         }
-        this.status = "Checked In";
-    }
-
-    public boolean validateMembership(Membership membership) {
         if (membership == null) {
-            this.status = "Invalid Membership";
-            this.remarks = "No active membership found.";
+            this.membershipId = null;
+            this.accessResult = ACCESS_DENIED;
+            this.denialReason = "No active membership found.";
             return false;
         }
-        boolean isExpired = membership.checkExpiration();
-        boolean isActiveStatus = "Active".equalsIgnoreCase(membership.getMembershipStatus());
-        if (!isExpired && isActiveStatus) {
-            this.status = "Valid";
+        this.membershipId = membership.getMembershipId();
+        boolean expired = membership.checkExpiration();
+        if (!expired && Membership.STATUS_ACTIVE.equals(membership.getStatus())) {
+            this.accessResult = ACCESS_GRANTED;
+            this.denialReason = null;
             return true;
         }
-        this.status = "Denied";
-        this.remarks = "Membership is expired or inactive.";
+        this.accessResult = ACCESS_DENIED;
+        this.denialReason = "Membership is " + membership.getStatus() + ".";
         return false;
     }
 
-    public boolean validateMembership() {
-        return "Valid".equalsIgnoreCase(this.status) || "Checked In".equalsIgnoreCase(this.status);
+    public void recordCheckOut() {
+        if (this.checkOut == null || this.checkOut.isBlank()) {
+            this.checkOut = LocalDateTime.now().format(TIMESTAMP_FORMAT);
+        }
     }
 
     public String getAttendanceDetails() {
         return "Attendance ID: " + attendanceId +
                " | Member ID: " + memberId +
-               " | Admin ID: " + adminId +
-               " | Time: " + checkInTime +
-               " | Status: " + status +
-               " | Remarks: " + (remarks != null ? remarks : "None");
+               " | Membership ID: " + membershipId +
+               " | Check-in: " + checkIn +
+               " | Check-out: " + (checkOut != null ? checkOut : "N/A") +
+               " | Result: " + accessResult +
+               (denialReason != null ? " | Denial Reason: " + denialReason : "");
     }
 
     public int getAttendanceId() {
@@ -76,35 +85,46 @@ public class Attendance {
         this.memberId = memberId;
     }
 
-    public int getAdminId() {
-        return adminId;
+    public Integer getMembershipId() {
+        return membershipId;
     }
 
-    public void setAdminId(int adminId) {
-        this.adminId = adminId;
+    public void setMembershipId(Integer membershipId) {
+        this.membershipId = membershipId;
     }
 
-    public String getCheckInTime() {
-        return checkInTime;
+    public String getCheckIn() {
+        return checkIn;
     }
 
-    public void setCheckInTime(String checkInTime) {
-        this.checkInTime = checkInTime;
+    public void setCheckIn(String checkIn) {
+        this.checkIn = checkIn;
     }
 
-    public String getStatus() {
-        return status;
+    public String getCheckOut() {
+        return checkOut;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setCheckOut(String checkOut) {
+        this.checkOut = checkOut;
     }
 
-    public String getRemarks() {
-        return remarks;
+    public String getAccessResult() {
+        return accessResult;
     }
 
-    public void setRemarks(String remarks) {
-        this.remarks = remarks;
+    public void setAccessResult(String accessResult) {
+        if (!ACCESS_GRANTED.equals(accessResult) && !ACCESS_DENIED.equals(accessResult)) {
+            throw new IllegalArgumentException("Access result must be 'Granted' or 'Denied'.");
+        }
+        this.accessResult = accessResult;
+    }
+
+    public String getDenialReason() {
+        return denialReason;
+    }
+
+    public void setDenialReason(String denialReason) {
+        this.denialReason = denialReason;
     }
 }

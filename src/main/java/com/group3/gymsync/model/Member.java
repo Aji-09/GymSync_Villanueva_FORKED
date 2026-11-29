@@ -1,55 +1,45 @@
 package com.group3.gymsync.model;
 
 public class Member {
+    public static final String STATUS_ACTIVE = "Active";
+    public static final String STATUS_INACTIVE = "Inactive";
+
     private int memberId;
-    private String firstName;
-    private String lastName;
+    private String memberCode;
+    private String fullName;
     private String contactNumber;
     private String email;
-    private String address;
     private String dateRegistered;
     private String status;
 
     public Member() {
-        this.status = "Active";
+        this.status = STATUS_ACTIVE;
     }
 
-    public Member(int memberId, String firstName, String lastName, String contactNumber,
-                  String email, String address, String dateRegistered, String status) {
+    public Member(int memberId, String memberCode, String fullName, String contactNumber,
+                  String email, String dateRegistered, String status) {
         this.memberId = memberId;
-        this.firstName = firstName;
-        this.lastName = lastName;
+        this.memberCode = memberCode;
+        this.fullName = fullName;
         this.contactNumber = contactNumber;
         this.email = email;
-        this.address = address;
         this.dateRegistered = dateRegistered;
-        this.status = status != null ? status : "Active";
+        setStatus(status != null ? status : STATUS_ACTIVE);
     }
 
-    public String getFullName() {
-        String first = firstName != null ? firstName.trim() : "";
-        String last = lastName != null ? lastName.trim() : "";
-        return (first + " " + last).trim();
-    }
-
-    public void updateProfile(String firstName, String lastName, String contactNumber, String email, String address) {
-        if (firstName == null || firstName.isBlank() || lastName == null || lastName.isBlank()) {
-            throw new IllegalArgumentException("First name and last name are required.");
+    public void updateProfile(String fullName, String contactNumber, String email) {
+        if (fullName == null || fullName.isBlank()) {
+            throw new IllegalArgumentException("Full name is required.");
         }
-        this.firstName = firstName.trim();
-        this.lastName = lastName.trim();
+        this.fullName = fullName.trim();
         this.contactNumber = contactNumber;
         this.email = email;
-        this.address = address;
-    }
-
-    public void updateProfile() {
-        // Hook for GUI/controller-driven profile updates after setters are invoked
     }
 
     public String getMemberDetails() {
         return "Member ID: " + memberId +
-               " | Name: " + getFullName() +
+               " | Code: " + memberCode +
+               " | Name: " + fullName +
                " | Contact: " + contactNumber +
                " | Email: " + email +
                " | Status: " + status;
@@ -63,20 +53,20 @@ public class Member {
         this.memberId = memberId;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getMemberCode() {
+        return memberCode;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setMemberCode(String memberCode) {
+        this.memberCode = memberCode;
     }
 
-    public String getLastName() {
-        return lastName;
+    public String getFullName() {
+        return fullName;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
     public String getContactNumber() {
@@ -95,14 +85,6 @@ public class Member {
         this.email = email;
     }
 
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
     public String getDateRegistered() {
         return dateRegistered;
     }
@@ -116,6 +98,9 @@ public class Member {
     }
 
     public void setStatus(String status) {
+        if (!STATUS_ACTIVE.equals(status) && !STATUS_INACTIVE.equals(status)) {
+            throw new IllegalArgumentException("Status must be 'Active' or 'Inactive'.");
+        }
         this.status = status;
     }
 }

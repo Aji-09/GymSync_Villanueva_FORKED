@@ -1,4 +1,4 @@
-package com.group3.gymsync.database;
+package com.group3.gymsync.config;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public final class DatabaseInitializer {
-    private static final String SCHEMA_RESOURCE = "/gymsync_db.sql";
+    private static final String SCHEMA_RESOURCE = "/database/schema.sql";
 
     private DatabaseInitializer() {
     }
@@ -40,7 +40,7 @@ public final class DatabaseInitializer {
             throw new SQLException("Unable to read the database schema resource.", e);
         }
 
-        Path schemaPath = Path.of("database", "gymsync_db.sql");
+        Path schemaPath = Path.of("src", "main", "resources", "database", "schema.sql");
         try {
             return Files.readString(schemaPath, StandardCharsets.UTF_8);
         } catch (IOException e) {

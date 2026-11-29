@@ -1,0 +1,82 @@
+package com.group3.gymsync.controller;
+
+import com.group3.gymsync.config.AppContext;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextInputControl;
+
+import java.util.Objects;
+
+/**
+ * Base class for JavaFX controllers providing shared {@link AppContext} access,
+ * view navigation, and null-safe FXML UI helper methods.
+ */
+public abstract class BaseController {
+    protected final AppContext appContext;
+    protected ViewNavigator navigator;
+
+    protected BaseController(AppContext appContext) {
+        this.appContext = Objects.requireNonNull(appContext, "appContext");
+    }
+
+    public AppContext getAppContext() {
+        return appContext;
+    }
+
+    public void setNavigator(ViewNavigator navigator) {
+        this.navigator = navigator;
+    }
+
+    protected void navigate(ViewRoute route) {
+        if (navigator != null && route != null) {
+            navigator.navigateTo(route);
+        }
+    }
+
+    protected static String readText(TextInputControl control) {
+        return control != null && control.getText() != null ? control.getText().trim() : "";
+    }
+
+    protected static void setText(TextInputControl control, String value) {
+        if (control != null) {
+            control.setText(value != null ? value : "");
+        }
+    }
+
+    protected static void setLabel(Label label, String text) {
+        if (label != null) {
+            label.setText(text != null ? text : "");
+        }
+    }
+
+    protected static void showError(Label feedbackLabel, Exception error) {
+        if (feedbackLabel != null) {
+            feedbackLabel.setStyle("-fx-text-fill: #c62828;");
+            feedbackLabel.setText(error.getMessage() != null ? error.getMessage() : "An unexpected error occurred.");
+        }
+    }
+
+    protected static void showInfo(Label feedbackLabel, String message) {
+        if (feedbackLabel != null) {
+            feedbackLabel.setStyle("-fx-text-fill: #2e7d32;");
+            feedbackLabel.setText(message != null ? message : "");
+        }
+    }
+
+    protected static int parseRequiredInt(String text, String fieldName) {
+        if (text == null || text.isBlank()) {
+            throw new IllegalArgumentException(fieldName + " is required.");
+        }
+        try {
+            return Integer.parseInt(text.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(fieldName + " must be a whole number.", e);
+        }
+    }
+
+    protected static int parseOptionalIntOrZero(String text, String fieldName) {
+        if (text == null || text.isBlank()) {
+            return 0;
+        }
+        return parseRequiredInt(text, fieldName);
+    }
+}
