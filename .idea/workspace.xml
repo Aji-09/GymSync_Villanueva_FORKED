@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="201befdc-fa41-45fd-8c69-296180c8fb02" name="Changes" comment="project setup replaced" />
+    <list default="true" id="201befdc-fa41-45fd-8c69-296180c8fb02" name="Changes" comment="Merge branch 'main' of https://github.com/kyleee-m/GymSync into origin&#10;&#10;# Conflicts:&#10;#&#9;pom.xml">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/MemberDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/MemberDAO.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -32,27 +35,27 @@
     </option>
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="replace-all" />
+        <entry key="$PROJECT_DIR$" value="main" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="UPDATE_TYPE" value="REBASE" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "Aji-09"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Aji-09&quot;
   }
-}]]></component>
+}</component>
   <component name="GithubDefaultAccount">
     <option name="defaultAccountId" value="f706aa07-31af-497a-83f5-75eea0de07b6" />
   </component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Aji-09/GymSync_Villanueva_FORKED",
-    "accountId": "f706aa07-31af-497a-83f5-75eea0de07b6"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Aji-09/GymSync_Villanueva_FORKED&quot;,
+    &quot;accountId&quot;: &quot;f706aa07-31af-497a-83f5-75eea0de07b6&quot;
   }
-}]]></component>
+}</component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -62,92 +65,96 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="5.793320930469829E-8" />
-      <entry key="MS500" value="0.10377885323537982" />
-      <entry key="S2" value="2.9838892341905243" />
-      <entry key="S5" value="6.744377050850192" />
-      <entry key="S10" value="9.968391564611032" />
-      <entry key="S30" value="15.588453340019266" />
-      <entry key="S60" value="19.35750701436154" />
-      <entry key="M2" value="30.631240552334315" />
-      <entry key="M5" value="77.0551041997278" />
-      <entry key="M10" value="143.79347007279569" />
-      <entry key="M15" value="196.93071368726692" />
-      <entry key="M30" value="301.5812153913948" />
-      <entry key="H1" value="395.8873454066757" />
-      <entry key="H2" value="461.6140994600945" />
-      <entry key="H4" value="500.7840851883923" />
-      <entry key="D1" value="537.2494911198569" />
-      <entry key="W1" value="543.8830175578569" />
+      <entry key="MS100" value="1.727179212418131" />
+      <entry key="MS500" value="2.606151900291887" />
+      <entry key="S2" value="4.009960118494231" />
+      <entry key="S5" value="5.6477724390376896" />
+      <entry key="S10" value="6.632576899126306" />
+      <entry key="S30" value="7.509012769541202" />
+      <entry key="S60" value="8.384653083873571" />
+      <entry key="M2" value="12.160016407136942" />
+      <entry key="M5" value="27.99238569267461" />
+      <entry key="M10" value="66.21574356280138" />
+      <entry key="M15" value="112.6642514288369" />
+      <entry key="M30" value="245.96022402813355" />
+      <entry key="H1" value="414.06379568122117" />
+      <entry key="H2" value="558.2468950065853" />
+      <entry key="H4" value="654.7044930236106" />
+      <entry key="D1" value="751.5445688861923" />
+      <entry key="W1" value="769.8890627151399" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000018414" />
-      <entry key="S30" value="1.0001293069534327" />
-      <entry key="S60" value="1.01368653296891" />
-      <entry key="M2" value="1.1636335341929678" />
-      <entry key="M5" value="2.024333779710832" />
-      <entry key="M10" value="3.4620196419288742" />
-      <entry key="M15" value="4.606205207426785" />
-      <entry key="M30" value="6.8985646388314175" />
-      <entry key="H1" value="9.116018437637534" />
-      <entry key="H2" value="10.769859909306758" />
-      <entry key="H4" value="11.7991635164387" />
-      <entry key="D1" value="12.786547799316457" />
-      <entry key="W1" value="12.969160680715321" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.306621552175907E-309" />
+      <entry key="S5" value="3.509057932603401E-124" />
+      <entry key="S10" value="1.873247963459031E-62" />
+      <entry key="S30" value="2.6558283694889887E-21" />
+      <entry key="S60" value="5.1634355057748704E-11" />
+      <entry key="M2" value="7.543730025409493E-6" />
+      <entry key="M5" value="0.013826540373159125" />
+      <entry key="M10" value="0.26681337559880025" />
+      <entry key="M15" value="0.831592410452466" />
+      <entry key="M30" value="2.9960871360918855" />
+      <entry key="H1" value="6.207559315378778" />
+      <entry key="H2" value="9.21192704118871" />
+      <entry key="H4" value="11.320905869149946" />
+      <entry key="D1" value="13.507035843267643" />
+      <entry key="W1" value="13.928336178125432" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.5186197751276992E-5" />
-      <entry key="MS500" value="0.22169503882133926" />
-      <entry key="S2" value="3.5508787118619467" />
-      <entry key="S5" value="7.5287762327807695" />
-      <entry key="S10" value="10.84165398697963" />
-      <entry key="S30" value="16.53421914234636" />
-      <entry key="S60" value="20.340489754515684" />
-      <entry key="M2" value="31.775346648390748" />
-      <entry key="M5" value="79.06419332800718" />
-      <entry key="M10" value="147.24070391952066" />
-      <entry key="M15" value="201.52156211256462" />
-      <entry key="M30" value="308.46384096938334" />
-      <entry key="H1" value="404.9900906765675" />
-      <entry key="H2" value="472.37507525728483" />
-      <entry key="H4" value="512.5780655024259" />
-      <entry key="D1" value="550.035052529826" />
-      <entry key="W1" value="556.8520340339783" />
+      <entry key="MS100" value="1.5531950794097864" />
+      <entry key="MS500" value="2.551219432988316" />
+      <entry key="S2" value="3.9894247161781604" />
+      <entry key="S5" value="5.636493179924204" />
+      <entry key="S10" value="6.626018775685298" />
+      <entry key="S30" value="7.506529655943312" />
+      <entry key="S60" value="8.382874979694448" />
+      <entry key="M2" value="12.157812862191442" />
+      <entry key="M5" value="28.003212656055616" />
+      <entry key="M10" value="66.47815865428299" />
+      <entry key="M15" value="113.49001194283758" />
+      <entry key="M30" value="248.94734566837252" />
+      <entry key="H1" value="420.2612593044392" />
+      <entry key="H2" value="567.4507227768146" />
+      <entry key="H4" value="666.020190086963" />
+      <entry key="D1" value="765.0505262647779" />
+      <entry key="W1" value="783.8172388895588" />
     </decayedShown>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 6,
-  "fromUser": false
-}]]></component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3MbsDAZNbzReioRsvyhGcFzaqEs" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Toni Rose Villanueva/OneDrive/ENG1/GymSync-main/GymSync/src/main/java/com/group3/gymsync/view",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;Git.CreateWorkingTree.LastParentPath&quot;: &quot;C:/Users/Toni Rose Villanueva/OneDrive/ENG1/GymSync-main&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Toni Rose Villanueva/OneDrive/ENG1/GymSync-main/GymSync/src/main/java/com/group3/gymsync/view&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;project.propVCSSupport.DirectoryMappings&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Toni Rose Villanueva\OneDrive\ENG1\GymSync-main\GymSync\src\main\java\com\group3\gymsync\view" />
