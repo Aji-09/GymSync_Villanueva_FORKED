@@ -4,19 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="201befdc-fa41-45fd-8c69-296180c8fb02" name="Changes" comment="backend finished without fxml">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/css/dashboard.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/fxml/dashboard.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dbnavigator.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dbnavigator.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gymsync.db" beforeDir="false" afterPath="$PROJECT_DIR$/gymsync.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/controller/LoginController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/fxml/login.fxml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/group3/gymsync/controller/LoginController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/group3/gymsync/controller/LoginController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/fxml/login.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/fxml/login.fxml" afterDir="false" />
+    <list default="true" id="201befdc-fa41-45fd-8c69-296180c8fb02" name="Changes" comment="login guid added">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,12 +68,12 @@
     &quot;assignee&quot;: &quot;Aji-09&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/Aji-09/GymSync_Villanueva_FORKED&quot;,
-    &quot;accountId&quot;: &quot;f706aa07-31af-497a-83f5-75eea0de07b6&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Aji-09/GymSync_Villanueva_FORKED",
+    "accountId": "3febdbe5-1d8d-4650-b58d-ab6ea8517d59"
   }
-}</component>
+}]]></component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -94,61 +83,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0001934167019835" />
-      <entry key="S2" value="1.1190769458185201" />
-      <entry key="S5" value="1.5689374282195363" />
-      <entry key="S10" value="2.399826649460983" />
-      <entry key="S30" value="4.146537717400687" />
-      <entry key="S60" value="4.949396075536374" />
-      <entry key="M2" value="5.439187131176439" />
-      <entry key="M5" value="5.766513095845784" />
-      <entry key="M10" value="5.9010478040496945" />
-      <entry key="M15" value="6.120370769950478" />
-      <entry key="M30" value="8.074086922714033" />
-      <entry key="H1" value="12.937950061449847" />
-      <entry key="H2" value="20.940568013360448" />
-      <entry key="H4" value="67.60685353678112" />
-      <entry key="D1" value="575.1397540983137" />
-      <entry key="W1" value="872.6268333551174" />
+      <entry key="MS100" value="2.723429948775173E-8" />
+      <entry key="MS500" value="0.03069186235198097" />
+      <entry key="S2" value="0.4185581574107632" />
+      <entry key="S5" value="0.7058335965236933" />
+      <entry key="S10" value="0.8403145350083766" />
+      <entry key="S30" value="1.212393770324111" />
+      <entry key="S60" value="2.8338217523465667" />
+      <entry key="M2" value="6.234387613528987" />
+      <entry key="M5" value="11.125766099253761" />
+      <entry key="M10" value="13.718464306451002" />
+      <entry key="M15" value="14.877428524203797" />
+      <entry key="M30" value="17.725619668097515" />
+      <entry key="H1" value="23.01696204039005" />
+      <entry key="H2" value="31.28112028893995" />
+      <entry key="H4" value="77.70616145944544" />
+      <entry key="D1" value="584.9520054706227" />
+      <entry key="W1" value="883.3701070149709" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.3202715651048E-310" />
-      <entry key="S10" value="1.574730727973802E-155" />
-      <entry key="S30" value="3.949463745268163E-52" />
-      <entry key="S60" value="2.8136000362272886E-26" />
-      <entry key="M2" value="2.5756670891769655E-13" />
-      <entry key="M5" value="2.699664556161066E-5" />
-      <entry key="M10" value="0.01728625448975973" />
-      <entry key="M15" value="0.1547504653575688" />
-      <entry key="M30" value="1.4082173737647719" />
-      <entry key="H1" value="4.2718613455489525" />
-      <entry key="H2" value="7.538328015694975" />
-      <entry key="H4" value="11.38390750509856" />
-      <entry key="D1" value="29.622926274373125" />
-      <entry key="W1" value="39.03157670791103" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000000016" />
+      <entry key="S10" value="1.000000057256355" />
+      <entry key="S30" value="1.0061174481831043" />
+      <entry key="S60" value="1.1106096316758662" />
+      <entry key="M2" value="1.4703375694096918" />
+      <entry key="M5" value="2.120952570879541" />
+      <entry key="M10" value="2.510165721138054" />
+      <entry key="M15" value="2.7761387471574457" />
+      <entry key="M30" value="4.092574180764801" />
+      <entry key="H1" value="6.973045551472283" />
+      <entry key="H2" value="10.307909766772463" />
+      <entry key="H4" value="14.221095045280395" />
+      <entry key="D1" value="32.558389985546526" />
+      <entry key="W1" value="42.019600775898645" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8408964152537145" />
-      <entry key="MS500" value="0.9661223817606399" />
-      <entry key="S2" value="1.1091715420349852" />
-      <entry key="S5" value="1.5570953784313228" />
-      <entry key="S10" value="2.379983616295503" />
-      <entry key="S30" value="4.128899056908159" />
-      <entry key="S60" value="4.937997860172613" />
-      <entry key="M2" value="5.432700591981841" />
-      <entry key="M5" value="5.763734881543649" />
-      <entry key="M10" value="5.916838691175665" />
-      <entry key="M15" value="6.2738106598196355" />
-      <entry key="M30" value="9.480211015643741" />
-      <entry key="H1" value="17.207093009357976" />
-      <entry key="H2" value="28.476548999871067" />
-      <entry key="H4" value="78.98878960897814" />
-      <entry key="D1" value="604.7614139911971" />
-      <entry key="W1" value="911.658153443852" />
+      <entry key="MS100" value="0.0059619501823556425" />
+      <entry key="MS500" value="0.369792304445007" />
+      <entry key="S2" value="1.0964677784893035" />
+      <entry key="S5" value="1.5384941997997437" />
+      <entry key="S10" value="1.747654977448089" />
+      <entry key="S30" value="2.184774262979481" />
+      <entry key="S60" value="3.9234350227817387" />
+      <entry key="M2" value="7.687662155723718" />
+      <entry key="M5" value="13.23513811059956" />
+      <entry key="M10" value="16.221414179817675" />
+      <entry key="M15" value="17.648130004103432" />
+      <entry key="M30" value="21.81395527220059" />
+      <entry key="H1" value="29.986205690667003" />
+      <entry key="H2" value="41.58612187690109" />
+      <entry key="H4" value="91.92499724181056" />
+      <entry key="D1" value="617.5090792830244" />
+      <entry key="W1" value="925.389443754104" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -307,6 +296,7 @@
     <MESSAGE value="Merge branch 'main' of https://github.com/kyleee-m/GymSync into origin&#10;&#10;# Conflicts:&#10;#&#9;pom.xml" />
     <MESSAGE value="Deleted duplicate files" />
     <MESSAGE value="backend finished without fxml" />
-    <option name="LAST_COMMIT_MESSAGE" value="backend finished without fxml" />
+    <MESSAGE value="login guid added" />
+    <option name="LAST_COMMIT_MESSAGE" value="login guid added" />
   </component>
 </project>
