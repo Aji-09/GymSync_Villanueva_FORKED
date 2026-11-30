@@ -4,41 +4,24 @@ public class Admin {
     private int adminId;
     private String username;
     private String passwordHash;
-    private String fullName;
-    private String role;
-    private boolean active;
-    private boolean loggedIn;
+    private String createdAt;
 
     public Admin() {
-        this.active = true;
-        this.role = "Administrator";
+        this.username = "admin";
     }
 
-    public Admin(int adminId, String username, String passwordHash, String fullName, String role, boolean active) {
+    public Admin(int adminId, String username, String passwordHash, String createdAt) {
         this.adminId = adminId;
         this.username = username;
         this.passwordHash = passwordHash;
-        this.fullName = fullName;
-        this.role = role;
-        this.active = active;
+        this.createdAt = createdAt;
     }
 
-    public boolean login(String inputUsername, String inputPasswordHash) {
-        if (!active || inputUsername == null || inputPasswordHash == null) {
-            this.loggedIn = false;
+    public boolean verifyCredentials(String inputUsername, String inputPasswordHash) {
+        if (inputUsername == null || inputPasswordHash == null) {
             return false;
         }
-        this.loggedIn = inputUsername.equals(this.username) && inputPasswordHash.equals(this.passwordHash);
-        return this.loggedIn;
-    }
-
-    public boolean login() {
-        this.loggedIn = this.active && this.username != null && !this.username.isBlank();
-        return this.loggedIn;
-    }
-
-    public void logout() {
-        this.loggedIn = false;
+        return inputUsername.equals(this.username) && inputPasswordHash.equals(this.passwordHash);
     }
 
     public void changePassword(String currentPasswordHash, String newPasswordHash) {
@@ -49,10 +32,6 @@ public class Admin {
             throw new IllegalArgumentException("New password cannot be empty.");
         }
         this.passwordHash = newPasswordHash;
-    }
-
-    public void changePassword() {
-        // Hook when passwordHash is updated directly via setter
     }
 
     public int getAdminId() {
@@ -79,31 +58,11 @@ public class Admin {
         this.passwordHash = passwordHash;
     }
 
-    public String getFullName() {
-        return fullName;
+    public String getCreatedAt() {
+        return createdAt;
     }
 
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
-
-    public String getRole() {
-        return role;
-    }
-
-    public void setRole(String role) {
-        this.role = role;
-    }
-
-    public boolean isActive() {
-        return active;
-    }
-
-    public void setActive(boolean active) {
-        this.active = active;
-    }
-
-    public boolean isLoggedIn() {
-        return loggedIn;
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
     }
 }

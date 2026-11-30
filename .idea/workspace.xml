@@ -4,13 +4,57 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="201befdc-fa41-45fd-8c69-296180c8fb02" name="Changes" comment="Merge branch 'main' of https://github.com/kyleee-m/GymSync into origin&#10;&#10;# Conflicts:&#10;#&#9;pom.xml">
+    <list default="true" id="201befdc-fa41-45fd-8c69-296180c8fb02" name="Changes" comment="Deleted duplicate files">
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/database/gymsync_db.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/database/schema.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/AdminDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/AdminDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/AttendanceDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/AttendanceDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/MemberDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/MemberDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/MembershipDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/MembershipDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/PaymentDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/dao/PaymentDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/database/DatabaseConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/config/DatabaseConnection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/database/DatabaseInitializer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/config/DatabaseInitializer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/Admin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/Admin.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/Attendance.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/Attendance.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/DailyMembershipPlan.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/Member.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/Member.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/Membership.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/Membership.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/MembershipPlan.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/MembershipPlan.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/MonthlyMembershipPlan.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/Payment.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/Payment.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/ReportData.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/model/ReportData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/AttendanceService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/AttendanceService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/AuthenticationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/AuthenticationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/MemberService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/MemberService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/MembershipService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/MembershipService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/PaymentService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/PaymentService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/ReportService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/service/ReportService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/util/IDGenerator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/util/IDGenerator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/util/InputValidator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/util/InputValidator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/util/PasswordUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/group3/gymsync/util/PasswordUtil.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DBNavigator.Project.Workspace.Settings">
+    <assistant-settings>
+      <credential-settings>
+        <credentials />
+      </credential-settings>
+      <profile-settings>
+        <profiles />
+      </profile-settings>
+      <mcp-server-settings>
+        <workspace-integration value="false" />
+        <mcp-servers />
+        <mcp-tool-approvals />
+      </mcp-server-settings>
+    </assistant-settings>
   </component>
   <component name="Git.Settings">
     <favorite-branches>
@@ -64,61 +108,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0319712911311238" />
-      <entry key="MS500" value="1.9201006333925994" />
-      <entry key="S2" value="3.8566497170196574" />
-      <entry key="S5" value="5.394455591977237" />
-      <entry key="S10" value="6.417089372227957" />
-      <entry key="S30" value="7.390463615982654" />
-      <entry key="S60" value="7.695816280833717" />
-      <entry key="M2" value="8.37920954002839" />
-      <entry key="M5" value="16.263548143031088" />
-      <entry key="M10" value="43.49133060132168" />
-      <entry key="M15" value="81.72624760011578" />
-      <entry key="M30" value="206.43352504500254" />
-      <entry key="H1" value="381.0527774446304" />
-      <entry key="H2" value="540.347934216766" />
-      <entry key="H4" value="650.5596101075371" />
-      <entry key="D1" value="763.646503103481" />
-      <entry key="W1" value="785.3174813106634" />
+      <entry key="MS100" value="1.0000606135556298" />
+      <entry key="MS500" value="1.143388378028272" />
+      <entry key="S2" value="1.6156328710568408" />
+      <entry key="S5" value="1.8988043076343533" />
+      <entry key="S10" value="2.5592130446628314" />
+      <entry key="S30" value="5.601568229386855" />
+      <entry key="S60" value="7.9200874599413025" />
+      <entry key="M2" value="9.683582257475418" />
+      <entry key="M5" value="11.345950216594463" />
+      <entry key="M10" value="14.189483462914911" />
+      <entry key="M15" value="18.897241583407816" />
+      <entry key="M30" value="51.25390763159029" />
+      <entry key="H1" value="168.05334307886002" />
+      <entry key="H2" value="365.0511798982583" />
+      <entry key="H4" value="556.7647642755437" />
+      <entry key="D1" value="802.8242988388569" />
+      <entry key="W1" value="855.8081683911328" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="8.148189125093567E-163" />
-      <entry key="S10" value="9.026732036065758E-82" />
-      <entry key="S30" value="9.664478690065383E-28" />
-      <entry key="S60" value="3.114784252447306E-14" />
-      <entry key="M2" value="1.8528093952147742E-7" />
-      <entry key="M5" value="0.0031391449435682695" />
-      <entry key="M10" value="0.12713247993486249" />
-      <entry key="M15" value="0.5073135528800293" />
-      <entry key="M30" value="2.3401161492912235" />
-      <entry key="H1" value="5.486082887957069" />
-      <entry key="H2" value="8.66006662320023" />
-      <entry key="H4" value="10.976567465831936" />
-      <entry key="D1" value="13.437679573477789" />
-      <entry key="W1" value="13.918096540361372" />
+      <entry key="MS100" value="5.536297320393395E-15" />
+      <entry key="MS500" value="0.0014081336635353757" />
+      <entry key="S2" value="0.19373033112563595" />
+      <entry key="S5" value="0.5309056338155062" />
+      <entry key="S10" value="0.84023257741989" />
+      <entry key="S30" value="1.5895088003880584" />
+      <entry key="S60" value="2.101406167198615" />
+      <entry key="M2" value="2.4852175505003484" />
+      <entry key="M5" value="2.8646860037997204" />
+      <entry key="M10" value="3.787221439393586" />
+      <entry key="M15" value="4.967325032742759" />
+      <entry key="M30" value="7.90590768070357" />
+      <entry key="H1" value="11.940817086168536" />
+      <entry key="H2" value="16.81112417713024" />
+      <entry key="H4" value="21.168550584620814" />
+      <entry key="D1" value="26.62812111564337" />
+      <entry key="W1" value="27.79726261994784" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.03636628330281622" />
-      <entry key="MS500" value="1.1090562063379001" />
-      <entry key="S2" value="3.506658093435431" />
-      <entry key="S5" value="5.232746271360614" />
-      <entry key="S10" value="6.331355960667845" />
-      <entry key="S30" value="7.360586682154763" />
-      <entry key="S60" value="7.680692635213274" />
-      <entry key="M2" value="8.371484798431426" />
-      <entry key="M5" value="16.262743521690176" />
-      <entry key="M10" value="43.61462895438897" />
-      <entry key="M15" value="82.22880753398044" />
-      <entry key="M30" value="208.76601746471766" />
-      <entry key="H1" value="386.52962054605047" />
-      <entry key="H2" value="549.0002261609205" />
-      <entry key="H4" value="661.5310464032627" />
-      <entry key="D1" value="777.0830962141151" />
-      <entry key="W1" value="799.235416029514" />
+      <entry key="MS100" value="0.28323602004075404" />
+      <entry key="MS500" value="0.8859203067427898" />
+      <entry key="S2" value="1.6540502178753882" />
+      <entry key="S5" value="2.3082836591154563" />
+      <entry key="S10" value="3.2794434969356354" />
+      <entry key="S30" value="7.07736860740881" />
+      <entry key="S60" value="9.938415726808545" />
+      <entry key="M2" value="12.117547624832714" />
+      <entry key="M5" value="14.186736925227521" />
+      <entry key="M10" value="17.961473417894677" />
+      <entry key="M15" value="23.851455156514387" />
+      <entry key="M30" value="59.14897467357431" />
+      <entry key="H1" value="179.98444437312276" />
+      <entry key="H2" value="381.85391733626153" />
+      <entry key="H4" value="577.9272855056985" />
+      <entry key="D1" value="829.4509965991756" />
+      <entry key="W1" value="883.6052143318939" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -136,6 +180,8 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Application.GymSyncApp.executor": "Run",
+    "Application.Main.executor": "Run",
     "Git.CreateWorkingTree.LastParentPath": "C:/Users/Toni Rose Villanueva/OneDrive/ENG1/GymSync-main",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -151,7 +197,11 @@
     "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "run.code.analysis.last.selected.profile": "pProject Default",
     "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings"
   }
 }]]></component>
@@ -160,9 +210,30 @@
       <recent name="C:\Users\Toni Rose Villanueva\OneDrive\ENG1\GymSync-main\GymSync\src\main\java\com\group3\gymsync\view" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Toni Rose Villanueva\OneDrive\ENG1\GymSync-main\GymSync\src\main\resources" />
       <recent name="C:\Users\Toni Rose Villanueva\OneDrive\ENG1\GymSync-main\GymSync\src\main\java\com\group3\gymsync" />
       <recent name="C:\Users\Toni Rose Villanueva\OneDrive\ENG1\GymSync-main\GymSync\src\main\resources\com\group3\gymsync" />
     </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="GymSyncApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.group3.gymsync.GymSyncApp" />
+      <module name="gymsync" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.group3.gymsync.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.GymSyncApp" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -183,6 +254,9 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.db" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">
@@ -206,6 +280,7 @@
     <MESSAGE value="Initial commit" />
     <MESSAGE value="project setup replaced" />
     <MESSAGE value="Merge branch 'main' of https://github.com/kyleee-m/GymSync into origin&#10;&#10;# Conflicts:&#10;#&#9;pom.xml" />
-    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'main' of https://github.com/kyleee-m/GymSync into origin&#10;&#10;# Conflicts:&#10;#&#9;pom.xml" />
+    <MESSAGE value="Deleted duplicate files" />
+    <option name="LAST_COMMIT_MESSAGE" value="Deleted duplicate files" />
   </component>
 </project>

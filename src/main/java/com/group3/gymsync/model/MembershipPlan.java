@@ -1,35 +1,36 @@
 package com.group3.gymsync.model;
 
-public abstract class MembershipPlan {
-    protected int planId;
-    protected String planName;
-    protected Double baseFee;
-    protected int durationDays;
-    protected String description;
-    protected String benefit;
+public class MembershipPlan {
+    public static final String STATUS_ACTIVE = "Active";
+    public static final String STATUS_INACTIVE = "Inactive";
+
+    private int planId;
+    private String planName;
+    private int durationDays;
+    private int standardFee;
+    private String description;
+    private String status;
 
     public MembershipPlan() {
+        this.status = STATUS_ACTIVE;
     }
 
-    public MembershipPlan(int planId, String planName, Double baseFee, int durationDays, String description, String benefit) {
+    public MembershipPlan(int planId, String planName, int durationDays, int standardFee,
+                          String description, String status) {
         this.planId = planId;
         this.planName = planName;
-        setBaseFee(baseFee);
         setDurationDays(durationDays);
+        setStandardFee(standardFee);
         this.description = description;
-        this.benefit = benefit;
+        setStatus(status != null ? status : STATUS_ACTIVE);
     }
-
-    public abstract Double calculateFee();
-
-    public abstract String getBenefits();
 
     public String getPlanDetails() {
         return "Plan ID: " + planId +
                " | Name: " + planName +
                " | Duration: " + durationDays + " days" +
-               " | Base Fee: " + baseFee +
-               " | Description: " + description;
+               " | Standard Fee: " + standardFee +
+               " | Status: " + status;
     }
 
     public int getPlanId() {
@@ -48,17 +49,6 @@ public abstract class MembershipPlan {
         this.planName = planName;
     }
 
-    public Double getBaseFee() {
-        return baseFee;
-    }
-
-    public void setBaseFee(Double baseFee) {
-        if (baseFee == null || baseFee < 0) {
-            throw new IllegalArgumentException("Base fee cannot be null or negative.");
-        }
-        this.baseFee = baseFee;
-    }
-
     public int getDurationDays() {
         return durationDays;
     }
@@ -70,6 +60,17 @@ public abstract class MembershipPlan {
         this.durationDays = durationDays;
     }
 
+    public int getStandardFee() {
+        return standardFee;
+    }
+
+    public void setStandardFee(int standardFee) {
+        if (standardFee < 0) {
+            throw new IllegalArgumentException("Standard fee cannot be negative.");
+        }
+        this.standardFee = standardFee;
+    }
+
     public String getDescription() {
         return description;
     }
@@ -78,11 +79,14 @@ public abstract class MembershipPlan {
         this.description = description;
     }
 
-    public String getBenefit() {
-        return benefit;
+    public String getStatus() {
+        return status;
     }
 
-    public void setBenefit(String benefit) {
-        this.benefit = benefit;
+    public void setStatus(String status) {
+        if (!STATUS_ACTIVE.equals(status) && !STATUS_INACTIVE.equals(status)) {
+            throw new IllegalArgumentException("Status must be 'Active' or 'Inactive'.");
+        }
+        this.status = status;
     }
 }

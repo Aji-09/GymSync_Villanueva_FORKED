@@ -1,0 +1,5 @@
+com\group3\gymsync\controller\ControllerLayerTest.class
+com\group3\gymsync\config\AppContextTest.class
+com\group3\gymsync\util\UtilHelpersTest.class
+com\group3\gymsync\service\ServiceLayerTest.class
+com\group3\gymsync\dao\DaoLayerTest.class

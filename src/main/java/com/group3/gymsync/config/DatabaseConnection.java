@@ -1,4 +1,4 @@
-package com.group3.gymsync.database;
+package com.group3.gymsync.config;
 
 import java.io.IOException;
 import java.nio.file.Files;
