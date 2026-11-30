@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!--
+  Add  fx:controller="your.package.LoginController"  to the root and
+  onAction="#..." handlers when you wire up logic.
+  Load with the stylesheet: login.css (referenced below).
+-->
+<HBox fx:controller="com.group3.gymsync.controller.LoginController" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      styleClass="root-pane" prefWidth="1369" prefHeight="851"
+      stylesheets="@/css/login.css">
+
+    <!-- ============ LEFT: HERO IMAGE ============ -->
+    <StackPane HBox.hgrow="NEVER" prefWidth="686" minWidth="420" styleClass="hero-wrap">
+        <padding>
+            <Insets top="16" right="20" bottom="24" left="19"/>
+        </padding>
+        <!-- Image is set via CSS (.hero-image) so it can be rounded + cover-fit -->
+        <Region styleClass="hero-image"/>
+    </StackPane>
+
+    <!-- ============ RIGHT: FORM ============ -->
+    <BorderPane HBox.hgrow="ALWAYS" styleClass="right-pane">
+
+        <!-- Top bar -->
+        <top>
+            <HBox alignment="CENTER_RIGHT" spacing="6">
+                <padding>
+                    <Insets top="36" right="56" bottom="0" left="0"/>
+                </padding>
+                <Label text="New to the gym?" styleClass="muted-small"/>
+                <Hyperlink text="Create an account  ↗" styleClass="link-small"/>
+            </HBox>
+        </top>
+
+        <!-- Form -->
+        <center>
+            <StackPane>
+                <VBox maxWidth="420" maxHeight="-Infinity" spacing="0" alignment="TOP_LEFT">
+
+                    <Label text="BACK TO YOUR BEST" styleClass="eyebrow"/>
+                    <Label text="Welcome back." styleClass="headline">
+                        <VBox.margin><Insets top="12"/></VBox.margin>
+                    </Label>
+                    <Label text="Your members, payments, and check-ins. All in one place."
+                           styleClass="subtitle" wrapText="true">
+                        <VBox.margin><Insets top="10" bottom="30"/></VBox.margin>
+                    </Label>
+
+                    <!-- Email -->
+                    <Label text="Email address" styleClass="field-label"/>
+                    <TextField fx:id="usernameField" promptText="you@example.com" styleClass="input">
+                        <VBox.margin><Insets top="8" bottom="22"/></VBox.margin>
+                    </TextField>
+
+                    <!-- Password -->
+                    <Label text="Password" styleClass="field-label"/>
+                    <StackPane alignment="CENTER_RIGHT">
+                        <VBox.margin><Insets top="8" bottom="20"/></VBox.margin>
+                        <PasswordField fx:id="passwordField" promptText="Enter your password"
+                                       styleClass="input"/>
+                        <Button fx:id="togglePasswordBtn" styleClass="icon-button" focusTraversable="false">
+                            <graphic>
+                                <SVGPath styleClass="icon-eye"
+                                         content="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"
+                                         scaleX="0.7" scaleY="0.7"/>
+                            </graphic>
+                            <StackPane.margin><Insets right="10"/></StackPane.margin>
+                        </Button>
+                    </StackPane>
+
+                    <!-- Remember / forgot -->
+                    <HBox alignment="CENTER_LEFT">
+                        <CheckBox fx:id="rememberCheck" text="Remember me" styleClass="remember"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Hyperlink text="Forgot password?" styleClass="link-small"/>
+                        <VBox.margin><Insets bottom="24"/></VBox.margin>
+                    </HBox>
+                    <Label fx:id="errorLabel" styleClass="error-text"
+                           visible="false" managed="false" wrapText="true">
+                        <VBox.margin><Insets bottom="12"/></VBox.margin>
+                    </Label>
+                    <!-- Log in button -->
+                    <StackPane alignment="CENTER_RIGHT">
+                        <Button fx:id="loginButton" onAction="#handleLogin" text="Log in" styleClass="primary-button"
+                                maxWidth="Infinity" defaultButton="true"/>
+                        <SVGPath styleClass="icon-arrow" mouseTransparent="true"
+                                 content="M5 12h14 M13 6l6 6-6 6"
+                                 scaleX="0.7" scaleY="0.7">
+                            <StackPane.margin><Insets right="14"/></StackPane.margin>
+                        </SVGPath>
+                    </StackPane>
+                </VBox>
+            </StackPane>
+        </center>
+
+        <!-- Footer -->
+        <bottom>
+            <HBox alignment="CENTER_LEFT" spacing="0">
+                <padding>
+                    <Insets top="0" right="142" bottom="42" left="122"/>
+                </padding>
+                <Label text="© 2026 Prism Fit" styleClass="footer-text"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink text="Privacy policy" styleClass="footer-link"/>
+                <Pane prefWidth="52"/>
+                <Hyperlink text="Terms" styleClass="footer-link"/>
+            </HBox>
+        </bottom>
+    </BorderPane>
+</HBox>

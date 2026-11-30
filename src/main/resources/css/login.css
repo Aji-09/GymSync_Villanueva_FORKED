@@ -1,0 +1,188 @@
+/* ===== Tokens (JavaFX looked-up colors; IDE may flag them, they are valid) ===== */
+.root-pane {
+    -bg:            #0d0f14;
+    -surface:       #16181d;
+    -border:        #2a2c33;
+    -border-focus:  #c9b6f5;
+    -text:          #f4f4f6;
+    -text-muted:    #8b8e98;
+    -accent:        #c9b6f5;
+    -accent-hover:  #d6c7f8;
+    -on-accent:     #14101f;
+
+    -fx-background-color: -bg;
+    -fx-font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ===== Hero image (left) ===== */
+.hero-wrap {
+    -fx-background-color: transparent;
+}
+
+.hero-image {
+    -fx-background-image: url("../images/hero.png");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+    -fx-background-color: radial-gradient(center 50% 45%, radius 70%, #2a2233, #0b0a10);
+    -fx-background-radius: 28;
+}
+
+/* ===== Right pane ===== */
+.right-pane {
+    -fx-background-color: transparent;
+}
+
+/* ===== Typography ===== */
+.eyebrow {
+    -fx-text-fill: -accent;
+    -fx-font-size: 10px;
+    -fx-font-weight: 600;
+}
+
+.headline {
+    -fx-text-fill: -text;
+    -fx-font-size: 38px;
+    -fx-font-weight: 700;
+}
+
+.subtitle {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 13px;
+}
+
+.field-label {
+    -fx-text-fill: -text;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+}
+
+.muted-small {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 12px;
+}
+
+/* ===== Inputs ===== */
+.input {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -border;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: -text;
+    -fx-prompt-text-fill: #5f626c;
+    -fx-highlight-fill: #4b3f72;
+    -fx-highlight-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-pref-height: 49px;
+    -fx-padding: 0 44 0 15;
+}
+
+.input:focused {
+    -fx-border-color: -border-focus;
+    -fx-background-color: -surface;
+    -fx-effect: dropshadow(gaussian, rgba(201,182,245,0.25), 8, 0, 0, 0);
+}
+
+/* Password eye button */
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-padding: 6;
+    -fx-cursor: hand;
+}
+
+.icon-eye {
+    -fx-fill: transparent;
+    -fx-stroke: -text-muted;
+    -fx-stroke-width: 1.6;
+}
+
+.icon-button:hover .icon-eye {
+    -fx-stroke: -text;
+}
+
+/* ===== Links ===== */
+.hyperlink {
+    -fx-border-color: transparent;
+    -fx-underline: false;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.link-small,
+.link-small:visited {
+    -fx-text-fill: -accent;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.link-small:hover {
+    -fx-text-fill: -accent-hover;
+    -fx-underline: true;
+}
+
+.footer-text,
+.footer-link,
+.footer-link:visited {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 11px;
+}
+
+.footer-link:hover {
+    -fx-text-fill: -text;
+}
+
+/* ===== Checkbox ===== */
+.remember {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 12px;
+    -fx-label-padding: 0 0 0 4;
+}
+
+.remember .box {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4;
+    -fx-border-color: #3a3c45;
+    -fx-border-radius: 4;
+    -fx-padding: 0.25em;
+}
+
+.remember .mark {
+    -fx-background-color: -accent;
+}
+
+.remember:selected .box,
+.remember:hover .box {
+    -fx-border-color: -accent;
+}
+
+/* ===== Primary button ===== */
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #cbb8f4, #c6b4f0);
+    -fx-background-radius: 8;
+    -fx-text-fill: -on-accent;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-pref-height: 49px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: -accent-hover;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #b9a4ea;
+}
+
+.primary-button:focused {
+    -fx-effect: dropshadow(gaussian, rgba(201,182,245,0.4), 12, 0, 0, 0);
+}
+
+.icon-arrow {
+    -fx-fill: transparent;
+    -fx-stroke: -on-accent;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
