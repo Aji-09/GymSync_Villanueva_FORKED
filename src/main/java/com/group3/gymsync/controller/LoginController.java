@@ -27,20 +27,22 @@
         public LoginController(AppContext appContext) {
             super(appContext);
         }
-
         @FXML
         public void initialize() {
-            // Show the label whenever it has text, hide it when empty.
-            // This works with your existing setLabel/showError in BaseController.
-            errorLabel.textProperty().addListener((obs, oldText, newText) -> {
-                boolean hasText = newText != null && !newText.isBlank();
-                errorLabel.setVisible(hasText);
-                errorLabel.setManaged(hasText);
-            });
+            if (errorLabel != null) {
+                errorLabel.textProperty().addListener((obs, oldText, newText) -> {
+                    boolean hasText = newText != null && !newText.isBlank();
+                    errorLabel.setVisible(hasText);
+                    errorLabel.setManaged(hasText);
+                });
+                setLabel(errorLabel, "");
+            }
 
-            setLabel(errorLabel, "");
-            loginButton.setDefaultButton(true);
+            if (loginButton != null) {
+                loginButton.setDefaultButton(true);
+            }
         }
+
 
         public Optional<Admin> authenticate(String username, String password) throws SQLException {
             Optional<Admin> admin = appContext.getAuthenticationService().login(username, password);
