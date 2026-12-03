@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="jb.gymsync.EditMemberController"
+            stylesheets="@../../../../../../NetBeansProjects/GymSync/src/main/resources/styles/editmember.css"
+            styleClass="root-pane"
+            prefWidth="1440" prefHeight="900">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="236" spacing="12">
+            <padding>
+                <Insets top="24" right="16" bottom="20" left="16"/>
+            </padding>
+
+            <VBox spacing="3">
+                <padding>
+                    <Insets left="8" right="8" bottom="10"/>
+                </padding>
+                <Label text="prism fit" styleClass="brand-title"/>
+                <Label text="GYM OPERATIONS" styleClass="brand-subtitle"/>
+            </VBox>
+
+            <VBox spacing="4" VBox.vgrow="ALWAYS">
+                <Button fx:id="navDashboard"
+                        text="⊞   Dashboard"
+                        maxWidth="Infinity"
+                        onAction="#handleNavDashboard"
+                        styleClass="nav-item"/>
+
+                <Button fx:id="navMembers"
+                        text="👥   Members"
+                        maxWidth="Infinity"
+                        onAction="#handleNavMembers"
+                        styleClass="nav-item, nav-item-active"/>
+
+                <Button fx:id="navMemberships"
+                        text="💳   Memberships"
+                        maxWidth="Infinity"
+                        onAction="#handleNavMemberships"
+                        styleClass="nav-item"/>
+
+                <Button fx:id="navPayments"
+                        text="🧾   Payments"
+                        maxWidth="Infinity"
+                        onAction="#handleNavPayments"
+                        styleClass="nav-item"/>
+
+                <Button fx:id="navAttendance"
+                        text="☑   Attendance"
+                        maxWidth="Infinity"
+                        onAction="#handleNavAttendance"
+                        styleClass="nav-item"/>
+
+                <Button fx:id="navReports"
+                        text="📊   Reports"
+                        maxWidth="Infinity"
+                        onAction="#handleNavReports"
+                        styleClass="nav-item"/>
+
+                <Button fx:id="navRecordList"
+                        text="☰   Record list"
+                        maxWidth="Infinity"
+                        onAction="#handleNavRecordList"
+                        styleClass="nav-item"/>
+            </VBox>
+
+            <!-- Sidebar Promo Card -->
+            <VBox spacing="10" styleClass="sidebar-promo-card">
+                <StackPane styleClass="promo-art-box" prefHeight="135">
+                    <ImageView fx:id="promoImageView"
+                               preserveRatio="true"
+                               smooth="true"
+                               fitWidth="140"
+                               fitHeight="120"/>
+                    <Region fx:id="promoFallbackArt"
+                            styleClass="chrome-ribbon"
+                            maxWidth="84"
+                            maxHeight="84"/>
+                </StackPane>
+                <VBox spacing="3">
+                    <padding>
+                        <Insets top="2" right="12" bottom="14" left="12"/>
+                    </padding>
+                    <Label text="Built for your next rep." styleClass="promo-title" wrapText="true"/>
+                    <Label text="One gym. Every detail." styleClass="promo-subtitle" wrapText="true"/>
+                </VBox>
+            </VBox>
+
+            <VBox spacing="8">
+                <Label text="DEMO WORKSPACE"
+                       maxWidth="Infinity"
+                       alignment="CENTER"
+                       styleClass="demo-badge"/>
+                <Button text="Log out  ↗"
+                        alignment="CENTER_LEFT"
+                        maxWidth="Infinity"
+                        onAction="#handleLogout"
+                        styleClass="logout-button"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- RIGHT MAIN WORKSPACE -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="main-scroll">
+            <VBox spacing="20" styleClass="main-content">
+                <padding>
+                    <Insets top="20" right="32" bottom="32" left="32"/>
+                </padding>
+
+                <!-- Top Utility Bar -->
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <Label text="Workspace  /  Edit member" styleClass="breadcrumb-text"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="17 Nov 2026" styleClass="date-text"/>
+                    <Button text="Quick check-in  ↗"
+                            onAction="#handleQuickCheckIn"
+                            styleClass="ghost-pill-button"/>
+                    <VBox alignment="CENTER_LEFT" spacing="1">
+                        <Label text="Alex Morgan" styleClass="user-name"/>
+                        <Label text="Administrator" styleClass="user-role"/>
+                    </VBox>
+                </HBox>
+
+                <Separator styleClass="subtle-divider"/>
+
+                <!-- Page Header -->
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Edit member" styleClass="page-title"/>
+                        <Label fx:id="pageSubtitleLabel"
+                               text="Update Maya's contact details and member information."
+                               styleClass="page-subtitle"/>
+                    </VBox>
+                    <Button text="Main menu  ↗"
+                            onAction="#handleMainMenu"
+                            styleClass="outline-dark-button"/>
+                </HBox>
+
+                <!-- Main Split: Personal Info Form (Left) + Current Membership Card (Right) -->
+                <HBox spacing="20" alignment="TOP_LEFT">
+                    <!-- Personal Information Card -->
+                    <VBox spacing="18" HBox.hgrow="ALWAYS" styleClass="form-card">
+                        <padding>
+                            <Insets top="24" right="26" bottom="26" left="26"/>
+                        </padding>
+
+                        <VBox spacing="4">
+                            <Label text="Personal information" styleClass="card-title"/>
+                            <Label text="Contact details are used to identify members at check-in."
+                                   styleClass="card-subtitle"/>
+                        </VBox>
+
+                        <!-- Full Name -->
+                        <VBox spacing="8">
+                            <Label text="Full name" styleClass="field-label"/>
+                            <TextField fx:id="fullNameField"
+                                       text="Maya Chen"
+                                       promptText="Enter full name"
+                                       styleClass="dark-input"/>
+                        </VBox>
+
+                        <!-- Contact Number & Email Address -->
+                        <GridPane hgap="16" vgap="14">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints vgrow="SOMETIMES"/>
+                            </rowConstraints>
+
+                            <VBox spacing="8" GridPane.columnIndex="0">
+                                <Label text="Contact number" styleClass="field-label"/>
+                                <TextField fx:id="contactField"
+                                           text="+1 415 555 0142"
+                                           promptText="+1 415 555 0142"
+                                           styleClass="dark-input"/>
+                            </VBox>
+
+                            <VBox spacing="8" GridPane.columnIndex="1">
+                                <Label text="Email address" styleClass="field-label"/>
+                                <TextField fx:id="emailField"
+                                           text="maya.chen@example.com"
+                                           promptText="member@example.com"
+                                           styleClass="dark-input"/>
+                            </VBox>
+                        </GridPane>
+
+                        <!-- Member ID & Record Status -->
+                        <GridPane hgap="16" vgap="14">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                                <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints vgrow="SOMETIMES"/>
+                            </rowConstraints>
+
+                            <VBox spacing="8" GridPane.columnIndex="0">
+                                <Label text="Member ID" styleClass="field-label"/>
+                                <TextField fx:id="memberIdField"
+                                           text="PF-1042"
+                                           editable="false"
+                                           focusTraversable="false"
+                                           styleClass="dark-input, readonly-input"/>
+                            </VBox>
+
+                            <VBox spacing="8" GridPane.columnIndex="1">
+                                <Label text="Record status" styleClass="field-label"/>
+                                <TextField fx:id="recordStatusField"
+                                           text="Active"
+                                           editable="false"
+                                           focusTraversable="false"
+                                           styleClass="dark-input, readonly-input"/>
+                            </VBox>
+                        </GridPane>
+
+                        <Separator styleClass="card-divider">
+                            <VBox.margin>
+                                <Insets top="4" bottom="2"/>
+                            </VBox.margin>
+                        </Separator>
+
+                        <!-- Member Record Note -->
+                        <VBox spacing="4">
+                            <Label text="MEMBER RECORD" styleClass="eyebrow-caps"/>
+                            <Label text="Changes apply to this member's contact information."
+                                   styleClass="helper-text"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Right Card: Membership stays in place -->
+                    <VBox spacing="16" prefWidth="360" minWidth="320" styleClass="membership-card">
+                        <padding>
+                            <Insets top="24" right="24" bottom="26" left="24"/>
+                        </padding>
+
+                        <VBox spacing="8">
+                            <Label text="Membership stays in place." styleClass="guide-title" wrapText="true"/>
+                            <Label text="Editing a profile does not change its current membership or payment history."
+                                   styleClass="guide-subtitle"
+                                   wrapText="true"/>
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <padding>
+                                <Insets top="10"/>
+                            </padding>
+                            <Label text="CURRENT MEMBERSHIP" styleClass="eyebrow-caps"/>
+                            <Label fx:id="currentPlanLabel"
+                                   text="Monthly · Active"
+                                   styleClass="plan-heading"/>
+                            <Label fx:id="currentValidityLabel"
+                                   text="Valid through 16 Dec 2026"
+                                   styleClass="plan-meta"/>
+                            <Label fx:id="currentRateLabel"
+                                   text="$49.00 per month"
+                                   styleClass="plan-meta"/>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Action Buttons Row -->
+                <HBox alignment="CENTER_RIGHT" spacing="12">
+                    <padding>
+                        <Insets top="4"/>
+                    </padding>
+                    <Button text="Cancel"
+                            onAction="#handleCancel"
+                            styleClass="cancel-button"/>
+                    <Button text="Save changes"
+                            onAction="#handleSaveChanges"
+                            styleClass="lavender-button"/>
+                </HBox>
+
+                <!-- Bottom Prototype Note -->
+                <Label text="Example member details for this prototype."
+                       styleClass="prototype-note"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
