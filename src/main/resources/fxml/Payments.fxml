@@ -19,7 +19,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="900" prefWidth="1440" styleClass="root-pane" stylesheets="@../../../../../../NetBeansProjects/GymSync/src/main/resources/styles/payments.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jb.gymsync.PaymentsController">
+<BorderPane prefHeight="900" prefWidth="1440" styleClass="root-pane" stylesheets="@../css/payments.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group3.gymsync.controller.PaymentController">
 
     <!-- LEFT SIDEBAR -->
     <left>
@@ -179,7 +179,11 @@
                         </columnResizePolicy>
                     </TableView>
 
-                    <Label fx:id="tableSummaryLabel" styleClass="table-footer-note" text="7 payments  ·  Total collected ₱16,140.00" />
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label fx:id="tableSummaryLabel" styleClass="table-footer-note" text="0 payments  ·  Total collected ₱0.00" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="feedbackLabel" wrapText="true" />
+                    </HBox>
                 </VBox>
 
                 <!-- Awaiting Collection Banner -->

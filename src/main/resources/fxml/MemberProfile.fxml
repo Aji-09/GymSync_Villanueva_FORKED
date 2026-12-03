@@ -17,8 +17,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="jb.gymsync.MemberProfileController"
-            stylesheets="@../styles/member-profile.css"
+            fx:controller="com.group3.gymsync.controller.MemberController"
+            stylesheets="@../css/memberprofile.css"
             styleClass="root-pane"
             prefWidth="1440" prefHeight="900">
 
@@ -227,7 +227,7 @@
                         </padding>
 
                         <Label text="MONTHLY MEMBERSHIP" styleClass="membership-eyebrow"/>
-                        <Label fx:id="membershipPriceLabel" text="$49" styleClass="membership-price"/>
+                        <Label fx:id="membershipPriceLabel" text="\$49" styleClass="membership-price"/>
                         <Label fx:id="membershipPeriodLabel"
                                text="17 Nov – 16 Dec 2026"
                                styleClass="membership-period"/>
@@ -247,7 +247,7 @@
                         <Insets top="22" right="24" bottom="22" left="24"/>
                     </padding>
 
-                    <Label text="Payment & attendance history" styleClass="card-title"/>
+                    <Label text="Payment &amp; attendance history" styleClass="card-title"/>
 
                     <VBox fx:id="historyListBox" spacing="2">
                         <!-- Row 1 -->
@@ -326,6 +326,8 @@
                             styleClass="danger-button"/>
                     <Label text="Deleting a member is permanent and requires confirmation."
                            styleClass="danger-note"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="feedbackLabel" wrapText="true"/>
                 </HBox>
             </VBox>
         </ScrollPane>

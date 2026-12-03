@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="900" prefWidth="1440" styleClass="root-pane" stylesheets="@../../../../../../NetBeansProjects/GymSync/src/main/resources/styles/members.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jb.gymsync.MembersController">
+<BorderPane prefHeight="900" prefWidth="1440" styleClass="root-pane" stylesheets="@../css/members.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group3.gymsync.controller.MemberController">
 
     <!-- LEFT SIDEBAR -->
     <left>
@@ -157,7 +157,11 @@
                 </VBox>
 
                 <!-- Bottom Helper Note -->
-                <Label styleClass="bottom-note" text="Member records link contact details, memberships, payments, and attendance." />
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label styleClass="bottom-note" text="Member records link contact details, memberships, payments, and attendance." />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="feedbackLabel" styleClass="bottom-note" wrapText="true" />
+                </HBox>
             </VBox>
         </ScrollPane>
     </center>

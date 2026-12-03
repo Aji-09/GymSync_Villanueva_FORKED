@@ -18,8 +18,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="jb.gymsync.EditMemberController"
-            stylesheets="@../../../../../../NetBeansProjects/GymSync/src/main/resources/styles/editmember.css"
+            fx:controller="com.group3.gymsync.controller.MemberController"
+            stylesheets="@../css/editmember.css"
             styleClass="root-pane"
             prefWidth="1440" prefHeight="900">
 
@@ -190,8 +190,8 @@
 
                             <VBox spacing="8" GridPane.columnIndex="0">
                                 <Label text="Contact number" styleClass="field-label"/>
-                                <TextField fx:id="contactField"
-                                           text="+1 415 555 0142"
+                                <TextField fx:id="contactNumberField"
+                                           text=""
                                            promptText="+1 415 555 0142"
                                            styleClass="dark-input"/>
                             </VBox>
@@ -217,8 +217,8 @@
 
                             <VBox spacing="8" GridPane.columnIndex="0">
                                 <Label text="Member ID" styleClass="field-label"/>
-                                <TextField fx:id="memberIdField"
-                                           text="PF-1042"
+                                <TextField fx:id="memberCodeField"
+                                           text=""
                                            editable="false"
                                            focusTraversable="false"
                                            styleClass="dark-input, readonly-input"/>
@@ -273,7 +273,7 @@
                                    text="Valid through 16 Dec 2026"
                                    styleClass="plan-meta"/>
                             <Label fx:id="currentRateLabel"
-                                   text="$49.00 per month"
+                                   text="\$49.00 per month"
                                    styleClass="plan-meta"/>
                         </VBox>
                     </VBox>
@@ -284,6 +284,11 @@
                     <padding>
                         <Insets top="4"/>
                     </padding>
+                    <Label fx:id="feedbackLabel"
+                           wrapText="true"
+                           maxWidth="Infinity"
+                           HBox.hgrow="ALWAYS"
+                           styleClass="helper-text"/>
                     <Button text="Cancel"
                             onAction="#handleCancel"
                             styleClass="cancel-button"/>

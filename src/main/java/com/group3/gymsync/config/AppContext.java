@@ -1,6 +1,7 @@
 package com.group3.gymsync.config;
 
 import com.group3.gymsync.model.Admin;
+import com.group3.gymsync.model.Member;
 import com.group3.gymsync.service.AttendanceService;
 import com.group3.gymsync.service.AuthenticationService;
 import com.group3.gymsync.service.MemberService;
@@ -27,6 +28,7 @@ public final class AppContext {
     private final AttendanceService attendanceService;
     private final ReportService reportService;
     private Admin currentAdmin;
+    private Member selectedMember;
 
     public AppContext(DatabaseConnection databaseConnection) {
         this.databaseConnection = Objects.requireNonNull(databaseConnection, "databaseConnection");
@@ -93,7 +95,16 @@ public final class AppContext {
         this.currentAdmin = currentAdmin;
     }
 
+    public Member getSelectedMember() {
+        return selectedMember;
+    }
+
+    public void setSelectedMember(Member selectedMember) {
+        this.selectedMember = selectedMember;
+    }
+
     public void clearSession() {
         this.currentAdmin = null;
+        this.selectedMember = null;
     }
 }

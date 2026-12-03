@@ -15,7 +15,7 @@
 <HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.group3.gymsync.controller.DashboardController"
       styleClass="root-pane" prefWidth="1369" prefHeight="851"
-      stylesheets="@/css/dashboard.css">
+      stylesheets="@../css/dashboard.css">
 
     <!-- ================= SIDEBAR ================= -->
     <VBox styleClass="sidebar" prefWidth="218" minWidth="218" maxWidth="218">
