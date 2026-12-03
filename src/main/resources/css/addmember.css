@@ -323,6 +323,11 @@
     -fx-cursor: hand;
 }
 
+.feedback-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
 .prototype-note {
     -fx-text-fill: #6c677d;
     -fx-font-size: 12px;

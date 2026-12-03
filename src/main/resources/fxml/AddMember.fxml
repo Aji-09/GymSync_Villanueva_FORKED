@@ -18,8 +18,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="jb.gymsync.AddMemberController"
-            stylesheets="@../../../../../../NetBeansProjects/GymSync/src/main/resources/styles/addmember.css"
+            fx:controller="com.group3.gymsync.controller.MemberController"
+            stylesheets="@../css/addmember.css"
             styleClass="root-pane"
             prefWidth="1440" prefHeight="900">
 
@@ -188,7 +188,7 @@
 
                             <VBox spacing="8" GridPane.columnIndex="0">
                                 <Label text="Contact number" styleClass="field-label"/>
-                                <TextField fx:id="contactField"
+                                <TextField fx:id="contactNumberField"
                                            promptText="+1 415 555 0219"
                                            styleClass="dark-input"/>
                             </VBox>
@@ -213,8 +213,8 @@
 
                             <VBox spacing="8" GridPane.columnIndex="0">
                                 <Label text="Member ID" styleClass="field-label"/>
-                                <TextField fx:id="memberIdField"
-                                           text="PF-1429 · Assigned automatically"
+                                <TextField fx:id="memberCodeField"
+                                           promptText="Assigned automatically"
                                            editable="false"
                                            focusTraversable="false"
                                            styleClass="dark-input, readonly-input"/>
@@ -275,7 +275,7 @@
 
                             <HBox spacing="10" alignment="CENTER_LEFT">
                                 <Label text="03" styleClass="step-num"/>
-                                <Label text="Record payment & check in" styleClass="step-text"/>
+                                <Label text="Record payment &amp; check in" styleClass="step-text"/>
                             </HBox>
                         </VBox>
                     </VBox>
@@ -286,6 +286,11 @@
                     <padding>
                         <Insets top="4"/>
                     </padding>
+                    <Label fx:id="feedbackLabel"
+                           wrapText="true"
+                           maxWidth="Infinity"
+                           HBox.hgrow="ALWAYS"
+                           styleClass="feedback-label"/>
                     <Button text="Cancel"
                             onAction="#handleCancel"
                             styleClass="cancel-button"/>

@@ -112,6 +112,44 @@ class ControllerLayerTest {
     }
 
     @Test
+    void memberControllerNavigationAndLogoutActionsRouteCorrectly() throws SQLException {
+        List<ViewRoute> navigatedRoutes = new ArrayList<>();
+        LoginController loginController = new LoginController(appContext);
+        assertTrue(loginController.authenticate("admin", "adminpasswd123").isPresent());
+
+        MemberController memberController = new MemberController(appContext);
+        memberController.setNavigator(navigatedRoutes::add);
+        memberController.initialize();
+
+        memberController.handleNavDashboard();
+        memberController.handleNavMembers();
+        memberController.handleNavMemberships();
+        memberController.handleNavPayments();
+        memberController.handleNavAttendance();
+        memberController.handleNavReports();
+        memberController.handleNavRecordList();
+        memberController.handleQuickCheckIn();
+        memberController.handleMainMenu();
+        memberController.handleCancel();
+        memberController.handleLogout();
+
+        assertNull(appContext.getCurrentAdmin());
+        assertEquals(List.of(
+                ViewRoute.DASHBOARD,
+                ViewRoute.MEMBERS,
+                ViewRoute.MEMBERSHIPS,
+                ViewRoute.PAYMENTS,
+                ViewRoute.ATTENDANCE,
+                ViewRoute.REPORTS,
+                ViewRoute.MEMBERS,
+                ViewRoute.ATTENDANCE,
+                ViewRoute.DASHBOARD,
+                ViewRoute.MEMBERS,
+                ViewRoute.LOGIN
+        ), navigatedRoutes);
+    }
+
+    @Test
     void paymentAttendanceAndReportsControllersWorkEndToEnd() throws SQLException {
         MemberController memberController = new MemberController(appContext);
         MembershipController membershipController = new MembershipController(appContext);
