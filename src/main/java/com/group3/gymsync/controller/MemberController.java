@@ -169,6 +169,69 @@ public class MemberController extends BaseController {
     }
 
     @FXML
+    public void handleCreateMember() {
+        handleRegister();
+    }
+
+    @FXML
+    public void handleCancel() {
+        handleClearForm();
+        setLabel(feedbackLabel, "");
+        navigate(ViewRoute.MEMBERS);
+    }
+
+    @FXML
+    public void handleNavDashboard() {
+        navigate(ViewRoute.DASHBOARD);
+    }
+
+    @FXML
+    public void handleNavMembers() {
+        navigate(ViewRoute.MEMBERS);
+    }
+
+    @FXML
+    public void handleNavMemberships() {
+        navigate(ViewRoute.MEMBERSHIPS);
+    }
+
+    @FXML
+    public void handleNavPayments() {
+        navigate(ViewRoute.PAYMENTS);
+    }
+
+    @FXML
+    public void handleNavAttendance() {
+        navigate(ViewRoute.ATTENDANCE);
+    }
+
+    @FXML
+    public void handleNavReports() {
+        navigate(ViewRoute.REPORTS);
+    }
+
+    @FXML
+    public void handleNavRecordList() {
+        navigate(ViewRoute.MEMBERS);
+    }
+
+    @FXML
+    public void handleQuickCheckIn() {
+        navigate(ViewRoute.ATTENDANCE);
+    }
+
+    @FXML
+    public void handleMainMenu() {
+        navigate(ViewRoute.DASHBOARD);
+    }
+
+    @FXML
+    public void handleLogout() {
+        appContext.clearSession();
+        navigate(ViewRoute.LOGIN);
+    }
+
+    @FXML
     public void handleUpdate() {
         try {
             Member target = requireSelectedMember();
