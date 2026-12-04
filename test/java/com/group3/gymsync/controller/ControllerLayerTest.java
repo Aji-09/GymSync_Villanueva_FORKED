@@ -195,7 +195,6 @@ class ControllerLayerTest {
         assertEquals(1, report.getActiveMemberships());
         assertEquals(1, report.getDailyAttendance());
         assertEquals(BigDecimal.valueOf(2000), report.getTotalPayments());
-        assertEquals(BigDecimal.ZERO, report.getOutstandingBalance());
         assertSame(report, reportsController.getCurrentReport());
     }
 }

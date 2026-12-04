@@ -42,8 +42,6 @@ public class ReportsController extends BaseController {
     @FXML
     private Label totalPaymentsLabel;
     @FXML
-    private Label outstandingBalanceLabel;
-    @FXML
     private TextArea reportDetailsArea;
     @FXML
     private Label feedbackLabel;
@@ -229,7 +227,6 @@ public class ReportsController extends BaseController {
         setLabel(expiredMembershipsLabel, String.valueOf(report.getExpiredMemberships()));
         setLabel(dailyAttendanceLabel, String.valueOf(report.getDailyAttendance()));
         setLabel(totalPaymentsLabel, report.getTotalPayments().toPlainString());
-        setLabel(outstandingBalanceLabel, report.getOutstandingBalance().toPlainString());
         if (reportDetailsArea != null) {
             reportDetailsArea.setText(report.getReportDetails());
         }

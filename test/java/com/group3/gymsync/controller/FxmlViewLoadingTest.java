@@ -165,6 +165,19 @@ class FxmlViewLoadingTest {
             assertEquals("1", weeklyVisitsLabel.getText());
             assertEquals("₱49", paidRevenueLabel.getText());
         });
+
+        // dashboard.fxml counts active members regardless of whether they have an active membership
+        Member inactiveMember = appContext.getMemberService().registerMember("Bea Santos", null, null);
+        appContext.getMemberService().deactivateMember(inactiveMember.getMemberId());
+        LoadedView dashboardView = loadRouteOnFxThread(ViewRoute.DASHBOARD, routes::add);
+        runOnFxThread(() -> {
+            Label activeMembersLabel = (Label) dashboardView.namespace().get("activeMembersLabel");
+            Label totalMembersLabel = (Label) dashboardView.namespace().get("totalMembersLabel");
+            assertNotNull(activeMembersLabel);
+            assertNotNull(totalMembersLabel);
+            assertEquals("2", activeMembersLabel.getText());
+            assertEquals("3", totalMembersLabel.getText());
+        });
     }
 
     private LoadedView loadRouteOnFxThread(ViewRoute route, ViewNavigator navigator) throws Throwable {

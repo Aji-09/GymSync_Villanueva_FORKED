@@ -174,6 +174,8 @@ class ServiceLayerTest {
         Member activeMember = memberService.registerMember("Nina Cruz", null, null);
         Member expiredMember = memberService.registerMember("Omar Vega", null, null);
         Member noPlanMember = memberService.registerMember("Paul Lim", null, null);
+        Member inactiveMember = memberService.registerMember("Quinn Reyes", null, null);
+        memberService.deactivateMember(inactiveMember.getMemberId());
 
         Membership activeSub = membershipService.assignMembership(activeMember.getMemberId(), monthly.getPlanId());
         membershipService.assignMembership(
@@ -200,13 +202,13 @@ class ServiceLayerTest {
         paymentService.recordCardPayment(activeSub.getMembershipId(), 1000);
 
         ReportData report = reportService.generateReport(LocalDate.now().toString());
-        assertEquals(3, report.getTotalMembers());
+        assertEquals(4, report.getTotalMembers());
+        assertEquals(3, report.getActiveMembers());
         assertEquals(1, report.getActiveMemberships());
         assertEquals(1, report.getExpiredMemberships());
         assertEquals(1, report.getDailyAttendance());
         assertEquals(BigDecimal.valueOf(1000), report.getTotalPayments());
-        assertEquals(BigDecimal.valueOf(700), report.getOutstandingBalance());
-        assertTrue(reportService.generateSummaryText(LocalDate.now().toString()).contains("Total Members: 3"));
+        assertTrue(reportService.generateSummaryText(LocalDate.now().toString()).contains("Total Members: 4"));
         assertTrue(reportService.generateDetailedReportText(LocalDate.now().toString()).contains("GymSync"));
     }
 

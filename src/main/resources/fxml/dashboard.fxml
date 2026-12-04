@@ -125,7 +125,7 @@
                     <HBox spacing="24">
                         <VBox maxWidth="Infinity" spacing="6" styleClass="card, stat-card" HBox.hgrow="ALWAYS">
                             <Label styleClass="stat-title" text="Active members" />
-                            <Label fx:id="activeMembershipsLabel" styleClass="stat-value, stat-green" text="0" />
+                            <Label fx:id="activeMembersLabel" styleClass="stat-value, stat-green" text="0" />
                             <HBox spacing="4">
                                 <Label styleClass="stat-sub" text="of" />
                                 <Label fx:id="totalMembersLabel" styleClass="stat-sub" text="0" />
@@ -141,11 +141,6 @@
                             <Label styleClass="stat-title" text="Payments received" />
                             <Label fx:id="totalPaymentsLabel" styleClass="stat-value, stat-green" text="0" />
                             <Label styleClass="stat-sub" text="Total collected" />
-                        </VBox>
-                        <VBox maxWidth="Infinity" spacing="6" styleClass="card, stat-card" HBox.hgrow="ALWAYS">
-                            <Label styleClass="stat-title" text="Outstanding balance" />
-                            <Label fx:id="outstandingBalanceLabel" styleClass="stat-value, stat-amber" text="0" />
-                            <Label styleClass="stat-sub" text="Keep their momentum going" />
                         </VBox>
                     </HBox>
 

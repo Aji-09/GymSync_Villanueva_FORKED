@@ -1,0 +1,255 @@
+/* ============================================================
+   Prism Fit – Record list  (JavaFX CSS)
+   ============================================================ */
+
+.root-pane {
+    /* palette */
+    -pf-bg:            #0f0f14;
+    -pf-sidebar:       #121217;
+    -pf-surface:       #17171d;
+    -pf-surface-2:     #1c1c24;
+    -pf-border:        #2a2a33;
+    -pf-border-soft:   #22222a;
+    -pf-text:          #f1f1f4;
+    -pf-text-muted:    #9a9aa8;
+    -pf-text-faint:    #6e6e7c;
+    -pf-accent:        #c9b8ff;
+    -pf-accent-bg:     #2b2540;
+    -pf-accent-border: #4a3f73;
+    -pf-green:         #7fdca0;
+    -pf-amber:         #f0b45a;
+
+    -fx-background-color: -pf-bg;
+    -fx-font-family: "Inter", "Segoe UI", "SF Pro Text", sans-serif;
+    -fx-font-size: 12px;
+    -fx-text-fill: -pf-text;
+}
+
+.label { -fx-text-fill: -pf-text; }
+
+/* ---------------- Sidebar ---------------- */
+.sidebar {
+    -fx-background-color: -pf-sidebar;
+    -fx-border-color: transparent -pf-border-soft transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 28 10 18 10;
+    -fx-spacing: 24;
+}
+.brand-box { -fx-padding: 0 0 0 8; -fx-spacing: 4; }
+.brand-title { -fx-font-size: 20px; -fx-font-weight: 500; -fx-text-fill: -pf-text; }
+.brand-subtitle { -fx-font-size: 8px; -fx-text-fill: -pf-text-faint; -fx-letter-spacing: 2; }
+
+.nav-box { -fx-padding: 14 0 0 0; }
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: -pf-text-muted;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 12 10 12;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.nav-item:hover { -fx-background-color: #1a1a21; -fx-text-fill: -pf-text; }
+.nav-item-active,
+.nav-item-active:hover {
+    -fx-background-color: -pf-accent-bg;
+    -fx-text-fill: -pf-text;
+    -fx-border-color: -pf-accent-border;
+    -fx-border-radius: 8;
+}
+
+.sources-card {
+    -fx-background-color: -pf-surface;
+    -fx-border-color: -pf-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 14;
+}
+.sources-eyebrow { -fx-font-size: 8px; -fx-text-fill: -pf-text-muted; -fx-padding: 0 0 8 0; }
+.sources-headline { -fx-font-size: 16px; -fx-text-fill: -pf-text; }
+.sources-links { -fx-padding: 14 0 10 0; }
+.sources-link { -fx-font-size: 10px; -fx-text-fill: -pf-text-muted; }
+.sources-snapshot { -fx-font-size: 8px; -fx-text-fill: -pf-text-faint; -fx-padding: 4 0 0 0; }
+
+.demo-badge {
+    -fx-background-color: -pf-surface-2;
+    -fx-border-color: -pf-border;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 8px;
+    -fx-text-fill: -pf-text-muted;
+    -fx-padding: 8 0 8 0;
+}
+.logout-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -pf-text-muted;
+    -fx-font-size: 11px;
+    -fx-padding: 6 8 0 8;
+    -fx-cursor: hand;
+}
+.logout-button:hover { -fx-text-fill: -pf-text; }
+
+/* ---------------- Main area ---------------- */
+.main-scroll,
+.main-scroll > .viewport {
+    -fx-background-color: -pf-bg;
+    -fx-background: -pf-bg;
+    -fx-border-color: transparent;
+}
+.main-scroll .scroll-bar { -fx-background-color: transparent; }
+.main-scroll .scroll-bar .thumb { -fx-background-color: #2a2a33; -fx-background-radius: 6; }
+.main-scroll .scroll-bar .track,
+.main-scroll .scroll-bar .increment-button,
+.main-scroll .scroll-bar .decrement-button { -fx-background-color: transparent; -fx-padding: 0; }
+
+.main-content { -fx-padding: 22 36 28 28; -fx-background-color: -pf-bg; }
+
+.top-bar {
+    -fx-padding: 0 0 18 0;
+    -fx-border-color: transparent transparent -pf-border-soft transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.breadcrumb { -fx-font-size: 10px; -fx-text-fill: -pf-text-muted; }
+.top-date   { -fx-font-size: 10px; -fx-text-fill: -pf-text-muted; -fx-padding: 0 40 0 0; }
+.user-name  { -fx-font-size: 10px; -fx-text-fill: -pf-text; }
+.user-role  { -fx-font-size: 8px;  -fx-text-fill: -pf-text-muted; }
+
+.ghost-button {
+    -fx-background-color: -pf-surface-2;
+    -fx-border-color: -pf-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 10px;
+    -fx-padding: 9 40 9 14;
+    -fx-cursor: hand;
+}
+.ghost-button:hover { -fx-border-color: -pf-accent-border; }
+
+.page-title    { -fx-font-size: 28px; -fx-font-weight: 500; -fx-text-fill: -pf-text; }
+.page-subtitle { -fx-font-size: 11px; -fx-text-fill: -pf-text-muted; }
+
+/* ---------------- Tabs ---------------- */
+.tab-chip {
+    -fx-background-color: -pf-surface;
+    -fx-border-color: -pf-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 11 14 11 14;
+    -fx-cursor: hand;
+}
+.tab-chip:hover { -fx-border-color: -pf-accent-border; }
+.tab-chip:selected {
+    -fx-background-color: -pf-accent-bg;
+    -fx-border-color: -pf-accent-border;
+}
+.tab-chip .tab-label { -fx-font-size: 10px; -fx-text-fill: -pf-text-muted; }
+.tab-chip .tab-count { -fx-font-size: 10px; -fx-text-fill: -pf-text-muted; }
+.tab-chip:selected .tab-label,
+.tab-chip:selected .tab-count { -fx-text-fill: -pf-text; }
+
+/* ---------------- Search + filters ---------------- */
+.search-box {
+    -fx-background-color: -pf-surface;
+    -fx-border-color: -pf-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 0 14 0 14;
+    -fx-pref-height: 40;
+}
+.search-icon { -fx-text-fill: -pf-text-muted; -fx-font-size: 14px; }
+.search-field,
+.search-field:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: -pf-text;
+    -fx-prompt-text-fill: -pf-text-faint;
+    -fx-font-size: 10px;
+    -fx-highlight-fill: -pf-accent-border;
+}
+.search-box:focus-within { -fx-border-color: -pf-accent-border; }
+
+.filter-combo {
+    -fx-background-color: -pf-surface;
+    -fx-border-color: -pf-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-pref-height: 40;
+    -fx-font-size: 10px;
+}
+.filter-combo .list-cell { -fx-text-fill: -pf-text; -fx-background-color: transparent; -fx-padding: 0 0 0 8; }
+.filter-combo .arrow-button { -fx-background-color: transparent; }
+.filter-combo .arrow { -fx-background-color: -pf-text-muted; }
+.filter-combo .combo-box-popup .list-view {
+    -fx-background-color: -pf-surface-2;
+    -fx-border-color: -pf-border;
+}
+.filter-combo .combo-box-popup .list-cell:hover { -fx-background-color: -pf-accent-bg; }
+
+/* ---------------- Table card ---------------- */
+.table-card {
+    -fx-background-color: -pf-surface;
+    -fx-border-color: -pf-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+.table-card-header { -fx-padding: 18 20 14 20; }
+.table-title { -fx-font-size: 14px; -fx-font-weight: 500; -fx-text-fill: -pf-text; }
+.table-meta  { -fx-font-size: 9px; -fx-text-fill: -pf-text-muted; }
+.table-footer {
+    -fx-padding: 12 20 12 20;
+    -fx-border-color: -pf-border-soft transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.record-table {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+.record-table .column-header-background { -fx-background-color: transparent; -fx-pref-height: 30; }
+.record-table .column-header,
+.record-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -pf-border-soft transparent;
+    -fx-size: 30;
+}
+.record-table .column-header .label {
+    -fx-text-fill: -pf-text-muted;
+    -fx-font-size: 9px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 10;
+}
+.record-table .table-row-cell {
+    -fx-background-color: -pf-surface;
+    -fx-border-color: -pf-border-soft transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-text-background-color: -pf-text;
+}
+.record-table .table-row-cell:odd  { -fx-background-color: #1a1a21; }
+.record-table .table-row-cell:hover,
+.record-table .table-row-cell:selected { -fx-background-color: -pf-accent-bg; }
+.record-table .table-cell {
+    -fx-text-fill: -pf-text;
+    -fx-font-size: 10px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 10;
+}
+.record-table:focused .table-row-cell:filled:selected .table-cell { -fx-text-fill: -pf-text; }
+
+/* Cell helper classes – apply from the controller's cell factories */
+.cell-record-id { -fx-text-fill: -pf-accent; -fx-font-size: 10px; }
+.cell-member-name { -fx-font-size: 10px; -fx-font-weight: 600; -fx-text-fill: -pf-text; }
+.cell-member-code { -fx-font-size: 8px; -fx-text-fill: -pf-text-faint; }
+.cell-date-sub    { -fx-font-size: 8px; -fx-text-fill: -pf-text-faint; }
+.cell-source-link { -fx-text-fill: -pf-accent; -fx-font-size: 10px; -fx-cursor: hand; }
+
+/* Status colours */
+.status-granted,
+.status-paid,
+.status-active  { -fx-text-fill: -pf-green; -fx-font-size: 9px; }
+.status-denied,
+.status-expired { -fx-text-fill: -pf-amber; -fx-font-size: 9px; }
+
+.help-text { -fx-font-size: 9px; -fx-text-fill: -pf-text-muted; -fx-padding: 4 0 0 0; }

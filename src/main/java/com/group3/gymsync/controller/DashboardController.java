@@ -37,15 +37,13 @@ public class DashboardController extends BaseController {
     @FXML
     private Label totalMembersLabel;
     @FXML
-    private Label activeMembershipsLabel;
+    private Label activeMembersLabel;
     @FXML
     private Label expiredMembershipsLabel;
     @FXML
     private Label dailyAttendanceLabel;
     @FXML
     private Label totalPaymentsLabel;
-    @FXML
-    private Label outstandingBalanceLabel;
     @FXML
     private Label statusLabel;
     @FXML
@@ -116,11 +114,10 @@ public class DashboardController extends BaseController {
         ReportData report = appContext.getReportService().generateReport();
 
         setLabel(totalMembersLabel, String.valueOf(report.getTotalMembers()));
-        setLabel(activeMembershipsLabel, String.valueOf(report.getActiveMemberships()));
+        setLabel(activeMembersLabel, String.valueOf(report.getActiveMembers()));
         setLabel(expiredMembershipsLabel, String.valueOf(report.getExpiredMemberships()));
         setLabel(dailyAttendanceLabel, String.valueOf(report.getDailyAttendance()));
         setLabel(totalPaymentsLabel, "₱" + report.getTotalPayments().toPlainString());
-        setLabel(outstandingBalanceLabel, "₱" + report.getOutstandingBalance().toPlainString());
 
         populateDashboardWidgets();
         return report;

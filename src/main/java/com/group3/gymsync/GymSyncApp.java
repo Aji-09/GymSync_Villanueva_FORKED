@@ -20,6 +20,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+
 import java.io.IOException;
 import java.net.URL;
 import java.sql.SQLException;
@@ -37,6 +38,7 @@ public class GymSyncApp extends Application {
     private SQLException initializationError;
     private Stage primaryStage;
     private WindowChrome windowChrome;
+
 
     @Override
     public void init() {

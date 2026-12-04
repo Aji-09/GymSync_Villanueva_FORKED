@@ -5,24 +5,32 @@ import java.util.List;
 
 public class ReportData {
     private int totalMembers;
+    private int activeMembers;
     private int activeMemberships;
     private int expiredMemberships;
     private int dailyAttendance;
     private BigDecimal totalPayments;
-    private BigDecimal outstandingBalance;
 
     public ReportData() {
         this.totalPayments = BigDecimal.ZERO;
-        this.outstandingBalance = BigDecimal.ZERO;
     }
 
     public void calculateStatistics(List<Member> members, List<Membership> memberships,
                                     List<Attendance> attendances, List<Payment> payments) {
         this.totalMembers = members != null ? members.size() : 0;
 
+        int activeMemberCount = 0;
+        if (members != null) {
+            for (Member member : members) {
+                if (Member.STATUS_ACTIVE.equalsIgnoreCase(member.getStatus())) {
+                    activeMemberCount++;
+                }
+            }
+        }
+        this.activeMembers = activeMemberCount;
+
         int activeCount = 0;
         int expiredCount = 0;
-        long totalExpectedFees = 0;
 
         if (memberships != null) {
             for (Membership m : memberships) {
@@ -31,7 +39,6 @@ public class ReportData {
                 } else if (Membership.STATUS_ACTIVE.equalsIgnoreCase(m.getStatus())) {
                     activeCount++;
                 }
-                totalExpectedFees += m.getTotalFee();
             }
         }
         this.activeMemberships = activeCount;
@@ -50,16 +57,11 @@ public class ReportData {
         }
 
         this.totalPayments = BigDecimal.valueOf(paidSum);
-        long balance = Math.max(0L, totalExpectedFees - paidSum);
-        this.outstandingBalance = BigDecimal.valueOf(balance);
     }
 
     public void calculateStatistics() {
         if (totalPayments == null) {
             totalPayments = BigDecimal.ZERO;
-        }
-        if (outstandingBalance == null) {
-            outstandingBalance = BigDecimal.ZERO;
         }
     }
 
@@ -68,8 +70,7 @@ public class ReportData {
                ", Active Memberships: " + activeMemberships +
                ", Expired Memberships: " + expiredMemberships +
                ", Daily Check-ins: " + dailyAttendance +
-               ", Total Payments: " + totalPayments +
-               ", Outstanding Balance: " + outstandingBalance;
+               ", Total Payments: " + totalPayments;
     }
 
     public String getReportDetails() {
@@ -78,8 +79,7 @@ public class ReportData {
                "Active Memberships   : " + activeMemberships + "\n" +
                "Expired Memberships  : " + expiredMemberships + "\n" +
                "Daily Attendance     : " + dailyAttendance + "\n" +
-               "Total Payments       : " + totalPayments + "\n" +
-               "Outstanding Balance  : " + outstandingBalance;
+               "Total Payments       : " + totalPayments;
     }
 
     public int getTotalMembers() {
@@ -88,6 +88,14 @@ public class ReportData {
 
     public void setTotalMembers(int totalMembers) {
         this.totalMembers = totalMembers;
+    }
+
+    public int getActiveMembers() {
+        return activeMembers;
+    }
+
+    public void setActiveMembers(int activeMembers) {
+        this.activeMembers = activeMembers;
     }
 
     public int getActiveMemberships() {
@@ -120,13 +128,5 @@ public class ReportData {
 
     public void setTotalPayments(BigDecimal totalPayments) {
         this.totalPayments = totalPayments;
-    }
-
-    public BigDecimal getOutstandingBalance() {
-        return outstandingBalance;
-    }
-
-    public void setOutstandingBalance(BigDecimal outstandingBalance) {
-        this.outstandingBalance = outstandingBalance;
     }
 }
