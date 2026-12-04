@@ -166,6 +166,11 @@ public class MembershipService {
             throw new IllegalArgumentException("Cancelled memberships cannot be renewed.");
         }
 
+        Optional<Membership> activeOther = getActiveMembershipForMember(membership.getMemberId());
+        if (activeOther.isPresent() && activeOther.get().getMembershipId() != membership.getMembershipId()) {
+            throw new IllegalArgumentException("Member already has another active membership.");
+        }
+
         int targetPlanId = newPlanId != null ? newPlanId : membership.getPlanId();
         MembershipPlan plan = planDAO.findById(targetPlanId)
                 .orElseThrow(() -> new IllegalArgumentException("Membership plan not found."));
@@ -196,7 +201,13 @@ public class MembershipService {
     }
 
     public boolean activateMembership(int membershipId) throws SQLException {
-        return updateMembershipStatus(membershipId, Membership.STATUS_ACTIVE);
+        Membership membership = membershipDAO.findById(membershipId)
+                .orElseThrow(() -> new IllegalArgumentException("Membership not found."));
+        Optional<Membership> activeOther = getActiveMembershipForMember(membership.getMemberId());
+        if (activeOther.isPresent() && activeOther.get().getMembershipId() != membershipId) {
+            throw new IllegalArgumentException("Member already has another active membership.");
+        }
+        return membershipDAO.updateStatus(membershipId, Membership.STATUS_ACTIVE);
     }
 
     public Optional<Membership> getMembershipById(int membershipId) throws SQLException {

@@ -10,6 +10,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
@@ -119,6 +120,7 @@ public class MembershipController extends BaseController {
 
     @FXML
     public void initialize() {
+        populateTopBarContext();
         configurePlanControls();
         configureMembershipControls();
         configureRegisterTable();
@@ -138,6 +140,7 @@ public class MembershipController extends BaseController {
     }
 
     public void loadAll() throws SQLException {
+        appContext.getMembershipService().refreshExpiredMemberships();
         plans.setAll(appContext.getMembershipService().getAllPlans());
         memberships.setAll(appContext.getMembershipService().getAllMemberships());
         activeMembers.setAll(appContext.getMemberService().getActiveMembers());
@@ -208,6 +211,7 @@ public class MembershipController extends BaseController {
 
     @FXML
     public void handleRefresh() {
+        populateTopBarContext();
         try {
             loadAll();
             setLabel(feedbackLabel, "");
@@ -218,12 +222,12 @@ public class MembershipController extends BaseController {
 
     @FXML
     public void handleAssignDailyPass() {
-        openAssignPlanDialog("Daily", 1, 12, "Access for one calendar day.");
+        openAssignPlanDialog("Daily", 1, 100, "Access for one calendar day.");
     }
 
     @FXML
     public void handleAssignMonthlyPlan() {
-        openAssignPlanDialog("Monthly", 30, 49, "30 consecutive days of gym access.");
+        openAssignPlanDialog("Monthly", 30, 1100, "30 consecutive days of gym access.");
     }
 
     @FXML
@@ -360,7 +364,7 @@ public class MembershipController extends BaseController {
 
             Dialog<ButtonType> dialog = new Dialog<>();
             dialog.setTitle("Assign " + plan.getPlanName() + " Membership");
-            dialog.setHeaderText(plan.getPlanName() + " (" + plan.getDurationDays() + " days · $"
+            dialog.setHeaderText(plan.getPlanName() + " (" + plan.getDurationDays() + " days · ₱"
                     + plan.getStandardFee() + ")");
 
             ButtonType assignBtn = new ButtonType("Assign Membership", ButtonBar.ButtonData.OK_DONE);
@@ -373,14 +377,29 @@ public class MembershipController extends BaseController {
 
             DatePicker dialogStartDate = new DatePicker(LocalDate.now());
             TextField dialogCustomFee = new TextField("0");
-            Label totalPreview = new Label("$" + plan.getStandardFee());
+            Label totalPreview = new Label("₱" + plan.getStandardFee());
+            Node assignBtnNode = dialog.getDialogPane().lookupButton(assignBtn);
 
             dialogCustomFee.textProperty().addListener((obs, o, n) -> {
                 try {
                     int custom = parseOptionalIntOrZero(n, "Custom fee");
-                    totalPreview.setText("$" + (plan.getStandardFee() + custom));
+                    int total = plan.getStandardFee() + custom;
+                    if (total < 0) {
+                        totalPreview.setText("Total cannot be negative");
+                        if (assignBtnNode != null) {
+                            assignBtnNode.setDisable(true);
+                        }
+                    } else {
+                        totalPreview.setText("₱" + total);
+                        if (assignBtnNode != null) {
+                            assignBtnNode.setDisable(false);
+                        }
+                    }
                 } catch (IllegalArgumentException ex) {
                     totalPreview.setText("Invalid fee");
+                    if (assignBtnNode != null) {
+                        assignBtnNode.setDisable(true);
+                    }
                 }
             });
 
@@ -392,7 +411,7 @@ public class MembershipController extends BaseController {
             grid.add(dialogMemberCombo, 1, 0);
             grid.add(new Label("Start date:"), 0, 1);
             grid.add(dialogStartDate, 1, 1);
-            grid.add(new Label("Custom fee ($):"), 0, 2);
+            grid.add(new Label("Custom fee (₱):"), 0, 2);
             grid.add(dialogCustomFee, 1, 2);
             grid.add(new Label("Total due:"), 0, 3);
             grid.add(totalPreview, 1, 3);
@@ -475,7 +494,7 @@ public class MembershipController extends BaseController {
             colValidThrough.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getEndDate()));
         }
         if (colFee != null) {
-            colFee.setCellValueFactory(cell -> new ReadOnlyStringWrapper("$" + cell.getValue().getTotalFee()));
+            colFee.setCellValueFactory(cell -> new ReadOnlyStringWrapper("₱" + cell.getValue().getTotalFee()));
         }
         if (colAction != null) {
             colAction.setCellFactory(col -> new TableCell<>() {
@@ -487,7 +506,10 @@ public class MembershipController extends BaseController {
                     renewBtn.getStyleClass().add("row-action-link");
                     cancelBtn.getStyleClass().add("row-action-link");
                     renewBtn.setOnAction(e -> {
-                        Membership m = getTableView().getItems().get(getIndex());
+                        Membership m = getTableRow() != null ? getTableRow().getItem() : null;
+                        if (m == null) {
+                            return;
+                        }
                         try {
                             Membership renewed = renewMembership(m.getMembershipId(), null, 0);
                             showInfo(feedbackLabel, "Renewed " + renewed.getMembershipCode()
@@ -497,7 +519,18 @@ public class MembershipController extends BaseController {
                         }
                     });
                     cancelBtn.setOnAction(e -> {
-                        Membership m = getTableView().getItems().get(getIndex());
+                        Membership m = getTableRow() != null ? getTableRow().getItem() : null;
+                        if (m == null) {
+                            return;
+                        }
+                        boolean confirmed = confirmAction(
+                                "Cancel Membership",
+                                "Cancel " + m.getMembershipCode() + "?",
+                                "Cancelled memberships cannot be renewed or used for gym check-in."
+                        );
+                        if (!confirmed) {
+                            return;
+                        }
                         try {
                             cancelMembership(m.getMembershipId());
                             showInfo(feedbackLabel, "Cancelled " + m.getMembershipCode() + ".");
@@ -510,10 +543,10 @@ public class MembershipController extends BaseController {
                 @Override
                 protected void updateItem(Void item, boolean empty) {
                     super.updateItem(item, empty);
-                    if (empty) {
+                    Membership m = getTableRow() != null ? getTableRow().getItem() : null;
+                    if (empty || m == null) {
                         setGraphic(null);
                     } else {
-                        Membership m = getTableView().getItems().get(getIndex());
                         boolean cancelled = Membership.STATUS_CANCELLED.equals(m.getStatus());
                         renewBtn.setDisable(cancelled);
                         cancelBtn.setDisable(cancelled);

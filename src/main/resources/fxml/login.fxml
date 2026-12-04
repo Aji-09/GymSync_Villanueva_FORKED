@@ -5,7 +5,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="720" prefWidth="1280" styleClass="root-pane" stylesheets="@../css/login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group3.gymsync.controller.LoginController">
+<BorderPane prefHeight="760" prefWidth="1280" styleClass="root-pane" stylesheets="@../css/login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group3.gymsync.controller.LoginController">
     
     
     <!-- LEFT PANEL: 3D Visual / Media Card -->
@@ -19,7 +19,6 @@
                 <ImageView fx:id="heroImageView" fitHeight="520" fitWidth="420" preserveRatio="true" smooth="true" />
                 <!-- Subtle decorative fallback shape when no image is set -->
                 <Region fx:id="fallbackArt" maxHeight="360" maxWidth="240" styleClass="iridescent-orb" />
-            <BorderPane prefHeight="200.0" prefWidth="200.0" />
             </StackPane>
         </StackPane>
     </left>
@@ -100,8 +99,8 @@
                     <Insets bottom="24" left="40" right="40" top="12" />
                 </padding>
                 <Label styleClass="footer-text" text="© 2026 Prism Fit" />
-                <Hyperlink styleClass="footer-link" text="Privacy policy" />
-                <Hyperlink styleClass="footer-link" text="Terms" />
+                <Hyperlink fx:id="privacyPolicyLink" styleClass="footer-link" text="Privacy policy" />
+                <Hyperlink fx:id="termsLink" styleClass="footer-link" text="Terms" />
             </HBox>
         </VBox>
     </center>

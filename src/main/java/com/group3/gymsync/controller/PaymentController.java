@@ -11,7 +11,9 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
@@ -25,6 +27,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.util.StringConverter;
 
 import java.sql.SQLException;
@@ -122,6 +125,8 @@ public class PaymentController extends BaseController {
     @FXML
     private TableColumn<Payment, String> colTime;
     @FXML
+    private TableColumn<Payment, Void> colAction;
+    @FXML
     private Label tableSummaryLabel;
     @FXML
     private Label awaitingLabel;
@@ -132,6 +137,7 @@ public class PaymentController extends BaseController {
 
     @FXML
     public void initialize() {
+        populateTopBarContext();
         configureLegacyControls();
         configurePaymentsViewControls();
         handleRefresh();
@@ -226,6 +232,7 @@ public class PaymentController extends BaseController {
 
     @FXML
     public void handleRefresh() {
+        populateTopBarContext();
         try {
             loadAll();
             refreshSelectedMembershipBalance();
@@ -411,6 +418,7 @@ public class PaymentController extends BaseController {
             Label dialogChangeLabel = new Label("₱0");
             Label dialogBalanceLabel = new Label("₱0");
             DatePicker dialogDatePicker = new DatePicker(LocalDate.now());
+            Node saveBtnNode = dialog.getDialogPane().lookupButton(saveBtn);
 
             Runnable updateBalanceAndPrefill = () -> {
                 Membership selected = dialogMembershipCombo.getValue();
@@ -436,16 +444,28 @@ public class PaymentController extends BaseController {
                 boolean isCashPaid = Payment.METHOD_CASH.equals(dialogMethodCombo.getValue())
                         && Payment.STATUS_PAID.equals(dialogStatusCombo.getValue());
                 dialogReceivedField.setDisable(!isCashPaid);
-                if (!isCashPaid) {
-                    dialogChangeLabel.setText("—");
-                    return;
-                }
+                boolean valid = false;
                 try {
                     int amt = parseRequiredInt(dialogAmountField.getText(), "Amount");
-                    int rec = parseRequiredInt(dialogReceivedField.getText(), "Amount received");
-                    dialogChangeLabel.setText("₱" + Math.max(0, rec - amt));
+                    if (amt <= 0) {
+                        dialogChangeLabel.setText("Amount must be > 0");
+                    } else if (!isCashPaid) {
+                        dialogChangeLabel.setText("—");
+                        valid = true;
+                    } else {
+                        int rec = parseRequiredInt(dialogReceivedField.getText(), "Amount received");
+                        if (rec < amt) {
+                            dialogChangeLabel.setText("Insufficient cash");
+                        } else {
+                            dialogChangeLabel.setText("₱" + (rec - amt));
+                            valid = true;
+                        }
+                    }
                 } catch (IllegalArgumentException ex) {
                     dialogChangeLabel.setText("—");
+                }
+                if (saveBtnNode != null) {
+                    saveBtnNode.setDisable(!valid);
                 }
             };
 
@@ -583,6 +603,73 @@ public class PaymentController extends BaseController {
         if (colTime != null) {
             colTime.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getPaymentDate()));
             colTime.setCellFactory(col -> styledCell("muted-cell"));
+        }
+        if (colAction != null) {
+            colAction.setCellFactory(col -> new TableCell<>() {
+                private final Button payBtn = new Button("Pay");
+                private final Button refundBtn = new Button("Refund");
+                private final Button voidBtn = new Button("Void");
+                private final HBox box = new HBox(4);
+
+                {
+                    payBtn.getStyleClass().add("row-action-link");
+                    refundBtn.getStyleClass().add("row-action-link");
+                    voidBtn.getStyleClass().add("row-action-link");
+                    payBtn.setOnAction(e -> {
+                        Payment p = getTableRow() != null ? getTableRow().getItem() : null;
+                        if (p == null) {
+                            return;
+                        }
+                        try {
+                            markAsPaid(p.getPaymentId());
+                            showInfo(feedbackLabel, "Marked payment paid: " + p.getPaymentCode());
+                        } catch (IllegalArgumentException | SQLException ex) {
+                            showError(feedbackLabel, ex);
+                        }
+                    });
+                    refundBtn.setOnAction(e -> {
+                        Payment p = getTableRow() != null ? getTableRow().getItem() : null;
+                        if (p == null) {
+                            return;
+                        }
+                        try {
+                            refundPayment(p.getPaymentId());
+                            showInfo(feedbackLabel, "Refunded payment: " + p.getPaymentCode());
+                        } catch (IllegalArgumentException | SQLException ex) {
+                            showError(feedbackLabel, ex);
+                        }
+                    });
+                    voidBtn.setOnAction(e -> {
+                        Payment p = getTableRow() != null ? getTableRow().getItem() : null;
+                        if (p == null) {
+                            return;
+                        }
+                        try {
+                            voidPayment(p.getPaymentId());
+                            showInfo(feedbackLabel, "Voided payment: " + p.getPaymentCode());
+                        } catch (IllegalArgumentException | SQLException ex) {
+                            showError(feedbackLabel, ex);
+                        }
+                    });
+                }
+
+                @Override
+                protected void updateItem(Void item, boolean empty) {
+                    super.updateItem(item, empty);
+                    Payment p = getTableRow() != null ? getTableRow().getItem() : null;
+                    if (empty || p == null) {
+                        setGraphic(null);
+                        return;
+                    }
+                    box.getChildren().clear();
+                    if (Payment.STATUS_PENDING.equals(p.getStatus())) {
+                        box.getChildren().addAll(payBtn, voidBtn);
+                    } else if (Payment.STATUS_PAID.equals(p.getStatus())) {
+                        box.getChildren().addAll(refundBtn, voidBtn);
+                    }
+                    setGraphic(box.getChildren().isEmpty() ? null : box);
+                }
+            });
         }
 
         ContextMenu rowMenu = new ContextMenu();

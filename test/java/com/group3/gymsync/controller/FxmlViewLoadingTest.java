@@ -1,5 +1,7 @@
 package com.group3.gymsync.controller;
 
+import com.group3.gymsync.GymSyncApp;
+import com.group3.gymsync.WindowChrome;
 import com.group3.gymsync.config.AppContext;
 import com.group3.gymsync.config.DatabaseConnection;
 import com.group3.gymsync.model.Member;
@@ -8,8 +10,13 @@ import com.group3.gymsync.model.MembershipPlan;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Region;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -71,7 +78,53 @@ class FxmlViewLoadingTest {
             LoadedView view = loadRouteOnFxThread(route, ignored -> {});
             assertNotNull(view.root(), "Loaded root was null for " + route);
             assertFalse(view.root().getStylesheets().isEmpty(), "Missing stylesheet on " + route);
+            Region rootRegion = assertInstanceOf(Region.class, view.root(), "Expected Region root for " + route);
+            assertEquals(GymSyncApp.DEFAULT_WINDOW_WIDTH, rootRegion.getPrefWidth(),
+                    "Inconsistent prefWidth on " + route);
+            assertEquals(GymSyncApp.DEFAULT_WINDOW_HEIGHT, rootRegion.getPrefHeight(),
+                    "Inconsistent prefHeight on " + route);
         }
+    }
+
+    @Test
+    void primaryStageUsesFramelessChromeWithWindowControlsAndConsistentSceneSize() throws Throwable {
+        runOnFxThread(() -> {
+            Stage stage = new Stage();
+            GymSyncApp app = new GymSyncApp();
+            app.configurePrimaryStage(stage, appContext);
+            app.navigateTo(ViewRoute.LOGIN);
+
+            assertEquals(StageStyle.UNDECORATED, stage.getStyle());
+            assertTrue(stage.isResizable());
+
+            Scene initialScene = stage.getScene();
+            assertNotNull(initialScene);
+            WindowChrome chrome = assertInstanceOf(WindowChrome.class, initialScene.getRoot());
+            assertNotNull(assertInstanceOf(Button.class, chrome.lookup("#windowMinimizeButton")));
+            assertNotNull(assertInstanceOf(Button.class, chrome.lookup("#windowMaximizeButton")));
+            assertNotNull(assertInstanceOf(Button.class, chrome.lookup("#windowCloseButton")));
+
+            double expectedWidth = initialScene.getWidth();
+            double expectedHeight = initialScene.getHeight();
+            assertTrue(expectedWidth >= stage.getMinWidth());
+            assertTrue(expectedHeight >= stage.getMinHeight());
+
+            app.navigateTo(ViewRoute.DASHBOARD);
+            assertSame(initialScene, stage.getScene());
+            assertEquals(expectedWidth, stage.getScene().getWidth());
+            assertEquals(expectedHeight, stage.getScene().getHeight());
+
+            app.navigateTo(ViewRoute.MEMBERS);
+            assertSame(initialScene, stage.getScene());
+            assertEquals(expectedWidth, stage.getScene().getWidth());
+            assertEquals(expectedHeight, stage.getScene().getHeight());
+
+            assertFalse(chrome.isWindowMaximized());
+            chrome.toggleMaximize();
+            assertTrue(chrome.isWindowMaximized());
+            chrome.toggleMaximize();
+            assertFalse(chrome.isWindowMaximized());
+        });
     }
 
     @Test

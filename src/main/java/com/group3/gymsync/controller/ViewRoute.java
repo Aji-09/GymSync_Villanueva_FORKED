@@ -13,7 +13,8 @@ public enum ViewRoute {
     MEMBERSHIPS("/fxml/Memberships.fxml", "GymSync - Memberships"),
     PAYMENTS("/fxml/Payments.fxml", "GymSync - Payments"),
     ATTENDANCE("/fxml/Attendance.fxml", "GymSync - Attendance"),
-    REPORTS("/fxml/Reports.fxml", "GymSync - Reports");
+    REPORTS("/fxml/Reports.fxml", "GymSync - Reports"),
+    RECORD_LIST("/fxml/RecordList.fxml", "GymSync - Record List");
 
     private final String fxmlPath;
     private final String windowTitle;

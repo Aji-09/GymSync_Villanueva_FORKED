@@ -10,6 +10,7 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -96,6 +97,10 @@ public class AttendanceController extends BaseController {
     @FXML
     private TableColumn<Attendance, String> colAccess;
     @FXML
+    private TableColumn<Attendance, Void> colAction;
+    @FXML
+    private Label attendanceLogDateLabel;
+    @FXML
     private Label recentFooterLabel;
 
     public AttendanceController(AppContext appContext) {
@@ -104,6 +109,10 @@ public class AttendanceController extends BaseController {
 
     @FXML
     public void initialize() {
+        populateTopBarContext();
+        if (attendanceLogDateLabel != null) {
+            attendanceLogDateLabel.setText(LocalDate.now().toString());
+        }
         if (filterDatePicker != null) {
             filterDatePicker.setValue(LocalDate.now());
         }
@@ -188,8 +197,9 @@ public class AttendanceController extends BaseController {
             if (expiredMember != null) {
                 if (lookupField != null) {
                     lookupField.setText(expiredMember.getMemberCode());
+                } else {
+                    renderMemberPreview(expiredMember);
                 }
-                renderMemberPreview(expiredMember);
                 showError(verifyFeedbackLabel, new IllegalStateException(
                         "Expired membership preview: check-in will be denied."));
             } else {
@@ -266,6 +276,7 @@ public class AttendanceController extends BaseController {
 
     @FXML
     public void handleRefresh() {
+        populateTopBarContext();
         try {
             if (filterDatePicker != null && filterDatePicker.getValue() != null) {
                 loadAttendanceForDate(filterDatePicker.getValue().toString());
@@ -299,11 +310,19 @@ public class AttendanceController extends BaseController {
         if (byCode.isPresent()) {
             return byCode;
         }
+        List<Member> allMembers = appContext.getMemberService().getAllMembers();
         String lower = query.toLowerCase(Locale.ROOT);
-        for (Member member : appContext.getMemberService().getAllMembers()) {
+        for (Member member : allMembers) {
             if (member.getContactNumber() != null && member.getContactNumber().trim().equalsIgnoreCase(query)) {
                 return Optional.of(member);
             }
+        }
+        for (Member member : allMembers) {
+            if (member.getFullName() != null && member.getFullName().trim().equalsIgnoreCase(query)) {
+                return Optional.of(member);
+            }
+        }
+        for (Member member : allMembers) {
             if (member.getMemberCode() != null && member.getMemberCode().toLowerCase(Locale.ROOT).contains(lower)) {
                 return Optional.of(member);
             }
@@ -498,6 +517,42 @@ public class AttendanceController extends BaseController {
                     getStyleClass().add(text.startsWith("Access granted")
                             ? "access-granted-cell"
                             : "access-denied-cell");
+                }
+            });
+        }
+        if (colAction != null) {
+            colAction.setCellFactory(col -> new TableCell<>() {
+                private final Button checkOutBtn = new Button("Check out");
+
+                {
+                    checkOutBtn.getStyleClass().add("row-action-link");
+                    checkOutBtn.setOnAction(e -> {
+                        Attendance a = getTableRow() != null ? getTableRow().getItem() : null;
+                        if (a == null) {
+                            return;
+                        }
+                        Label targetFeedback = verifyFeedbackLabel != null ? verifyFeedbackLabel : feedbackLabel;
+                        try {
+                            Attendance updated = checkOutAttendance(a.getAttendanceId());
+                            showInfo(targetFeedback, "Checked out at " + updated.getCheckOut());
+                        } catch (IllegalArgumentException | SQLException ex) {
+                            showError(targetFeedback, ex);
+                        }
+                    });
+                }
+
+                @Override
+                protected void updateItem(Void item, boolean empty) {
+                    super.updateItem(item, empty);
+                    Attendance a = getTableRow() != null ? getTableRow().getItem() : null;
+                    if (empty || a == null) {
+                        setGraphic(null);
+                        return;
+                    }
+                    boolean canCheckOut = Attendance.ACCESS_GRANTED.equals(a.getAccessResult())
+                            && (a.getCheckOut() == null || a.getCheckOut().isBlank());
+                    checkOutBtn.setDisable(!canCheckOut);
+                    setGraphic(checkOutBtn);
                 }
             });
         }

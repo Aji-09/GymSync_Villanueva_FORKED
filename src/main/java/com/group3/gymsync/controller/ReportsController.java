@@ -13,7 +13,10 @@ import javafx.scene.layout.Region;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.TextStyle;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * FXML-ready controller for administrative summary and date-range reports.
@@ -73,6 +76,22 @@ public class ReportsController extends BaseController {
     @FXML
     private Region revBlock3;
     @FXML
+    private Label reportsPeriodLabel;
+    @FXML
+    private Label barDay1;
+    @FXML
+    private Label barDay2;
+    @FXML
+    private Label barDay3;
+    @FXML
+    private Label barDay4;
+    @FXML
+    private Label barDay5;
+    @FXML
+    private Label barDay6;
+    @FXML
+    private Label barDay7;
+    @FXML
     private Label weeklyVisitsLabel;
     @FXML
     private Label avgDailyVisitsLabel;
@@ -87,6 +106,7 @@ public class ReportsController extends BaseController {
 
     @FXML
     public void initialize() {
+        populateTopBarContext();
         if (reportDatePicker != null) {
             reportDatePicker.setValue(LocalDate.now());
         }
@@ -198,6 +218,7 @@ public class ReportsController extends BaseController {
 
     @FXML
     public void handleRefresh() {
+        populateTopBarContext();
         handleGenerateDailyReport();
     }
 
@@ -219,14 +240,19 @@ public class ReportsController extends BaseController {
             return;
         }
         LocalDate today = LocalDate.now();
+        setLabel(reportsPeriodLabel, "Live records  ·  "
+                + today.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)));
+
         List<Attendance> allAttendance = appContext.getAttendanceService().getAllAttendance();
         Region[] bars = {barWed, barThu1, barFri, barSat, barSun, barMon, barTue};
+        Label[] dayLabels = {barDay1, barDay2, barDay3, barDay4, barDay5, barDay6, barDay7};
         int[] dailyCounts = new int[7];
         int maxCount = 1;
         int weeklySum = 0;
 
         for (int i = 0; i < 7; i++) {
-            String dayPrefix = today.minusDays(6 - i).toString();
+            LocalDate day = today.minusDays(6 - i);
+            String dayPrefix = day.toString();
             int count = (int) allAttendance.stream()
                     .filter(a -> Attendance.ACCESS_GRANTED.equals(a.getAccessResult()))
                     .filter(a -> a.getCheckIn() != null && a.getCheckIn().startsWith(dayPrefix))
@@ -236,6 +262,7 @@ public class ReportsController extends BaseController {
             if (count > maxCount) {
                 maxCount = count;
             }
+            setLabel(dayLabels[i], day.getDayOfWeek().getDisplayName(TextStyle.NARROW, Locale.ENGLISH));
         }
 
         for (int i = 0; i < bars.length; i++) {
