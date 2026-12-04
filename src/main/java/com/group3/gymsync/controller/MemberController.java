@@ -1,27 +1,54 @@
 package com.group3.gymsync.controller;
 
 import com.group3.gymsync.config.AppContext;
+import com.group3.gymsync.model.Attendance;
 import com.group3.gymsync.model.Member;
+import com.group3.gymsync.model.Membership;
+import com.group3.gymsync.model.MembershipPlan;
+import com.group3.gymsync.model.Payment;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.VBox;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 /**
- * FXML-ready controller for gym member registration, updates, search, and status management.
+ * FXML-ready controller for gym member registration, updates, search, profile, and status management.
  */
 public class MemberController extends BaseController {
+    private static final int PAGE_SIZE = 8;
+
     private final ObservableList<Member> members = FXCollections.observableArrayList();
+    private final ObservableList<Member> pagedMembers = FXCollections.observableArrayList();
+    private final Map<Integer, Membership> latestMembershipByMember = new HashMap<>();
+    private final Map<Integer, MembershipPlan> plansById = new HashMap<>();
+    private List<Member> filteredMembers = new ArrayList<>();
+    private int currentPage = 1;
     private Member selectedMember;
 
+    // Shared & Add/Edit fields
     @FXML
     private TextField searchField;
     @FXML
@@ -33,7 +60,13 @@ public class MemberController extends BaseController {
     @FXML
     private TextField emailField;
     @FXML
+    private TextField recordStatusField;
+    @FXML
     private ComboBox<String> statusComboBox;
+    @FXML
+    private Label feedbackLabel;
+
+    // Legacy table fields (kept for programmatic / alternate view compatibility)
     @FXML
     private TableView<Member> memberTable;
     @FXML
@@ -48,8 +81,82 @@ public class MemberController extends BaseController {
     private TableColumn<Member, String> dateRegisteredColumn;
     @FXML
     private TableColumn<Member, String> statusColumn;
+
+    // Members.fxml fields
     @FXML
-    private Label feedbackLabel;
+    private ComboBox<String> membershipFilter;
+    @FXML
+    private ComboBox<String> statusFilter;
+    @FXML
+    private Label totalMembersLabel;
+    @FXML
+    private Label statusBreakdownLabel;
+    @FXML
+    private TableView<Member> membersTable;
+    @FXML
+    private TableColumn<Member, String> colMember;
+    @FXML
+    private TableColumn<Member, String> colMemberId;
+    @FXML
+    private TableColumn<Member, String> colContact;
+    @FXML
+    private TableColumn<Member, String> colMembership;
+    @FXML
+    private TableColumn<Member, String> colStatus;
+    @FXML
+    private TableColumn<Member, String> colValidThrough;
+    @FXML
+    private TableColumn<Member, Void> colAction;
+    @FXML
+    private Label showingLabel;
+    @FXML
+    private Button prevPageBtn;
+    @FXML
+    private Button page1Btn;
+    @FXML
+    private Button page2Btn;
+    @FXML
+    private Button page3Btn;
+    @FXML
+    private Button lastPageBtn;
+    @FXML
+    private Button nextPageBtn;
+
+    // EditMember.fxml fields
+    @FXML
+    private Label pageSubtitleLabel;
+    @FXML
+    private Label currentPlanLabel;
+    @FXML
+    private Label currentValidityLabel;
+    @FXML
+    private Label currentRateLabel;
+
+    // MemberProfile.fxml fields
+    @FXML
+    private Label headerNameLabel;
+    @FXML
+    private Label headerSubLabel;
+    @FXML
+    private Label bannerNameLabel;
+    @FXML
+    private Label membershipBadgeLabel;
+    @FXML
+    private Label bannerMetaLabel;
+    @FXML
+    private Label fullNameValue;
+    @FXML
+    private Label contactValue;
+    @FXML
+    private Label emailValue;
+    @FXML
+    private Label memberIdValue;
+    @FXML
+    private Label membershipPriceLabel;
+    @FXML
+    private Label membershipPeriodLabel;
+    @FXML
+    private VBox historyListBox;
 
     public MemberController(AppContext appContext) {
         super(appContext);
@@ -57,41 +164,12 @@ public class MemberController extends BaseController {
 
     @FXML
     public void initialize() {
-        if (statusComboBox != null) {
-            statusComboBox.setItems(FXCollections.observableArrayList(
-                    Member.STATUS_ACTIVE, Member.STATUS_INACTIVE
-            ));
-            statusComboBox.getSelectionModel().select(Member.STATUS_ACTIVE);
-        }
-
-        if (codeColumn != null) {
-            codeColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getMemberCode()));
-        }
-        if (fullNameColumn != null) {
-            fullNameColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getFullName()));
-        }
-        if (contactColumn != null) {
-            contactColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getContactNumber()));
-        }
-        if (emailColumn != null) {
-            emailColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getEmail()));
-        }
-        if (dateRegisteredColumn != null) {
-            dateRegisteredColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getDateRegistered()));
-        }
-        if (statusColumn != null) {
-            statusColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getStatus()));
-        }
-
-        if (memberTable != null) {
-            memberTable.setItems(members);
-            memberTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-                selectedMember = newVal;
-                populateForm(newVal);
-            });
-        }
-
+        configureLegacyControls();
+        configureMembersDirectoryControls();
         handleRefresh();
+        if (isEditOrProfileView()) {
+            loadSelectedMemberDetails();
+        }
     }
 
     public ObservableList<Member> getMembers() {
@@ -101,12 +179,19 @@ public class MemberController extends BaseController {
     public List<Member> loadMembers() throws SQLException {
         List<Member> loaded = appContext.getMemberService().getAllMembers();
         members.setAll(loaded);
+        if (membersTable != null) {
+            refreshMembershipLookupCaches();
+            applyDirectoryFilters();
+        }
         return loaded;
     }
 
     public List<Member> searchMembers(String keyword) throws SQLException {
         List<Member> found = appContext.getMemberService().searchMembers(keyword);
         members.setAll(found);
+        if (membersTable != null) {
+            applyDirectoryFilters();
+        }
         return found;
     }
 
@@ -147,7 +232,12 @@ public class MemberController extends BaseController {
     @FXML
     public void handleSearch() {
         try {
-            searchMembers(readText(searchField));
+            if (membersTable != null) {
+                currentPage = 1;
+                applyDirectoryFilters();
+            } else {
+                searchMembers(readText(searchField));
+            }
         } catch (SQLException e) {
             showError(feedbackLabel, e);
         }
@@ -162,10 +252,174 @@ public class MemberController extends BaseController {
                     readText(emailField)
             );
             handleClearForm();
+            appContext.setSelectedMember(created);
             showInfo(feedbackLabel, "Registered member: " + created.getMemberCode());
         } catch (IllegalArgumentException | SQLException e) {
             showError(feedbackLabel, e);
         }
+    }
+
+    @FXML
+    public void handleCreateMember() {
+        handleRegister();
+    }
+
+    @FXML
+    public void handleAddMember() {
+        appContext.setSelectedMember(null);
+        navigate(ViewRoute.ADD_MEMBER);
+    }
+
+    @FXML
+    public void handleAddCreateWireframe() {
+        handleAddMember();
+    }
+
+    @FXML
+    public void handleCancel() {
+        handleClearForm();
+        setLabel(feedbackLabel, "");
+        navigate(ViewRoute.MEMBERS);
+    }
+
+    @FXML
+    public void handleSaveChanges() {
+        try {
+            Member target = resolveActiveMember();
+            if (target == null) {
+                throw new IllegalArgumentException("No member selected to edit.");
+            }
+            Member updated = updateMember(
+                    target.getMemberId(),
+                    readText(fullNameField),
+                    readText(contactNumberField),
+                    readText(emailField)
+            );
+            appContext.setSelectedMember(updated);
+            showInfo(feedbackLabel, "Saved changes for " + updated.getFullName() + ".");
+            navigate(ViewRoute.MEMBER_PROFILE);
+        } catch (IllegalArgumentException | SQLException e) {
+            showError(feedbackLabel, e);
+        }
+    }
+
+    @FXML
+    public void handleEditMember() {
+        Member target = resolveActiveMember();
+        if (target != null) {
+            appContext.setSelectedMember(target);
+            navigate(ViewRoute.EDIT_MEMBER);
+        } else {
+            showError(feedbackLabel, new IllegalArgumentException("No member selected."));
+        }
+    }
+
+    @FXML
+    public void handleCheckIn() {
+        try {
+            Member target = resolveActiveMember();
+            if (target == null) {
+                throw new IllegalArgumentException("No member selected.");
+            }
+            Attendance record = appContext.getAttendanceService().checkInByMemberId(target.getMemberId());
+            loadSelectedMemberDetails();
+            if (Attendance.ACCESS_GRANTED.equals(record.getAccessResult())) {
+                showInfo(feedbackLabel, "Checked in at " + record.getCheckIn() + " (Access granted).");
+            } else {
+                showError(feedbackLabel, new IllegalStateException("Access denied: " + record.getDenialReason()));
+            }
+        } catch (IllegalArgumentException | SQLException e) {
+            showError(feedbackLabel, e);
+        }
+    }
+
+    @FXML
+    public void handleRenewMembership() {
+        try {
+            Member target = resolveActiveMember();
+            if (target == null) {
+                throw new IllegalArgumentException("No member selected.");
+            }
+            List<Membership> memberSubs = appContext.getMembershipService().getMembershipsByMember(target.getMemberId());
+            if (memberSubs.isEmpty()) {
+                navigate(ViewRoute.MEMBERSHIPS);
+                return;
+            }
+            Membership latest = memberSubs.getFirst();
+            Membership renewed = appContext.getMembershipService().renewMembership(latest.getMembershipId(), null, 0);
+            loadSelectedMemberDetails();
+            showInfo(feedbackLabel, "Renewed membership " + renewed.getMembershipCode()
+                    + " through " + renewed.getEndDate() + ".");
+        } catch (IllegalArgumentException | SQLException e) {
+            showError(feedbackLabel, e);
+        }
+    }
+
+    @FXML
+    public void handleDeleteMember() {
+        try {
+            Member target = resolveActiveMember();
+            if (target == null) {
+                throw new IllegalArgumentException("No member selected.");
+            }
+            boolean confirmed = confirmAction(
+                    "Delete Member",
+                    "Delete " + target.getFullName() + " (" + target.getMemberCode() + ")?",
+                    "This action permanently removes the member record and cannot be undone."
+            );
+            if (!confirmed) {
+                return;
+            }
+            deleteMember(target.getMemberId());
+            appContext.setSelectedMember(null);
+            navigate(ViewRoute.MEMBERS);
+        } catch (SQLException e) {
+            if (e.getMessage() != null && e.getMessage().toLowerCase(Locale.ROOT).contains("foreign key")) {
+                showError(feedbackLabel, new IllegalStateException(
+                        "Cannot delete member with existing memberships or attendance records."));
+            } else {
+                showError(feedbackLabel, e);
+            }
+        } catch (IllegalArgumentException e) {
+            showError(feedbackLabel, e);
+        }
+    }
+
+    @FXML
+    public void handlePrevPage() {
+        if (currentPage > 1) {
+            currentPage--;
+            updatePaginationView();
+        }
+    }
+
+    @FXML
+    public void handleNextPage() {
+        int totalPages = computeTotalPages();
+        if (currentPage < totalPages) {
+            currentPage++;
+            updatePaginationView();
+        }
+    }
+
+    @FXML
+    public void handlePage1() {
+        goToPage(1);
+    }
+
+    @FXML
+    public void handlePage2() {
+        goToPage(2);
+    }
+
+    @FXML
+    public void handlePage3() {
+        goToPage(3);
+    }
+
+    @FXML
+    public void handleLastPage() {
+        goToPage(computeTotalPages());
     }
 
     @FXML
@@ -224,6 +478,481 @@ public class MemberController extends BaseController {
         }
     }
 
+    private void configureLegacyControls() {
+        if (statusComboBox != null) {
+            statusComboBox.setItems(FXCollections.observableArrayList(
+                    Member.STATUS_ACTIVE, Member.STATUS_INACTIVE
+            ));
+            statusComboBox.getSelectionModel().select(Member.STATUS_ACTIVE);
+        }
+
+        if (codeColumn != null) {
+            codeColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getMemberCode()));
+        }
+        if (fullNameColumn != null) {
+            fullNameColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getFullName()));
+        }
+        if (contactColumn != null) {
+            contactColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getContactNumber()));
+        }
+        if (emailColumn != null) {
+            emailColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getEmail()));
+        }
+        if (dateRegisteredColumn != null) {
+            dateRegisteredColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getDateRegistered()));
+        }
+        if (statusColumn != null) {
+            statusColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getStatus()));
+        }
+
+        if (memberTable != null) {
+            memberTable.setItems(members);
+            memberTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+                selectedMember = newVal;
+                populateForm(newVal);
+            });
+        }
+    }
+
+    private void configureMembersDirectoryControls() {
+        if (membersTable == null) {
+            return;
+        }
+        if (membershipFilter != null) {
+            membershipFilter.setItems(FXCollections.observableArrayList(
+                    "All memberships", "Active plan", "Expired", "No membership"
+            ));
+            membershipFilter.getSelectionModel().selectFirst();
+            membershipFilter.valueProperty().addListener((obs, oldVal, newVal) -> {
+                currentPage = 1;
+                applyDirectoryFilters();
+            });
+        }
+        if (statusFilter != null) {
+            statusFilter.setItems(FXCollections.observableArrayList(
+                    "All statuses", Member.STATUS_ACTIVE, Member.STATUS_INACTIVE
+            ));
+            statusFilter.getSelectionModel().selectFirst();
+            statusFilter.valueProperty().addListener((obs, oldVal, newVal) -> {
+                currentPage = 1;
+                applyDirectoryFilters();
+            });
+        }
+        if (searchField != null) {
+            searchField.textProperty().addListener((obs, oldVal, newVal) -> {
+                currentPage = 1;
+                applyDirectoryFilters();
+            });
+        }
+
+        if (colMember != null) {
+            colMember.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getFullName()));
+        }
+        if (colMemberId != null) {
+            colMemberId.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getMemberCode()));
+        }
+        if (colContact != null) {
+            colContact.setCellValueFactory(cell -> new ReadOnlyStringWrapper(
+                    cell.getValue().getContactNumber() != null ? cell.getValue().getContactNumber() : "—"
+            ));
+        }
+        if (colMembership != null) {
+            colMembership.setCellValueFactory(cell -> new ReadOnlyStringWrapper(resolveMembershipPlanLabel(cell.getValue())));
+        }
+        if (colStatus != null) {
+            colStatus.setCellValueFactory(cell -> new ReadOnlyStringWrapper(resolveMembershipOrMemberStatus(cell.getValue())));
+            colStatus.setCellFactory(col -> new TableCell<>() {
+                @Override
+                protected void updateItem(String status, boolean empty) {
+                    super.updateItem(status, empty);
+                    if (empty || status == null) {
+                        setGraphic(null);
+                        setText(null);
+                        return;
+                    }
+                    Label badge = new Label(status);
+                    badge.getStyleClass().add(
+                            Member.STATUS_ACTIVE.equalsIgnoreCase(status) ? "badge-active" : "badge-expired"
+                    );
+                    setGraphic(badge);
+                    setText(null);
+                }
+            });
+        }
+        if (colValidThrough != null) {
+            colValidThrough.setCellValueFactory(cell -> new ReadOnlyStringWrapper(resolveValidThrough(cell.getValue())));
+        }
+        if (colAction != null) {
+            colAction.setCellFactory(col -> new TableCell<>() {
+                private final Button viewBtn = new Button("View");
+                private final Button editBtn = new Button("Edit");
+                private final HBox box = new HBox(4, viewBtn, editBtn);
+
+                {
+                    viewBtn.getStyleClass().add("row-action-btn");
+                    editBtn.getStyleClass().add("row-action-btn");
+                    viewBtn.setOnAction(e -> {
+                        Member m = getTableView().getItems().get(getIndex());
+                        openProfile(m);
+                    });
+                    editBtn.setOnAction(e -> {
+                        Member m = getTableView().getItems().get(getIndex());
+                        appContext.setSelectedMember(m);
+                        navigate(ViewRoute.EDIT_MEMBER);
+                    });
+                }
+
+                @Override
+                protected void updateItem(Void item, boolean empty) {
+                    super.updateItem(item, empty);
+                    setGraphic(empty ? null : box);
+                }
+            });
+        }
+
+        membersTable.setItems(pagedMembers);
+        membersTable.setPlaceholder(new Label("No members match the current filter."));
+        membersTable.setRowFactory(tv -> {
+            TableRow<Member> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (event.getClickCount() == 2 && !row.isEmpty()) {
+                    openProfile(row.getItem());
+                }
+            });
+            return row;
+        });
+        membersTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            selectedMember = newVal;
+            if (newVal != null) {
+                appContext.setSelectedMember(newVal);
+            }
+        });
+    }
+
+    private void refreshMembershipLookupCaches() throws SQLException {
+        latestMembershipByMember.clear();
+        plansById.clear();
+        for (MembershipPlan plan : appContext.getMembershipService().getAllPlans()) {
+            plansById.put(plan.getPlanId(), plan);
+        }
+        List<Membership> allMemberships = appContext.getMembershipService().getAllMemberships();
+        allMemberships.sort(Comparator.comparingInt(Membership::getMembershipId).reversed());
+        for (Membership m : allMemberships) {
+            latestMembershipByMember.putIfAbsent(m.getMemberId(), m);
+        }
+    }
+
+    private void applyDirectoryFilters() {
+        String query = readText(searchField).toLowerCase(Locale.ROOT);
+        String selectedPlanFilter = membershipFilter != null ? membershipFilter.getValue() : "All memberships";
+        String selectedStatusFilter = statusFilter != null ? statusFilter.getValue() : "All statuses";
+
+        List<Member> result = new ArrayList<>();
+        int activeCount = 0;
+        int expiredCount = 0;
+        int pendingCount = 0;
+
+        for (Member member : members) {
+            Membership latest = latestMembershipByMember.get(member.getMemberId());
+            if (latest == null) {
+                pendingCount++;
+            } else if (Membership.STATUS_ACTIVE.equals(latest.getStatus()) && !latest.checkExpiration()) {
+                activeCount++;
+            } else {
+                expiredCount++;
+            }
+
+            if (!query.isEmpty()) {
+                String name = member.getFullName() != null ? member.getFullName().toLowerCase(Locale.ROOT) : "";
+                String code = member.getMemberCode() != null ? member.getMemberCode().toLowerCase(Locale.ROOT) : "";
+                String contact = member.getContactNumber() != null ? member.getContactNumber().toLowerCase(Locale.ROOT) : "";
+                if (!name.contains(query) && !code.contains(query) && !contact.contains(query)) {
+                    continue;
+                }
+            }
+
+            if ("Active plan".equals(selectedPlanFilter)) {
+                if (latest == null || !Membership.STATUS_ACTIVE.equals(latest.getStatus()) || latest.checkExpiration()) {
+                    continue;
+                }
+            } else if ("Expired".equals(selectedPlanFilter)) {
+                if (latest == null || (!Membership.STATUS_EXPIRED.equals(latest.getStatus()) && !latest.checkExpiration())) {
+                    continue;
+                }
+            } else if ("No membership".equals(selectedPlanFilter)) {
+                if (latest != null) {
+                    continue;
+                }
+            }
+
+            if (selectedStatusFilter != null && !"All statuses".equals(selectedStatusFilter)) {
+                if (!selectedStatusFilter.equalsIgnoreCase(member.getStatus())) {
+                    continue;
+                }
+            }
+
+            result.add(member);
+        }
+
+        filteredMembers = result;
+        setLabel(totalMembersLabel, members.size() + (members.size() == 1 ? " member" : " members"));
+        setLabel(statusBreakdownLabel, activeCount + " active  ·  " + expiredCount + " expired  ·  " + pendingCount + " no plan");
+        updatePaginationView();
+    }
+
+    private void updatePaginationView() {
+        int total = filteredMembers.size();
+        int totalPages = computeTotalPages();
+        if (currentPage > totalPages) {
+            currentPage = totalPages;
+        }
+        int fromIndex = (currentPage - 1) * PAGE_SIZE;
+        int toIndex = Math.min(fromIndex + PAGE_SIZE, total);
+        if (total == 0) {
+            pagedMembers.clear();
+            setLabel(showingLabel, "Showing 0 of 0 members");
+        } else {
+            pagedMembers.setAll(filteredMembers.subList(fromIndex, toIndex));
+            setLabel(showingLabel, "Showing " + (fromIndex + 1) + "–" + toIndex + " of " + total + " members");
+        }
+
+        updatePageButton(page1Btn, 1, totalPages);
+        updatePageButton(page2Btn, 2, totalPages);
+        updatePageButton(page3Btn, 3, totalPages);
+        if (lastPageBtn != null) {
+            lastPageBtn.setText(String.valueOf(totalPages));
+            lastPageBtn.setVisible(totalPages > 3);
+            lastPageBtn.setManaged(totalPages > 3);
+            setActivePageStyle(lastPageBtn, currentPage == totalPages && totalPages > 3);
+        }
+        if (prevPageBtn != null) {
+            prevPageBtn.setDisable(currentPage <= 1);
+        }
+        if (nextPageBtn != null) {
+            nextPageBtn.setDisable(currentPage >= totalPages);
+        }
+    }
+
+    private void updatePageButton(Button btn, int pageNumber, int totalPages) {
+        if (btn == null) {
+            return;
+        }
+        boolean visible = pageNumber <= totalPages;
+        btn.setVisible(visible);
+        btn.setManaged(visible);
+        btn.setText(String.valueOf(pageNumber));
+        setActivePageStyle(btn, currentPage == pageNumber);
+    }
+
+    private static void setActivePageStyle(Button btn, boolean active) {
+        if (btn == null) {
+            return;
+        }
+        btn.getStyleClass().remove("page-btn-active");
+        if (active) {
+            btn.getStyleClass().add("page-btn-active");
+        }
+    }
+
+    private int computeTotalPages() {
+        return Math.max(1, (int) Math.ceil((double) filteredMembers.size() / PAGE_SIZE));
+    }
+
+    private void goToPage(int page) {
+        int totalPages = computeTotalPages();
+        currentPage = Math.max(1, Math.min(page, totalPages));
+        updatePaginationView();
+    }
+
+    private String resolveMembershipPlanLabel(Member member) {
+        Membership latest = latestMembershipByMember.get(member.getMemberId());
+        if (latest == null) {
+            return "None";
+        }
+        MembershipPlan plan = plansById.get(latest.getPlanId());
+        return plan != null ? plan.getPlanName() : "Plan #" + latest.getPlanId();
+    }
+
+    private String resolveMembershipOrMemberStatus(Member member) {
+        Membership latest = latestMembershipByMember.get(member.getMemberId());
+        if (latest != null) {
+            return latest.checkExpiration() ? Membership.STATUS_EXPIRED : latest.getStatus();
+        }
+        return member.getStatus();
+    }
+
+    private String resolveValidThrough(Member member) {
+        Membership latest = latestMembershipByMember.get(member.getMemberId());
+        return latest != null && latest.getEndDate() != null ? latest.getEndDate() : "—";
+    }
+
+    private void openProfile(Member member) {
+        appContext.setSelectedMember(member);
+        navigate(ViewRoute.MEMBER_PROFILE);
+    }
+
+    private boolean isEditOrProfileView() {
+        return pageSubtitleLabel != null || headerNameLabel != null;
+    }
+
+    private Member resolveActiveMember() {
+        Member candidate = appContext.getSelectedMember();
+        if (candidate != null) {
+            try {
+                return appContext.getMemberService().getMemberById(candidate.getMemberId()).orElse(candidate);
+            } catch (SQLException ignored) {
+                return candidate;
+            }
+        }
+        if (!members.isEmpty()) {
+            Member first = members.getFirst();
+            appContext.setSelectedMember(first);
+            return first;
+        }
+        return null;
+    }
+
+    private void loadSelectedMemberDetails() {
+        Member target = resolveActiveMember();
+        if (target == null) {
+            setLabel(pageSubtitleLabel, "No members available. Add a member first.");
+            setLabel(headerNameLabel, "No member selected");
+            setLabel(headerSubLabel, "Create or select a member from the Members directory.");
+            setLabel(bannerNameLabel, "No member selected");
+            if (historyListBox != null) {
+                historyListBox.getChildren().clear();
+            }
+            return;
+        }
+
+        Membership latestMembership = null;
+        MembershipPlan latestPlan = null;
+        try {
+            List<Membership> subs = appContext.getMembershipService().getMembershipsByMember(target.getMemberId());
+            if (!subs.isEmpty()) {
+                latestMembership = subs.getFirst();
+                latestPlan = appContext.getMembershipService().getPlanById(latestMembership.getPlanId()).orElse(null);
+            }
+        } catch (SQLException e) {
+            showError(feedbackLabel, e);
+        }
+
+        // Populate EditMember.fxml controls
+        if (pageSubtitleLabel != null) {
+            setLabel(pageSubtitleLabel, "Update " + target.getFullName() + "'s contact details and member information.");
+            populateForm(target);
+            setText(recordStatusField, target.getStatus());
+            if (latestMembership != null) {
+                String planLabel = latestPlan != null ? latestPlan.getPlanName() : "Plan #" + latestMembership.getPlanId();
+                setLabel(currentPlanLabel, planLabel + " · " + latestMembership.getStatus());
+                setLabel(currentValidityLabel, "Valid through " + latestMembership.getEndDate());
+                setLabel(currentRateLabel, "$" + latestMembership.getTotalFee() + " total fee");
+            } else {
+                setLabel(currentPlanLabel, "No membership assigned");
+                setLabel(currentValidityLabel, "Assign a plan in Memberships");
+                setLabel(currentRateLabel, "—");
+            }
+        }
+
+        // Populate MemberProfile.fxml controls
+        if (headerNameLabel != null) {
+            setLabel(headerNameLabel, target.getFullName());
+            setLabel(headerSubLabel, "Member profile / " + target.getMemberCode());
+            setLabel(bannerNameLabel, target.getFullName());
+            setLabel(bannerMetaLabel, target.getMemberCode() + "  ·  Member since " + target.getDateRegistered());
+            setLabel(fullNameValue, target.getFullName());
+            setLabel(contactValue, target.getContactNumber() != null ? target.getContactNumber() : "—");
+            setLabel(emailValue, target.getEmail() != null ? target.getEmail() : "—");
+            setLabel(memberIdValue, target.getMemberCode());
+
+            if (latestMembership != null) {
+                boolean expired = latestMembership.checkExpiration();
+                String statusText = expired ? "Expired membership" : latestMembership.getStatus() + " membership";
+                setLabel(membershipBadgeLabel, statusText);
+                setLabel(membershipPriceLabel, "$" + latestMembership.getTotalFee());
+                setLabel(membershipPeriodLabel, latestMembership.getStartDate() + " – " + latestMembership.getEndDate());
+            } else {
+                setLabel(membershipBadgeLabel, "No membership");
+                setLabel(membershipPriceLabel, "$0");
+                setLabel(membershipPeriodLabel, "No active plan assigned");
+            }
+            populateProfileHistory(target);
+        }
+    }
+
+    private void populateProfileHistory(Member member) {
+        if (historyListBox == null) {
+            return;
+        }
+        historyListBox.getChildren().clear();
+        List<GridPane> rows = new ArrayList<>();
+        try {
+            List<Attendance> attendances = appContext.getAttendanceService().getAttendanceByMember(member.getMemberId());
+            for (Attendance a : attendances) {
+                String statusText = Attendance.ACCESS_GRANTED.equals(a.getAccessResult())
+                        ? "Access granted"
+                        : "Denied: " + (a.getDenialReason() != null ? a.getDenialReason() : "");
+                String note = a.getCheckOut() != null ? "Checked out " + a.getCheckOut() : "Gym visit";
+                rows.add(buildHistoryRow(a.getCheckIn(), "Check-in", statusText, note,
+                        Attendance.ACCESS_GRANTED.equals(a.getAccessResult())));
+            }
+
+            List<Membership> subs = appContext.getMembershipService().getMembershipsByMember(member.getMemberId());
+            for (Membership sub : subs) {
+                List<Payment> payments = appContext.getPaymentService().getPaymentsByMembership(sub.getMembershipId());
+                for (Payment p : payments) {
+                    rows.add(buildHistoryRow(p.getPaymentDate(), "Payment · " + p.getPaymentCode(),
+                            p.getStatus() + " $" + p.getAmount(), p.getPaymentMethod(),
+                            Payment.STATUS_PAID.equals(p.getStatus())));
+                }
+            }
+        } catch (SQLException e) {
+            showError(feedbackLabel, e);
+        }
+
+        if (rows.isEmpty()) {
+            Label emptyLabel = new Label("No payment or attendance history recorded yet.");
+            emptyLabel.getStyleClass().add("history-note");
+            historyListBox.getChildren().add(emptyLabel);
+            return;
+        }
+
+        for (int i = 0; i < rows.size(); i++) {
+            GridPane row = rows.get(i);
+            if (i == rows.size() - 1) {
+                row.getStyleClass().add("history-row-last");
+            }
+            historyListBox.getChildren().add(row);
+        }
+    }
+
+    private GridPane buildHistoryRow(String time, String event, String status, String note, boolean ok) {
+        GridPane grid = new GridPane();
+        grid.getStyleClass().add("history-row");
+        grid.setPadding(new Insets(12, 4, 12, 4));
+        for (double width : new double[]{24, 28, 26, 22}) {
+            ColumnConstraints cc = new ColumnConstraints();
+            cc.setPercentWidth(width);
+            grid.getColumnConstraints().add(cc);
+        }
+        grid.getRowConstraints().add(new RowConstraints());
+
+        Label timeLbl = new Label(time != null ? time : "—");
+        timeLbl.getStyleClass().add("history-time");
+        Label eventLbl = new Label(event);
+        eventLbl.getStyleClass().add("history-event");
+        Label statusLbl = new Label(status);
+        statusLbl.getStyleClass().add(ok ? "history-status-ok" : "history-note");
+        Label noteLbl = new Label(note != null ? note : "");
+        noteLbl.getStyleClass().add("history-note");
+
+        grid.add(timeLbl, 0, 0);
+        grid.add(eventLbl, 1, 0);
+        grid.add(statusLbl, 2, 0);
+        grid.add(noteLbl, 3, 0);
+        return grid;
+    }
+
     private void updateStatusFromSelection(String status) {
         try {
             Member target = requireSelectedMember();
@@ -235,7 +964,9 @@ public class MemberController extends BaseController {
     }
 
     private Member requireSelectedMember() {
-        Member target = memberTable != null ? memberTable.getSelectionModel().getSelectedItem() : selectedMember;
+        Member target = memberTable != null
+                ? memberTable.getSelectionModel().getSelectedItem()
+                : (membersTable != null ? membersTable.getSelectionModel().getSelectedItem() : selectedMember);
         if (target == null) {
             throw new IllegalArgumentException("Please select a member first.");
         }

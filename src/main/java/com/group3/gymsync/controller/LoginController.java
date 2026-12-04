@@ -1,74 +1,167 @@
-    package com.group3.gymsync.controller;
+package com.group3.gymsync.controller;
 
-    import com.group3.gymsync.config.AppContext;
-    import com.group3.gymsync.model.Admin;
-    import javafx.fxml.FXML;
-    import javafx.scene.control.Button;
-    import javafx.scene.control.Label;
-    import javafx.scene.control.PasswordField;
-    import javafx.scene.control.TextField;
+import com.group3.gymsync.config.AppContext;
+import com.group3.gymsync.model.Admin;
+import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.Hyperlink;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.GridPane;
 
-    import java.sql.SQLException;
-    import java.util.Optional;
+import java.sql.SQLException;
+import java.util.Optional;
 
-    /**
-     * FXML-ready controller for admin authentication.
-     */
-    public class LoginController extends BaseController {
-        @FXML
-        private TextField usernameField;
-        @FXML
-        private PasswordField passwordField;
-        @FXML
-        private Label errorLabel;
-        @FXML
-        private Button loginButton;
+/**
+ * FXML-ready controller for admin authentication.
+ */
+public class LoginController extends BaseController {
+    @FXML
+    private TextField usernameField;
+    @FXML
+    private PasswordField passwordField;
+    @FXML
+    private TextField visiblePasswordField;
+    @FXML
+    private Button togglePasswordBtn;
+    @FXML
+    private CheckBox rememberMeCheckBox;
+    @FXML
+    private Hyperlink createAccountLink;
+    @FXML
+    private Hyperlink forgotPasswordLink;
+    @FXML
+    private Label errorLabel;
+    @FXML
+    private Button loginButton;
 
-        public LoginController(AppContext appContext) {
-            super(appContext);
+    public LoginController(AppContext appContext) {
+        super(appContext);
+    }
+
+    @FXML
+    public void initialize() {
+        if (errorLabel != null) {
+            errorLabel.textProperty().addListener((obs, oldText, newText) -> {
+                boolean hasText = newText != null && !newText.isBlank();
+                errorLabel.setVisible(hasText);
+                errorLabel.setManaged(hasText);
+            });
+            setLabel(errorLabel, "");
         }
-        @FXML
-        public void initialize() {
-            if (errorLabel != null) {
-                errorLabel.textProperty().addListener((obs, oldText, newText) -> {
-                    boolean hasText = newText != null && !newText.isBlank();
-                    errorLabel.setVisible(hasText);
-                    errorLabel.setManaged(hasText);
-                });
+
+        if (passwordField != null && visiblePasswordField != null) {
+            visiblePasswordField.textProperty().bindBidirectional(passwordField.textProperty());
+        }
+
+        if (togglePasswordBtn != null) {
+            togglePasswordBtn.setOnAction(event -> togglePasswordVisibility());
+        }
+
+        if (createAccountLink != null) {
+            createAccountLink.setOnAction(event -> handleCreateAccount());
+        }
+
+        if (forgotPasswordLink != null) {
+            forgotPasswordLink.setOnAction(event -> showAlert(
+                    Alert.AlertType.INFORMATION,
+                    "Password Assistance",
+                    "Contact an existing administrator",
+                    "Ask a GymSync administrator to create a new admin account or reset credentials."
+            ));
+        }
+
+        if (loginButton != null) {
+            loginButton.setDefaultButton(true);
+        }
+    }
+
+    public Optional<Admin> authenticate(String username, String password) throws SQLException {
+        Optional<Admin> admin = appContext.getAuthenticationService().login(username, password);
+        admin.ifPresent(appContext::setCurrentAdmin);
+        return admin;
+    }
+
+    @FXML
+    public void handleLogin() {
+        try {
+            String username = readText(usernameField);
+            String password = passwordField != null ? passwordField.getText() : readText(visiblePasswordField);
+
+            Optional<Admin> admin = authenticate(username, password);
+
+            if (admin.isPresent()) {
                 setLabel(errorLabel, "");
+                navigate(ViewRoute.DASHBOARD);
+            } else {
+                showError(errorLabel, new IllegalArgumentException("Invalid username or password."));
             }
-
-            if (loginButton != null) {
-                loginButton.setDefaultButton(true);
-            }
+        } catch (IllegalArgumentException | SQLException e) {
+            showError(errorLabel, e);
         }
+    }
 
-
-        public Optional<Admin> authenticate(String username, String password) throws SQLException {
-            Optional<Admin> admin = appContext.getAuthenticationService().login(username, password);
-            admin.ifPresent(appContext::setCurrentAdmin);
-            return admin;
+    private void togglePasswordVisibility() {
+        if (passwordField == null || visiblePasswordField == null) {
+            return;
         }
+        boolean showPlain = !visiblePasswordField.isVisible();
+        visiblePasswordField.setVisible(showPlain);
+        visiblePasswordField.setManaged(showPlain);
+        passwordField.setVisible(!showPlain);
+        passwordField.setManaged(!showPlain);
+        if (showPlain) {
+            visiblePasswordField.requestFocus();
+            visiblePasswordField.positionCaret(visiblePasswordField.getText().length());
+        } else {
+            passwordField.requestFocus();
+            passwordField.positionCaret(passwordField.getText().length());
+        }
+    }
 
-        @FXML
-        public void handleLogin() {
-            System.out.println("handleLogin clicked");
+    private void handleCreateAccount() {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Create Admin Account");
+        dialog.setHeaderText("Register a new GymSync administrator");
+
+        ButtonType createBtn = new ButtonType("Create", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(createBtn, ButtonType.CANCEL);
+
+        TextField newUsernameField = new TextField();
+        newUsernameField.setPromptText("Username");
+        PasswordField newPasswordField = new PasswordField();
+        newPasswordField.setPromptText("Password");
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(16));
+        grid.add(new Label("Username:"), 0, 0);
+        grid.add(newUsernameField, 1, 0);
+        grid.add(new Label("Password:"), 0, 1);
+        grid.add(newPasswordField, 1, 1);
+        dialog.getDialogPane().setContent(grid);
+
+        Optional<ButtonType> result = dialog.showAndWait();
+        if (result.isPresent() && result.get() == createBtn) {
             try {
-                String username = readText(usernameField);
-                String password = passwordField.getText();
-                System.out.println("username = '" + username + "'");
-
-                Optional<Admin> admin = authenticate(username, password);
-                System.out.println("admin present = " + admin.isPresent());
-
-                if (admin.isPresent()) {
-                    setLabel(errorLabel, "");
-                    navigate(ViewRoute.DASHBOARD);
-                } else {
-                    showError(errorLabel, new IllegalArgumentException("Invalid username or password."));
-                }
-            } catch (Exception e) {              // was: IllegalArgumentException | SQLException
-                e.printStackTrace();             // full details in the console
+                Admin created = appContext.getAuthenticationService().createAdmin(
+                        newUsernameField.getText(),
+                        newPasswordField.getText()
+                );
+                setText(usernameField, created.getUsername());
+                setText(passwordField, "");
+                showInfo(errorLabel, "Created account '" + created.getUsername() + "'. You can log in now.");
+            } catch (IllegalArgumentException | SQLException e) {
                 showError(errorLabel, e);
             }
-        }}
+        }
+    }
+}

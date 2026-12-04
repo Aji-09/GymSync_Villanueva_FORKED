@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="900" prefWidth="1440" styleClass="root-pane" stylesheets="@../css/attendance.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group3.gymsync.controller.AttendanceController">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefWidth="236" spacing="12" styleClass="sidebar">
+            <padding>
+                <Insets bottom="20" left="16" right="16" top="24" />
+            </padding>
+
+            <VBox spacing="3">
+                <padding>
+                    <Insets bottom="10" left="8" right="8" />
+                </padding>
+                <Label styleClass="brand-title" text="prism fit" />
+                <Label styleClass="brand-subtitle" text="GYM OPERATIONS" />
+            </VBox>
+
+            <VBox spacing="4" VBox.vgrow="ALWAYS">
+                <Button fx:id="navDashboard" maxWidth="Infinity" onAction="#handleNavDashboard" styleClass="nav-item" text="⊞   Dashboard" />
+
+                <Button fx:id="navMembers" maxWidth="Infinity" onAction="#handleNavMembers" styleClass="nav-item" text="👥   Members" />
+
+                <Button fx:id="navMemberships" maxWidth="Infinity" onAction="#handleNavMemberships" styleClass="nav-item" text="💳   Memberships" />
+
+                <Button fx:id="navPayments" maxWidth="Infinity" onAction="#handleNavPayments" styleClass="nav-item" text="🧾   Payments" />
+
+                <Button fx:id="navAttendance" maxWidth="Infinity" onAction="#handleNavAttendance" styleClass="nav-item, nav-item-active" text="☑   Attendance" />
+
+                <Button fx:id="navReports" maxWidth="Infinity" onAction="#handleNavReports" styleClass="nav-item" text="📊   Reports" />
+
+                <Button fx:id="navRecordList" maxWidth="Infinity" onAction="#handleNavRecordList" styleClass="nav-item" text="☰   Record list" />
+            </VBox>
+
+            <!-- Sidebar Promo Card -->
+            <VBox spacing="10" styleClass="sidebar-promo-card">
+                <StackPane prefHeight="135" styleClass="promo-art-box">
+                    <ImageView fx:id="promoImageView" fitHeight="120" fitWidth="140" preserveRatio="true" smooth="true" />
+                    <Region fx:id="promoFallbackArt" maxHeight="84" maxWidth="68" styleClass="chrome-arch" />
+                </StackPane>
+                <VBox spacing="3">
+                    <padding>
+                        <Insets bottom="14" left="12" right="12" top="2" />
+                    </padding>
+                    <Label styleClass="promo-title" text="Built for your next rep." wrapText="true" />
+                    <Label styleClass="promo-subtitle" text="One gym. Every detail." wrapText="true" />
+                </VBox>
+            </VBox>
+
+            <VBox spacing="8">
+                <Label alignment="CENTER" maxWidth="Infinity" styleClass="demo-badge" text="DEMO WORKSPACE" />
+                <Button alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleLogout" styleClass="logout-button" text="Log out  ↗" />
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- RIGHT MAIN WORKSPACE -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="main-scroll">
+            <VBox spacing="18" styleClass="main-content">
+                <padding>
+                    <Insets bottom="32" left="32" right="32" top="20" />
+                </padding>
+
+                <!-- Top Utility Bar -->
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <Label styleClass="breadcrumb-text" text="Workspace  /  Attendance" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label styleClass="date-text" text="17 Nov 2026" />
+                    <Button onAction="#handleQuickCheckIn" styleClass="ghost-pill-button" text="Quick check-in  ↗" />
+                    <VBox alignment="CENTER_LEFT" spacing="1">
+                        <Label styleClass="user-name" text="Cjey Villanueva" />
+                        <Label styleClass="user-role" text="Administrator" />
+                    </VBox>
+                </HBox>
+
+                <Separator styleClass="subtle-divider" />
+
+                <!-- Page Header -->
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label styleClass="page-title" text="Attendance" />
+                        <Label styleClass="page-subtitle" text="Verify membership access and welcome members in." />
+                    </VBox>
+                    <Button onAction="#handleMainMenu" styleClass="outline-dark-button" text="Main menu  ↗" />
+                </HBox>
+
+                <!-- 3 KPI Stat Cards -->
+                <GridPane hgap="16" vgap="16">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.34" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints vgrow="SOMETIMES" />
+                    </rowConstraints>
+
+                    <VBox spacing="8" styleClass="stat-card" GridPane.columnIndex="0">
+                        <padding><Insets bottom="18" left="20" right="20" top="18" /></padding>
+                        <Label styleClass="stat-label" text="Check-ins today" />
+                        <Label fx:id="checkInsTodayLabel" styleClass="stat-value-purple" text="186" />
+                        <Label styleClass="stat-sub" text="Live attendance register" />
+                    </VBox>
+
+                    <VBox spacing="8" styleClass="stat-card" GridPane.columnIndex="1">
+                        <padding><Insets bottom="18" left="20" right="20" top="18" /></padding>
+                        <Label styleClass="stat-label" text="Access granted" />
+                        <Label fx:id="accessGrantedLabel" styleClass="stat-value-green" text="186" />
+                        <Label styleClass="stat-sub" text="Valid memberships" />
+                    </VBox>
+
+                    <VBox spacing="8" styleClass="stat-card" GridPane.columnIndex="2">
+                        <padding><Insets bottom="18" left="20" right="20" top="18" /></padding>
+                        <Label styleClass="stat-label" text="Access denied" />
+                        <Label fx:id="accessDeniedLabel" styleClass="stat-value-amber" text="4" />
+                        <Label styleClass="stat-sub" text="Expired or inactive memberships" />
+                    </VBox>
+                </GridPane>
+
+                <!-- Main Split: Verify Access Card (Left) + Today's Attendance Table (Right) -->
+                <HBox alignment="TOP_LEFT" spacing="18">
+                    <!-- Left Card: Every visit starts here -->
+                    <VBox minWidth="380" prefWidth="440" spacing="14" styleClass="verify-card">
+                        <padding><Insets bottom="24" left="24" right="24" top="22" /></padding>
+
+                        <VBox spacing="4">
+                            <Label styleClass="verify-title" text="Every visit starts here." />
+                            <Label styleClass="verify-subtitle" text="Search a member to verify their membership." />
+                        </VBox>
+
+                        <VBox spacing="8">
+                            <padding><Insets top="4" /></padding>
+                            <Label styleClass="field-label" text="Member ID or contact number" />
+                            <TextField fx:id="lookupField" onAction="#handleVerifyAndCheckIn" promptText="Enter Member ID or contact number" styleClass="dark-input" />
+                        </VBox>
+
+                        <!-- Member Preview Box -->
+                        <VBox fx:id="memberPreviewBox" spacing="6" styleClass="preview-box">
+                            <padding><Insets bottom="16" left="18" right="18" top="16" /></padding>
+                            <Label fx:id="previewNameLabel" styleClass="preview-name" text="Jazeah Myrl" />
+                            <Label fx:id="previewPlanLabel" styleClass="preview-meta" text="PF-1042  ·  Monthly membership" />
+                            <Label fx:id="previewValidityLabel" styleClass="preview-valid" text="Valid through 16 Dec 2026" />
+                            <Label fx:id="previewLastVisitLabel" styleClass="preview-last-visit" text="Last visit: Today, 10:42 AM" />
+                        </VBox>
+
+                        <Button maxWidth="Infinity" onAction="#handleVerifyAndCheckIn" styleClass="lavender-button" text="Verify access &amp; check in" />
+
+                        <Label fx:id="verifyFeedbackLabel" styleClass="verify-note" text="Membership validity is checked before entry." />
+
+                        <Button maxWidth="Infinity" onAction="#handlePreviewExpired" styleClass="preview-expired-button" text="Preview expired membership" />
+                    </VBox>
+
+                    <!-- Right Card: Today's attendance -->
+                    <VBox spacing="12" styleClass="attendance-card" HBox.hgrow="ALWAYS">
+                        <padding><Insets bottom="20" left="24" right="24" top="22" /></padding>
+
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="attendance-title" text="Today's attendance" HBox.hgrow="ALWAYS" />
+                            <Label styleClass="date-text" text="17 Nov 2026" />
+                        </HBox>
+
+                        <TableView fx:id="attendanceTable" fixedCellSize="40" prefHeight="360" styleClass="attendance-table">
+                            <columns>
+                                <TableColumn fx:id="colMember" prefWidth="240" text="Member" />
+                                <TableColumn fx:id="colCheckIn" prefWidth="150" text="Check-in" />
+                                <TableColumn fx:id="colPlan" prefWidth="160" text="Plan" />
+                                <TableColumn fx:id="colAccess" prefWidth="140" text="Access" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+
+                        <Label fx:id="recentFooterLabel" styleClass="recent-footer-note" text="Showing the 8 most recent access attempts" />
+                    </VBox>
+                </HBox>
+
+                <!-- Bottom Rule Note -->
+                <Label styleClass="bottom-rule-note" text="Denied access generates a warning. No successful check-in is created for an expired membership." />
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

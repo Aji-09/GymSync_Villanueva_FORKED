@@ -9,16 +9,28 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.util.StringConverter;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
 
 /**
  * FXML-ready controller for managing membership plans and member subscriptions.
@@ -27,6 +39,8 @@ public class MembershipController extends BaseController {
     private final ObservableList<MembershipPlan> plans = FXCollections.observableArrayList();
     private final ObservableList<Membership> memberships = FXCollections.observableArrayList();
     private final ObservableList<Member> activeMembers = FXCollections.observableArrayList();
+    private final Map<Integer, Member> membersById = new HashMap<>();
+    private final Map<Integer, MembershipPlan> plansById = new HashMap<>();
 
     private MembershipPlan selectedPlan;
     private Membership selectedMembership;
@@ -81,6 +95,24 @@ public class MembershipController extends BaseController {
     @FXML
     private Label feedbackLabel;
 
+    // Memberships.fxml fields
+    @FXML
+    private Label renewalsDueLabel;
+    @FXML
+    private TableView<Membership> registerTable;
+    @FXML
+    private TableColumn<Membership, String> colMember;
+    @FXML
+    private TableColumn<Membership, String> colPlan;
+    @FXML
+    private TableColumn<Membership, String> colStatus;
+    @FXML
+    private TableColumn<Membership, String> colValidThrough;
+    @FXML
+    private TableColumn<Membership, String> colFee;
+    @FXML
+    private TableColumn<Membership, Void> colAction;
+
     public MembershipController(AppContext appContext) {
         super(appContext);
     }
@@ -89,6 +121,7 @@ public class MembershipController extends BaseController {
     public void initialize() {
         configurePlanControls();
         configureMembershipControls();
+        configureRegisterTable();
         handleRefresh();
     }
 
@@ -108,6 +141,16 @@ public class MembershipController extends BaseController {
         plans.setAll(appContext.getMembershipService().getAllPlans());
         memberships.setAll(appContext.getMembershipService().getAllMemberships());
         activeMembers.setAll(appContext.getMemberService().getActiveMembers());
+
+        membersById.clear();
+        for (Member m : appContext.getMemberService().getAllMembers()) {
+            membersById.put(m.getMemberId(), m);
+        }
+        plansById.clear();
+        for (MembershipPlan p : plans) {
+            plansById.put(p.getPlanId(), p);
+        }
+        updateRegisterSummary();
     }
 
     public MembershipPlan createPlan(String planName, int durationDays, int standardFee, String description)
@@ -171,6 +214,16 @@ public class MembershipController extends BaseController {
         } catch (SQLException e) {
             showError(feedbackLabel, e);
         }
+    }
+
+    @FXML
+    public void handleAssignDailyPass() {
+        openAssignPlanDialog("Daily", 1, 12, "Access for one calendar day.");
+    }
+
+    @FXML
+    public void handleAssignMonthlyPlan() {
+        openAssignPlanDialog("Monthly", 30, 49, "30 consecutive days of gym access.");
     }
 
     @FXML
@@ -294,6 +347,212 @@ public class MembershipController extends BaseController {
         updateComputedTotalPreview();
     }
 
+    private void openAssignPlanDialog(String defaultPlanName, int defaultDays, int defaultFee, String defaultDesc) {
+        try {
+            loadAll();
+            if (activeMembers.isEmpty()) {
+                showAlert(Alert.AlertType.INFORMATION, "No Active Members",
+                        "No active members found",
+                        "Create or activate a member first before assigning a membership.");
+                return;
+            }
+            MembershipPlan plan = findOrCreatePlan(defaultPlanName, defaultDays, defaultFee, defaultDesc);
+
+            Dialog<ButtonType> dialog = new Dialog<>();
+            dialog.setTitle("Assign " + plan.getPlanName() + " Membership");
+            dialog.setHeaderText(plan.getPlanName() + " (" + plan.getDurationDays() + " days · $"
+                    + plan.getStandardFee() + ")");
+
+            ButtonType assignBtn = new ButtonType("Assign Membership", ButtonBar.ButtonData.OK_DONE);
+            dialog.getDialogPane().getButtonTypes().addAll(assignBtn, ButtonType.CANCEL);
+
+            ComboBox<Member> dialogMemberCombo = new ComboBox<>(activeMembers);
+            dialogMemberCombo.setConverter(memberConverter());
+            dialogMemberCombo.getSelectionModel().selectFirst();
+            dialogMemberCombo.setMaxWidth(Double.MAX_VALUE);
+
+            DatePicker dialogStartDate = new DatePicker(LocalDate.now());
+            TextField dialogCustomFee = new TextField("0");
+            Label totalPreview = new Label("$" + plan.getStandardFee());
+
+            dialogCustomFee.textProperty().addListener((obs, o, n) -> {
+                try {
+                    int custom = parseOptionalIntOrZero(n, "Custom fee");
+                    totalPreview.setText("$" + (plan.getStandardFee() + custom));
+                } catch (IllegalArgumentException ex) {
+                    totalPreview.setText("Invalid fee");
+                }
+            });
+
+            GridPane grid = new GridPane();
+            grid.setHgap(12);
+            grid.setVgap(10);
+            grid.setPadding(new Insets(16));
+            grid.add(new Label("Member:"), 0, 0);
+            grid.add(dialogMemberCombo, 1, 0);
+            grid.add(new Label("Start date:"), 0, 1);
+            grid.add(dialogStartDate, 1, 1);
+            grid.add(new Label("Custom fee ($):"), 0, 2);
+            grid.add(dialogCustomFee, 1, 2);
+            grid.add(new Label("Total due:"), 0, 3);
+            grid.add(totalPreview, 1, 3);
+            dialog.getDialogPane().setContent(grid);
+
+            Optional<ButtonType> result = dialog.showAndWait();
+            if (result.isPresent() && result.get() == assignBtn) {
+                Member chosenMember = dialogMemberCombo.getValue();
+                if (chosenMember == null) {
+                    throw new IllegalArgumentException("Please select a member.");
+                }
+                String start = dialogStartDate.getValue() != null
+                        ? dialogStartDate.getValue().toString()
+                        : LocalDate.now().toString();
+                int custom = parseOptionalIntOrZero(dialogCustomFee.getText(), "Custom fee");
+                Membership created = assignMembership(chosenMember.getMemberId(), plan.getPlanId(), start, custom);
+                showInfo(feedbackLabel, "Assigned " + plan.getPlanName() + " (" + created.getMembershipCode()
+                        + ") to " + chosenMember.getFullName() + ".");
+            }
+        } catch (IllegalArgumentException | SQLException e) {
+            showError(feedbackLabel, e);
+        }
+    }
+
+    private MembershipPlan findOrCreatePlan(String planName, int durationDays, int standardFee, String description)
+            throws SQLException {
+        for (MembershipPlan plan : plans) {
+            if (plan.getPlanName() != null && plan.getPlanName().equalsIgnoreCase(planName)) {
+                return plan;
+            }
+        }
+        return createPlan(planName, durationDays, standardFee, description);
+    }
+
+    private void configureRegisterTable() {
+        if (registerTable == null) {
+            return;
+        }
+        if (colMember != null) {
+            colMember.setCellValueFactory(cell -> {
+                Member m = membersById.get(cell.getValue().getMemberId());
+                String label = m != null ? m.getFullName() + " (" + m.getMemberCode() + ")"
+                        : "Member #" + cell.getValue().getMemberId();
+                return new ReadOnlyStringWrapper(label);
+            });
+        }
+        if (colPlan != null) {
+            colPlan.setCellValueFactory(cell -> {
+                MembershipPlan p = plansById.get(cell.getValue().getPlanId());
+                return new ReadOnlyStringWrapper(p != null ? p.getPlanName() : "Plan #" + cell.getValue().getPlanId());
+            });
+        }
+        if (colStatus != null) {
+            colStatus.setCellValueFactory(cell -> {
+                Membership m = cell.getValue();
+                String status = m.checkExpiration() ? Membership.STATUS_EXPIRED : m.getStatus();
+                return new ReadOnlyStringWrapper(status);
+            });
+            colStatus.setCellFactory(col -> new TableCell<>() {
+                @Override
+                protected void updateItem(String status, boolean empty) {
+                    super.updateItem(status, empty);
+                    getStyleClass().removeAll("status-active", "status-expiring", "status-expired");
+                    if (empty || status == null) {
+                        setText(null);
+                        return;
+                    }
+                    setText(status);
+                    if (Membership.STATUS_ACTIVE.equalsIgnoreCase(status)) {
+                        getStyleClass().add("status-active");
+                    } else if (Membership.STATUS_SUSPENDED.equalsIgnoreCase(status)) {
+                        getStyleClass().add("status-expiring");
+                    } else {
+                        getStyleClass().add("status-expired");
+                    }
+                }
+            });
+        }
+        if (colValidThrough != null) {
+            colValidThrough.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getEndDate()));
+        }
+        if (colFee != null) {
+            colFee.setCellValueFactory(cell -> new ReadOnlyStringWrapper("$" + cell.getValue().getTotalFee()));
+        }
+        if (colAction != null) {
+            colAction.setCellFactory(col -> new TableCell<>() {
+                private final Button renewBtn = new Button("Renew");
+                private final Button cancelBtn = new Button("Cancel");
+                private final HBox box = new HBox(4, renewBtn, cancelBtn);
+
+                {
+                    renewBtn.getStyleClass().add("row-action-link");
+                    cancelBtn.getStyleClass().add("row-action-link");
+                    renewBtn.setOnAction(e -> {
+                        Membership m = getTableView().getItems().get(getIndex());
+                        try {
+                            Membership renewed = renewMembership(m.getMembershipId(), null, 0);
+                            showInfo(feedbackLabel, "Renewed " + renewed.getMembershipCode()
+                                    + " through " + renewed.getEndDate() + ".");
+                        } catch (IllegalArgumentException | SQLException ex) {
+                            showError(feedbackLabel, ex);
+                        }
+                    });
+                    cancelBtn.setOnAction(e -> {
+                        Membership m = getTableView().getItems().get(getIndex());
+                        try {
+                            cancelMembership(m.getMembershipId());
+                            showInfo(feedbackLabel, "Cancelled " + m.getMembershipCode() + ".");
+                        } catch (IllegalArgumentException | SQLException ex) {
+                            showError(feedbackLabel, ex);
+                        }
+                    });
+                }
+
+                @Override
+                protected void updateItem(Void item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty) {
+                        setGraphic(null);
+                    } else {
+                        Membership m = getTableView().getItems().get(getIndex());
+                        boolean cancelled = Membership.STATUS_CANCELLED.equals(m.getStatus());
+                        renewBtn.setDisable(cancelled);
+                        cancelBtn.setDisable(cancelled);
+                        setGraphic(box);
+                    }
+                }
+            });
+        }
+        registerTable.setItems(memberships);
+        registerTable.setPlaceholder(new Label("No memberships assigned yet."));
+        registerTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) ->
+                selectedMembership = newVal);
+    }
+
+    private void updateRegisterSummary() {
+        if (renewalsDueLabel == null) {
+            return;
+        }
+        LocalDate today = LocalDate.now();
+        LocalDate nextWeek = today.plusDays(7);
+        long dueSoon = memberships.stream()
+                .filter(m -> {
+                    if (m.checkExpiration() || Membership.STATUS_EXPIRED.equals(m.getStatus())) {
+                        return true;
+                    }
+                    if (!Membership.STATUS_ACTIVE.equals(m.getStatus()) || m.getEndDate() == null) {
+                        return false;
+                    }
+                    try {
+                        LocalDate end = LocalDate.parse(m.getEndDate());
+                        return !end.isAfter(nextWeek);
+                    } catch (Exception e) {
+                        return false;
+                    }
+                })
+                .count();
+        renewalsDueLabel.setText(dueSoon + (dueSoon == 1 ? " renewal due soon" : " renewals due soon"));
+    }
+
     private void configurePlanControls() {
         if (planStatusComboBox != null) {
             planStatusComboBox.setItems(FXCollections.observableArrayList(
@@ -325,17 +584,7 @@ public class MembershipController extends BaseController {
     private void configureMembershipControls() {
         if (memberComboBox != null) {
             memberComboBox.setItems(activeMembers);
-            memberComboBox.setConverter(new StringConverter<>() {
-                @Override
-                public String toString(Member m) {
-                    return m == null ? "" : m.getMemberCode() + " - " + m.getFullName();
-                }
-
-                @Override
-                public Member fromString(String s) {
-                    return null;
-                }
-            });
+            memberComboBox.setConverter(memberConverter());
         }
         if (planComboBox != null) {
             planComboBox.setItems(plans);
@@ -385,6 +634,20 @@ public class MembershipController extends BaseController {
             membershipTable.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) ->
                     selectedMembership = newVal);
         }
+    }
+
+    private static StringConverter<Member> memberConverter() {
+        return new StringConverter<>() {
+            @Override
+            public String toString(Member m) {
+                return m == null ? "" : m.getMemberCode() + " - " + m.getFullName();
+            }
+
+            @Override
+            public Member fromString(String s) {
+                return null;
+            }
+        };
     }
 
     private void updateComputedTotalPreview() {
@@ -438,7 +701,7 @@ public class MembershipController extends BaseController {
     private Membership requireSelectedMembership() {
         Membership target = membershipTable != null
                 ? membershipTable.getSelectionModel().getSelectedItem()
-                : selectedMembership;
+                : (registerTable != null ? registerTable.getSelectionModel().getSelectedItem() : selectedMembership);
         if (target == null) {
             throw new IllegalArgumentException("Please select a membership first.");
         }

@@ -1,4 +1,4 @@
-/* ===== Tokens (JavaFX looked-up colors; IDE may flag them, they are valid) ===== */
+/* ===== Tokens ===== */
 .root-pane {
     -bg:           #0d0f14;
     -sidebar:      #101218;
@@ -83,12 +83,7 @@
 }
 
 .promo-image {
-    /* Save as resources/images/sidebar.png */
-    -fx-background-image: url("../images/sidebar.png");
-    -fx-background-size: cover;
-    -fx-background-position: center center;
-    -fx-background-repeat: no-repeat;
-    -fx-background-color: linear-gradient(to bottom, #2a2233, #14121b);
+    -fx-background-color: radial-gradient(center 50% 45%, radius 75%, #372b4d 0%, #211a2e 55%, #14121b 100%);
     -fx-background-radius: 14 14 0 0;
 }
 
@@ -242,12 +237,7 @@
 }
 
 .banner-image {
-    /* Save as resources/images/banner.png */
-    -fx-background-image: url("../images/banner.png");
-    -fx-background-size: cover;
-    -fx-background-position: center center;
-    -fx-background-repeat: no-repeat;
-    -fx-background-color: linear-gradient(to right, #211c30, #0b0a10);
+    -fx-background-color: radial-gradient(center 70% 50%, radius 75%, #372b4d 0%, #211c30 60%, #14111d 100%);
     -fx-background-radius: 0 18 18 0;
 }
 

@@ -1,10 +1,14 @@
 package com.group3.gymsync.controller;
 
 import com.group3.gymsync.config.AppContext;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextInputControl;
 
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Base class for JavaFX controllers providing shared {@link AppContext} access,
@@ -32,6 +36,57 @@ public abstract class BaseController {
         }
     }
 
+    @FXML
+    public void handleNavDashboard() {
+        navigate(ViewRoute.DASHBOARD);
+    }
+
+    @FXML
+    public void handleNavMembers() {
+        navigate(ViewRoute.MEMBERS);
+    }
+
+    @FXML
+    public void handleNavMemberships() {
+        navigate(ViewRoute.MEMBERSHIPS);
+    }
+
+    @FXML
+    public void handleNavPayments() {
+        navigate(ViewRoute.PAYMENTS);
+    }
+
+    @FXML
+    public void handleNavAttendance() {
+        navigate(ViewRoute.ATTENDANCE);
+    }
+
+    @FXML
+    public void handleNavReports() {
+        navigate(ViewRoute.REPORTS);
+    }
+
+    @FXML
+    public void handleNavRecordList() {
+        navigate(ViewRoute.MEMBERS);
+    }
+
+    @FXML
+    public void handleQuickCheckIn() {
+        navigate(ViewRoute.ATTENDANCE);
+    }
+
+    @FXML
+    public void handleMainMenu() {
+        navigate(ViewRoute.DASHBOARD);
+    }
+
+    @FXML
+    public void handleLogout() {
+        appContext.clearSession();
+        navigate(ViewRoute.LOGIN);
+    }
+
     protected static String readText(TextInputControl control) {
         return control != null && control.getText() != null ? control.getText().trim() : "";
     }
@@ -50,16 +105,33 @@ public abstract class BaseController {
 
     protected static void showError(Label feedbackLabel, Exception error) {
         if (feedbackLabel != null) {
-            feedbackLabel.setStyle("-fx-text-fill: #c62828;");
+            feedbackLabel.setStyle("-fx-text-fill: #ef5350;");
             feedbackLabel.setText(error.getMessage() != null ? error.getMessage() : "An unexpected error occurred.");
         }
     }
 
     protected static void showInfo(Label feedbackLabel, String message) {
         if (feedbackLabel != null) {
-            feedbackLabel.setStyle("-fx-text-fill: #2e7d32;");
+            feedbackLabel.setStyle("-fx-text-fill: #66bb6a;");
             feedbackLabel.setText(message != null ? message : "");
         }
+    }
+
+    protected static void showAlert(Alert.AlertType type, String title, String header, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
+    protected static boolean confirmAction(String title, String header, String content) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        Optional<ButtonType> result = alert.showAndWait();
+        return result.isPresent() && result.get() == ButtonType.OK;
     }
 
     protected static int parseRequiredInt(String text, String fieldName) {

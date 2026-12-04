@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="900" prefWidth="1440" styleClass="root-pane" stylesheets="@../css/memberships.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group3.gymsync.controller.MembershipController">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefWidth="236" spacing="12" styleClass="sidebar">
+            <padding>
+                <Insets bottom="20" left="16" right="16" top="24" />
+            </padding>
+
+            <VBox spacing="3">
+                <padding>
+                    <Insets bottom="10" left="8" right="8" />
+                </padding>
+                <Label styleClass="brand-title" text="prism fit" />
+                <Label styleClass="brand-subtitle" text="GYM OPERATIONS" />
+            </VBox>
+
+            <VBox spacing="4" VBox.vgrow="ALWAYS">
+                <Button fx:id="navDashboard" maxWidth="Infinity" onAction="#handleNavDashboard" styleClass="nav-item" text="⊞   Dashboard" />
+
+                <Button fx:id="navMembers" maxWidth="Infinity" onAction="#handleNavMembers" styleClass="nav-item" text="👥   Members" />
+
+                <Button fx:id="navMemberships" maxWidth="Infinity" onAction="#handleNavMemberships" styleClass="nav-item, nav-item-active" text="💳   Memberships" />
+
+                <Button fx:id="navPayments" maxWidth="Infinity" onAction="#handleNavPayments" styleClass="nav-item" text="🧾   Payments" />
+
+                <Button fx:id="navAttendance" maxWidth="Infinity" onAction="#handleNavAttendance" styleClass="nav-item" text="☑   Attendance" />
+
+                <Button fx:id="navReports" maxWidth="Infinity" onAction="#handleNavReports" styleClass="nav-item" text="📊   Reports" />
+
+                <Button fx:id="navRecordList" maxWidth="Infinity" onAction="#handleNavRecordList" styleClass="nav-item" text="☰   Record list" />
+            </VBox>
+
+            <!-- Sidebar Promo Card -->
+            <VBox spacing="10" styleClass="sidebar-promo-card">
+                <StackPane prefHeight="135" styleClass="promo-art-box">
+                    <ImageView fx:id="promoImageView" fitHeight="120" fitWidth="140" preserveRatio="true" smooth="true" />
+                    <Region fx:id="promoFallbackArt" maxHeight="86" maxWidth="76" styleClass="chrome-coil" />
+                </StackPane>
+                <VBox spacing="3">
+                    <padding>
+                        <Insets bottom="14" left="12" right="12" top="2" />
+                    </padding>
+                    <Label styleClass="promo-title" text="Built for your next rep." wrapText="true" />
+                    <Label styleClass="promo-subtitle" text="One gym. Every detail." wrapText="true" />
+                </VBox>
+            </VBox>
+
+            <VBox spacing="8">
+                <Label alignment="CENTER" maxWidth="Infinity" styleClass="demo-badge" text="DEMO WORKSPACE" />
+                <Button alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleLogout" styleClass="logout-button" text="Log out  ↗" />
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- RIGHT MAIN WORKSPACE -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="main-scroll">
+            <VBox spacing="20" styleClass="main-content">
+                <padding>
+                    <Insets bottom="32" left="32" right="32" top="20" />
+                </padding>
+
+                <!-- Top Utility Bar -->
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <Label styleClass="breadcrumb-text" text="Workspace  /  Memberships" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label styleClass="date-text" text="17 Nov 2026" />
+                    <Button onAction="#handleQuickCheckIn" styleClass="ghost-pill-button" text="Quick check-in  ↗" />
+                    <VBox alignment="CENTER_LEFT" spacing="1">
+                        <Label styleClass="user-name" text="Cjey Villanueva" />
+                        <Label styleClass="user-role" text="Administrator" />
+                    </VBox>
+                </HBox>
+
+                <Separator styleClass="subtle-divider" />
+
+                <!-- Page Header -->
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label styleClass="page-title" text="Memberships" />
+                        <Label styleClass="page-subtitle" text="Daily flexibility. Monthly momentum. Manage both in one place." />
+                    </VBox>
+                    <Button onAction="#handleMainMenu" styleClass="outline-dark-button" text="Main menu  ↗" />
+                </HBox>
+
+                <!-- Top 3-Column Row: Daily Pass, Monthly Plan, Fee Calculation -->
+                <GridPane hgap="18" vgap="18">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="34" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="34" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="32" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints vgrow="SOMETIMES" />
+                    </rowConstraints>
+
+                    <!-- Card 1: Daily Membership -->
+                    <VBox spacing="12" styleClass="plan-card" GridPane.columnIndex="0">
+                        <padding>
+                            <Insets bottom="22" left="22" right="22" top="22" />
+                        </padding>
+
+                        <Label styleClass="plan-eyebrow" text="DAILY MEMBERSHIP" />
+
+                        <HBox alignment="BASELINE_LEFT" spacing="6">
+                            <Label styleClass="plan-price" text="₱100" />
+                            <Label styleClass="plan-unit" text="per day" />
+                        </HBox>
+
+                        <VBox spacing="4">
+                            <Label styleClass="plan-lead" text="Access for one calendar day." />
+                            <Label styleClass="plan-sub" text="A flexible pass for drop-in training." />
+                        </VBox>
+
+                        <Region prefHeight="10" VBox.vgrow="ALWAYS" />
+
+                        <Button maxWidth="Infinity" onAction="#handleAssignDailyPass" styleClass="dark-action-button" text="Assign daily pass" />
+                    </VBox>
+
+                    <!-- Card 2: Monthly Membership (Highlighted) -->
+                    <VBox spacing="12" styleClass="plan-card-featured" GridPane.columnIndex="1">
+                        <padding>
+                            <Insets bottom="22" left="22" right="22" top="22" />
+                        </padding>
+
+                        <Label styleClass="plan-eyebrow" text="MONTHLY MEMBERSHIP" />
+
+                        <HBox alignment="BASELINE_LEFT" spacing="6">
+                            <Label styleClass="plan-price" text="₱1,100" />
+                            <Label styleClass="plan-unit" text="per month" />
+                        </HBox>
+
+                        <VBox spacing="4">
+                            <Label styleClass="plan-lead" text="30 consecutive days of gym access." />
+                            <Label styleClass="plan-sub" text="Consistent training. Lasting momentum." />
+                        </VBox>
+
+                        <Region prefHeight="10" VBox.vgrow="ALWAYS" />
+
+                        <Button maxWidth="Infinity" onAction="#handleAssignMonthlyPlan" styleClass="lavender-button" text="Assign monthly plan" />
+                    </VBox>
+
+                    <!-- Card 3: A clear fee. Every time. -->
+                    <VBox spacing="12" styleClass="fee-card" GridPane.columnIndex="2">
+                        <padding>
+                            <Insets bottom="22" left="22" right="22" top="22" />
+                        </padding>
+
+                        <VBox spacing="4">
+                            <Label styleClass="fee-title" text="A clear fee. Every time." />
+                            <Label styleClass="fee-subtitle" text="Membership fee calculation" />
+                        </VBox>
+
+                        <Region prefHeight="4" />
+
+                        <HBox alignment="CENTER_LEFT" styleClass="fee-row">
+                            <padding><Insets bottom="8" left="0" right="0" top="6" /></padding>
+                            <Label styleClass="fee-label" text="Base fee" HBox.hgrow="ALWAYS" />
+                            <Label styleClass="fee-accent" text="Daily ₱100 / Monthly ₱1,100" />
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" styleClass="fee-row">
+                            <padding><Insets bottom="8" left="0" right="0" top="6" /></padding>
+                            <Label styleClass="fee-label" text="+ Custom fee" HBox.hgrow="ALWAYS" />
+                            <Label styleClass="fee-muted" text="Optional, set on assignment" />
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" styleClass="fee-row-last">
+                            <padding><Insets bottom="2" left="0" right="0" top="6" /></padding>
+                            <Label styleClass="fee-label" text="= Total due" HBox.hgrow="ALWAYS" />
+                            <Label styleClass="fee-muted" text="Calculated before payment" />
+                        </HBox>
+                    </VBox>
+                </GridPane>
+
+                <!-- Membership Register Card -->
+                <VBox spacing="14" styleClass="register-card">
+                    <padding>
+                        <Insets bottom="20" left="24" right="24" top="22" />
+                    </padding>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label styleClass="register-title" text="Membership register " HBox.hgrow="ALWAYS" />
+                        <Label fx:id="renewalsDueLabel" contentDisplay="RIGHT" styleClass="renewals-warning" text="18 renewals due this week" />
+                    </HBox>
+
+                    <TableView fx:id="registerTable" fixedCellSize="48" prefHeight="296" styleClass="register-table">
+                        <columns>
+                            <TableColumn fx:id="colMember" prefWidth="240" text="Member" />
+                            <TableColumn fx:id="colPlan" prefWidth="160" text="Plan" />
+                            <TableColumn fx:id="colStatus" prefWidth="180" text="Status" />
+                            <TableColumn fx:id="colValidThrough" prefWidth="210" text="Valid through" />
+                            <TableColumn fx:id="colFee" prefWidth="170" text="Fee" />
+                            <TableColumn fx:id="colAction" prefWidth="120" text="Action" />
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                        </columnResizePolicy>
+                    </TableView>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label styleClass="register-footer-note" text="Membership validity is checked before every attendance entry." />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="feedbackLabel" wrapText="true" />
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
