@@ -1,0 +1,85 @@
+/* RecordList view overrides (inherits tokens & layout from dashboard.css and controls.css) */
+
+/* Filter Pills */
+.filter-pill {
+    -fx-background-color: -card;
+    -fx-padding: 10 16 10 16;
+    -fx-background-radius: 10;
+    -fx-border-color: -line;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.filter-pill:hover {
+    -fx-background-color: -card-2;
+}
+
+.filter-pill-active,
+.filter-pill-active:hover {
+    -fx-background-color: #251f35;
+    -fx-border-color: #46376b;
+}
+
+.pill-label {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.pill-count {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+}
+
+.filter-pill-active .pill-label {
+    -fx-text-fill: -text;
+    -fx-font-weight: 600;
+}
+
+.filter-pill-active .pill-count {
+    -fx-text-fill: -accent;
+    -fx-font-weight: 600;
+}
+
+/* Record cells */
+.record-id-cell {
+    -fx-text-fill: -accent;
+    -fx-font-weight: 600;
+}
+
+.member-name-label {
+    -fx-text-fill: -text;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.member-sub-label {
+    -fx-text-fill: -muted;
+    -fx-font-size: 10px;
+}
+
+.date-main-label {
+    -fx-text-fill: -text;
+    -fx-font-size: 12px;
+}
+
+.date-sub-label {
+    -fx-text-fill: -muted;
+    -fx-font-size: 10px;
+}
+
+.status-ok {
+    -fx-text-fill: -green;
+    -fx-font-weight: 600;
+}
+
+.status-warn {
+    -fx-text-fill: -amber;
+    -fx-font-weight: 600;
+}
+
+.status-danger {
+    -fx-text-fill: #e58c96;
+    -fx-font-weight: 600;
+}

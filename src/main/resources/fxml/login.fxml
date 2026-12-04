@@ -5,22 +5,21 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="720" prefWidth="1280" styleClass="root-pane" stylesheets="@../css/login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group3.gymsync.controller.LoginController">
+<BorderPane prefHeight="760" prefWidth="1280" styleClass="root-pane" stylesheets="@../css/login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group3.gymsync.controller.LoginController">
     
     
     <!-- LEFT PANEL: 3D Visual / Media Card -->
     <left>
         <StackPane prefWidth="520" styleClass="left-panel">
             <padding>
-                <Insets bottom="16" left="16" right="0" top="16" />
+                <Insets bottom="16" left="16" top="16" />
             </padding>
-            <StackPane maxHeight="Infinity" maxWidth="Infinity" styleClass="visual-card">
-                <!-- Optional: bind an Image in your controller or set via CSS -->
-                <ImageView fx:id="heroImageView" fitHeight="520" fitWidth="420" preserveRatio="true" smooth="true" />
-                <!-- Subtle decorative fallback shape when no image is set -->
-                <Region fx:id="fallbackArt" maxHeight="360" maxWidth="240" styleClass="iridescent-orb" />
-            <BorderPane prefHeight="200.0" prefWidth="200.0" />
-            </StackPane>
+             <!-- Optional: bind an Image in your controller or set via CSS -->
+             <ImageView fx:id="heroImageView" fitHeight="729.0" fitWidth="516.0" preserveRatio="true">
+            <image>
+               <Image url="@../images/login_photo.png" />
+            </image>
+         </ImageView>
         </StackPane>
     </left>
 
@@ -78,9 +77,9 @@
                         <Hyperlink fx:id="forgotPasswordLink" styleClass="inline-link" text="Forgot password?" GridPane.columnIndex="1" />
                     </GridPane>
 
-                    <Label fx:id="errorLabel" visible="false" managed="false" wrapText="true" >
+                    <Label fx:id="errorLabel" managed="false" visible="false" wrapText="true">
                         <VBox.margin>
-                            <Insets bottom="12"/>
+                            <Insets bottom="12" />
                         </VBox.margin>
 
                     </Label>
@@ -100,8 +99,8 @@
                     <Insets bottom="24" left="40" right="40" top="12" />
                 </padding>
                 <Label styleClass="footer-text" text="© 2026 Prism Fit" />
-                <Hyperlink styleClass="footer-link" text="Privacy policy" />
-                <Hyperlink styleClass="footer-link" text="Terms" />
+                <Hyperlink fx:id="privacyPolicyLink" styleClass="footer-link" text="Privacy policy" />
+                <Hyperlink fx:id="termsLink" styleClass="footer-link" text="Terms" />
             </HBox>
         </VBox>
     </center>

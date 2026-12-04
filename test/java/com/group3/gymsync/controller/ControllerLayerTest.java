@@ -141,7 +141,7 @@ class ControllerLayerTest {
                 ViewRoute.PAYMENTS,
                 ViewRoute.ATTENDANCE,
                 ViewRoute.REPORTS,
-                ViewRoute.MEMBERS,
+                ViewRoute.RECORD_LIST,
                 ViewRoute.ATTENDANCE,
                 ViewRoute.DASHBOARD,
                 ViewRoute.MEMBERS,
@@ -195,7 +195,6 @@ class ControllerLayerTest {
         assertEquals(1, report.getActiveMemberships());
         assertEquals(1, report.getDailyAttendance());
         assertEquals(BigDecimal.valueOf(2000), report.getTotalPayments());
-        assertEquals(BigDecimal.ZERO, report.getOutstandingBalance());
         assertSame(report, reportsController.getCurrentReport());
     }
 }

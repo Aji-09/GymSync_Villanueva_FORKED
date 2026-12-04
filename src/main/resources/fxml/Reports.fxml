@@ -1,258 +1,280 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<BorderPane prefHeight="900" prefWidth="1440" styleClass="root-pane" stylesheets="@../../../../../../NetBeansProjects/GymSync/src/main/resources/styles/reports.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="jb.gymsync.ReportsController">
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.group3.gymsync.controller.ReportsController"
+      styleClass="root-pane" prefWidth="1280" prefHeight="760">
+    <stylesheets>
+        <URL value="@../css/dashboard.css"/>
+        <URL value="@../css/controls.css"/>
+        <URL value="@../css/reports.css"/>
+    </stylesheets>
 
-    <!-- LEFT SIDEBAR -->
-    <left>
-        <VBox prefWidth="236" spacing="12" styleClass="sidebar">
-            <padding>
-                <Insets bottom="20" left="16" right="16" top="24" />
-            </padding>
+    <!-- ================= SIDEBAR ================= -->
+    <VBox styleClass="sidebar" prefWidth="218" minWidth="218" maxWidth="218">
 
-            <VBox spacing="3">
-                <padding>
-                    <Insets bottom="10" left="8" right="8" />
-                </padding>
-                <Label styleClass="brand-title" text="prism fit" />
-                <Label styleClass="brand-subtitle" text="GYM OPERATIONS" />
-            </VBox>
+        <VBox styleClass="brand" spacing="6">
+            <Label text="prism fit" styleClass="brand-name"/>
+            <Label text="GYM OPERATIONS" styleClass="brand-sub"/>
+        </VBox>
 
-            <VBox spacing="4" VBox.vgrow="ALWAYS">
-                <Button fx:id="navDashboard" maxWidth="Infinity" onAction="#handleNavDashboard" styleClass="nav-item" text="⊞   Dashboard" />
+        <VBox spacing="6" styleClass="nav-list">
+            <Button fx:id="navDashboard" text="Dashboard" styleClass="nav-item"
+                    maxWidth="Infinity" onAction="#handleNavDashboard">
+                <graphic>
+                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
+                             content="M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z"/>
+                </graphic>
+            </Button>
+            <Button fx:id="navMembers" text="Members" styleClass="nav-item"
+                    maxWidth="Infinity" onAction="#handleNavMembers">
+                <graphic>
+                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
+                             content="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75"/>
+                </graphic>
+            </Button>
+            <Button fx:id="navMemberships" text="Memberships" styleClass="nav-item"
+                    maxWidth="Infinity" onAction="#handleNavMemberships">
+                <graphic>
+                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
+                             content="M2 5h20v14H2z M2 10h20"/>
+                </graphic>
+            </Button>
+            <Button fx:id="navPayments" text="Payments" styleClass="nav-item"
+                    maxWidth="Infinity" onAction="#handleNavPayments">
+                <graphic>
+                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
+                             content="M2 5h20v14H2z M2 10h20 M6 15h4"/>
+                </graphic>
+            </Button>
+            <Button fx:id="navAttendance" text="Attendance" styleClass="nav-item"
+                    maxWidth="Infinity" onAction="#handleNavAttendance">
+                <graphic>
+                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
+                             content="M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </graphic>
+            </Button>
+            <Button fx:id="navReports" text="Reports" styleClass="nav-item, nav-item-active"
+                    maxWidth="Infinity" onAction="#handleNavReports">
+                <graphic>
+                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
+                             content="M4 20V10 M12 20V4 M20 20v-6"/>
+                </graphic>
+            </Button>
+            <Button fx:id="navRecordList" text="Record list" styleClass="nav-item"
+                    maxWidth="Infinity" onAction="#handleNavRecordList">
+                <graphic>
+                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
+                             content="M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01"/>
+                </graphic>
+            </Button>
+        </VBox>
 
-                <Button fx:id="navMembers" maxWidth="Infinity" onAction="#handleNavMembers" styleClass="nav-item" text="👥   Members" />
+        <Region VBox.vgrow="ALWAYS"/>
 
-                <Button fx:id="navMemberships" maxWidth="Infinity" onAction="#handleNavMemberships" styleClass="nav-item" text="💳   Memberships" />
-
-                <Button fx:id="navPayments" maxWidth="Infinity" onAction="#handleNavPayments" styleClass="nav-item" text="🧾   Payments" />
-
-                <Button fx:id="navAttendance" maxWidth="Infinity" onAction="#handleNavAttendance" styleClass="nav-item" text="☑   Attendance" />
-
-                <Button fx:id="navReports" maxWidth="Infinity" onAction="#handleNavReports" styleClass="nav-item, nav-item-active" text="📊   Reports" />
-
-                <Button fx:id="navRecordList" maxWidth="Infinity" onAction="#handleNavRecordList" styleClass="nav-item" text="☰   Record list" />
-            </VBox>
-
-            <!-- Sidebar Promo Card -->
-            <VBox spacing="10" styleClass="sidebar-promo-card">
-                <StackPane prefHeight="135" styleClass="promo-art-box">
-                    <ImageView fx:id="promoImageView" fitHeight="120" fitWidth="140" preserveRatio="true" smooth="true" />
-                    <HBox fx:id="promoFallbackArt" alignment="BOTTOM_CENTER" maxHeight="84" spacing="6">
-                        <Region prefHeight="40" prefWidth="14" styleClass="chrome-pillar-sm" />
-                        <Region prefHeight="62" prefWidth="14" styleClass="chrome-pillar-md" />
-                        <Region prefHeight="82" prefWidth="14" styleClass="chrome-pillar-lg" />
-                    </HBox>
-                </StackPane>
-                <VBox spacing="3">
-                    <padding>
-                        <Insets bottom="14" left="12" right="12" top="2" />
-                    </padding>
-                    <Label styleClass="promo-title" text="Built for your next rep." wrapText="true" />
-                    <Label styleClass="promo-subtitle" text="One gym. Every detail." wrapText="true" />
-                </VBox>
-            </VBox>
-
-            <VBox spacing="8">
-                <Label alignment="CENTER" maxWidth="Infinity" styleClass="demo-badge" text="DEMO WORKSPACE" />
-                <Button alignment="CENTER_LEFT" maxWidth="Infinity" onAction="#handleLogout" styleClass="logout-button" text="Log out  ↗" />
+        <VBox styleClass="promo-card">
+            <Region styleClass="promo-image" prefHeight="156" minHeight="156"/>
+            <VBox styleClass="promo-text" spacing="4">
+                <Label text="Built for your next rep." styleClass="promo-title"/>
+                <Label text="One gym. Every detail." styleClass="promo-sub"/>
             </VBox>
         </VBox>
-    </left>
 
-    <!-- RIGHT MAIN WORKSPACE -->
-    <center>
-        <ScrollPane fitToWidth="true" styleClass="main-scroll">
-            <VBox spacing="18" styleClass="main-content">
-                <padding>
-                    <Insets bottom="32" left="32" right="32" top="20" />
-                </padding>
+        <Button text="Sign out" styleClass="nav-item" maxWidth="Infinity" onAction="#handleLogout">
+            <graphic>
+                <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
+                         content="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9"/>
+            </graphic>
+            <VBox.margin><Insets top="12"/></VBox.margin>
+        </Button>
+    </VBox>
 
-                <!-- Top Utility Bar -->
-                <HBox alignment="CENTER_LEFT" spacing="16">
-                    <Label styleClass="breadcrumb-text" text="Workspace  /  Reports" />
-                    <Region HBox.hgrow="ALWAYS" />
-                    <Label styleClass="date-text" text="17 Nov 2026" />
-                    <Button onAction="#handleQuickCheckIn" styleClass="ghost-pill-button" text="Quick check-in  ↗" />
-                    <VBox alignment="CENTER_LEFT" spacing="1">
-                        <Label styleClass="user-name" text="Cjey Villanueva" />
-                        <Label styleClass="user-role" text="Administrator" />
+    <!-- ================= MAIN AREA ================= -->
+    <VBox HBox.hgrow="ALWAYS" styleClass="main-area">
+
+        <!-- Top bar -->
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="Workspace  /  Reports" styleClass="breadcrumb"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="topbarDateLabel" text="Today" styleClass="topbar-date"/>
+            <Button text="Refresh  ⟳" styleClass="btn-ghost" onAction="#handleRefresh"/>
+            <Button text="Quick check-in  ↗" styleClass="btn-outline" onAction="#handleQuickCheckIn"/>
+            <VBox spacing="2" styleClass="user-chip">
+                <Label fx:id="welcomeLabel" text="Welcome" styleClass="user-name"/>
+                <Label text="Administrator" styleClass="user-role"/>
+            </VBox>
+        </HBox>
+
+        <!-- Page content -->
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll" VBox.vgrow="ALWAYS">
+            <VBox styleClass="content" spacing="24">
+
+                <!-- Heading row -->
+                <HBox alignment="CENTER_LEFT" spacing="14">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Reports" styleClass="page-title"/>
+                        <Label text="Turn attendance and payment activity into a clear picture." styleClass="page-sub"/>
                     </VBox>
+                    <Button text="Main menu  ↗" styleClass="btn-outline" onAction="#handleMainMenu"/>
                 </HBox>
 
-                <Separator styleClass="subtle-divider" />
-
-                <!-- Page Header -->
-                <HBox alignment="CENTER_LEFT" spacing="16">
-                    <VBox spacing="4" HBox.hgrow="ALWAYS">
-                        <Label styleClass="page-title" text="Reports" />
-                        <Label styleClass="page-subtitle" text="Turn attendance and payment activity into a clear picture." />
-                    </VBox>
-                    <Button onAction="#handleMainMenu" styleClass="outline-dark-button" text="Main menu  ↗" />
-                </HBox>
-
-                <!-- Sub-banner -->
-                <HBox alignment="CENTER_LEFT" styleClass="sub-banner">
-                    <padding><Insets bottom="14" left="20" right="20" top="14" /></padding>
-                    <Label styleClass="sub-banner-title" text="A clear view of your gym's momentum." HBox.hgrow="ALWAYS" />
-                    <Label styleClass="sub-banner-meta" text="Example records  ·  November 2026" />
+                <!-- Sub-banner (uses dashboard .banner surface) -->
+                <HBox alignment="CENTER_LEFT" styleClass="banner, sub-banner">
+                    <Label text="A clear view of your gym's momentum." styleClass="panel-title" HBox.hgrow="ALWAYS"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="reportsPeriodLabel" text="Live records" styleClass="panel-sub"/>
                 </HBox>
 
                 <!-- Middle Split: Attendance Chart Card (Left) + Payments Chart Card (Right) -->
-                <GridPane hgap="18" vgap="18">
+                <GridPane hgap="24" vgap="24">
                     <columnConstraints>
-                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
-                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
                     </columnConstraints>
                     <rowConstraints>
-                        <RowConstraints vgrow="SOMETIMES" />
+                        <RowConstraints vgrow="SOMETIMES"/>
                     </rowConstraints>
 
                     <!-- 01 / ATTENDANCE -->
-                    <VBox spacing="16" styleClass="report-card" GridPane.columnIndex="0">
-                        <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+                    <VBox spacing="16" styleClass="card, panel" GridPane.columnIndex="0">
+                        <Label text="01 / ATTENDANCE" styleClass="eyebrow"/>
 
-                        <Label styleClass="card-eyebrow" text="01 / ATTENDANCE" />
-
-                        <VBox spacing="6">
-                            <Label styleClass="report-card-title" text="Every visit tells a story." />
-                            <Label styleClass="report-card-sub" text="11–17 Nov 2026  ·  Daily check-in totals" />
+                        <VBox spacing="4">
+                            <Label text="Every visit tells a story." styleClass="panel-title"/>
+                            <Label text="7-day window  ·  Daily check-in totals" styleClass="panel-sub"/>
                         </VBox>
 
                         <!-- 7-Day Bar Chart -->
                         <VBox spacing="10" VBox.vgrow="ALWAYS">
-                            <padding><Insets bottom="8" top="16" /></padding>
-                            <HBox alignment="BOTTOM_CENTER" prefHeight="130" spacing="24">
+                            <padding><Insets top="16" bottom="8"/></padding>
+                            <HBox alignment="BOTTOM_CENTER" prefHeight="140" spacing="24">
                                 <VBox alignment="BOTTOM_CENTER" spacing="8" HBox.hgrow="ALWAYS">
-                                    <Region fx:id="barWed" prefHeight="62" prefWidth="34" styleClass="att-bar" />
-                                    <Label styleClass="chart-axis-label" text="W" />
+                                    <Region fx:id="barWed" prefHeight="62" prefWidth="38" styleClass="bar"/>
+                                    <Label fx:id="barDay1" text="W" styleClass="bar-day"/>
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8" HBox.hgrow="ALWAYS">
-                                    <Region fx:id="barThu1" prefHeight="82" prefWidth="34" styleClass="att-bar" />
-                                    <Label styleClass="chart-axis-label" text="T" />
+                                    <Region fx:id="barThu1" prefHeight="82" prefWidth="38" styleClass="bar"/>
+                                    <Label fx:id="barDay2" text="T" styleClass="bar-day"/>
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8" HBox.hgrow="ALWAYS">
-                                    <Region fx:id="barFri" prefHeight="74" prefWidth="34" styleClass="att-bar" />
-                                    <Label styleClass="chart-axis-label" text="F" />
+                                    <Region fx:id="barFri" prefHeight="74" prefWidth="38" styleClass="bar"/>
+                                    <Label fx:id="barDay3" text="F" styleClass="bar-day"/>
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8" HBox.hgrow="ALWAYS">
-                                    <Region fx:id="barSat" prefHeight="96" prefWidth="34" styleClass="att-bar" />
-                                    <Label styleClass="chart-axis-label" text="S" />
+                                    <Region fx:id="barSat" prefHeight="96" prefWidth="38" styleClass="bar"/>
+                                    <Label fx:id="barDay4" text="S" styleClass="bar-day"/>
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8" HBox.hgrow="ALWAYS">
-                                    <Region fx:id="barSun" prefHeight="54" prefWidth="34" styleClass="att-bar" />
-                                    <Label styleClass="chart-axis-label" text="S" />
+                                    <Region fx:id="barSun" prefHeight="54" prefWidth="38" styleClass="bar"/>
+                                    <Label fx:id="barDay5" text="S" styleClass="bar-day"/>
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8" HBox.hgrow="ALWAYS">
-                                    <Region fx:id="barMon" prefHeight="80" prefWidth="34" styleClass="att-bar" />
-                                    <Label styleClass="chart-axis-label" text="M" />
+                                    <Region fx:id="barMon" prefHeight="80" prefWidth="38" styleClass="bar"/>
+                                    <Label fx:id="barDay6" text="M" styleClass="bar-day"/>
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8" HBox.hgrow="ALWAYS">
-                                    <Region fx:id="barTue" prefHeight="86" prefWidth="34" styleClass="att-bar-active" />
-                                    <Label styleClass="chart-axis-label" text="T" />
+                                    <Region fx:id="barTue" prefHeight="86" prefWidth="38" styleClass="bar, bar-active"/>
+                                    <Label fx:id="barDay7" text="T" styleClass="bar-day"/>
                                 </VBox>
                             </HBox>
                         </VBox>
 
-                        <Button maxWidth="Infinity" onAction="#handleGenerateAttendanceReport" styleClass="lavender-button" text="Generate attendance report" />
+                        <Button text="Generate attendance report" maxWidth="Infinity"
+                                styleClass="btn-primary" onAction="#handleGenerateAttendanceReport"/>
                     </VBox>
 
                     <!-- 02 / PAYMENTS -->
-                    <VBox spacing="16" styleClass="report-card" GridPane.columnIndex="1">
-                        <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+                    <VBox spacing="16" styleClass="card, panel" GridPane.columnIndex="1">
+                        <Label text="02 / PAYMENTS" styleClass="eyebrow"/>
 
-                        <Label styleClass="card-eyebrow" text="02 / PAYMENTS" />
-
-                        <VBox spacing="6">
-                            <Label styleClass="report-card-title" text="Know where you stand." />
-                            <Label styleClass="report-card-sub" text="1–17 Nov 2026  ·  Total paid revenue" />
+                        <VBox spacing="4">
+                            <Label text="Know where you stand." styleClass="panel-title"/>
+                            <Label text="This month  ·  Total paid revenue" styleClass="panel-sub"/>
                         </VBox>
 
                         <!-- 3-Period Revenue Blocks -->
                         <VBox spacing="10" VBox.vgrow="ALWAYS">
-                            <padding><Insets bottom="8" top="16" /></padding>
-                            <HBox alignment="BOTTOM_CENTER" prefHeight="130" spacing="20">
+                            <padding><Insets top="16" bottom="8"/></padding>
+                            <HBox alignment="BOTTOM_CENTER" prefHeight="140" spacing="20">
                                 <VBox alignment="BOTTOM_CENTER" spacing="8" HBox.hgrow="ALWAYS">
-                                    <Label fx:id="revBlock1Label" styleClass="rev-amount-label" text="₱448,800" />
-                                    <Region fx:id="revBlock1" prefHeight="62" prefWidth="96" styleClass="rev-block" />
-                                    <Label styleClass="chart-axis-label" text="1–6 Nov" />
+                                    <Label fx:id="revBlock1Label" text="₱0" styleClass="bar-value"/>
+                                    <Region fx:id="revBlock1" prefHeight="62" prefWidth="96" styleClass="bar"/>
+                                    <Label text="Days 1–10" styleClass="bar-day"/>
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8" HBox.hgrow="ALWAYS">
-                                    <Label fx:id="revBlock2Label" styleClass="rev-amount-label" text="₱495,600" />
-                                    <Region fx:id="revBlock2" prefHeight="80" prefWidth="96" styleClass="rev-block" />
-                                    <Label styleClass="chart-axis-label" text="7–12 Nov" />
+                                    <Label fx:id="revBlock2Label" text="₱0" styleClass="bar-value"/>
+                                    <Region fx:id="revBlock2" prefHeight="80" prefWidth="96" styleClass="bar"/>
+                                    <Label text="Days 11–20" styleClass="bar-day"/>
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8" HBox.hgrow="ALWAYS">
-                                    <Label fx:id="revBlock3Label" styleClass="rev-amount-label" text="₱540,520" />
-                                    <Region fx:id="revBlock3" prefHeight="94" prefWidth="96" styleClass="rev-block-active" />
-                                    <Label styleClass="chart-axis-label" text="13–17 Nov" />
+                                    <Label fx:id="revBlock3Label" text="₱0" styleClass="bar-value"/>
+                                    <Region fx:id="revBlock3" prefHeight="94" prefWidth="96" styleClass="bar, bar-active"/>
+                                    <Label text="Days 21–31" styleClass="bar-day"/>
                                 </VBox>
                             </HBox>
                         </VBox>
 
-                        <Button maxWidth="Infinity" onAction="#handleGeneratePaymentReport" styleClass="lavender-button" text="Generate payment report" />
+                        <Button text="Generate payment report" maxWidth="Infinity"
+                                styleClass="btn-primary" onAction="#handleGeneratePaymentReport"/>
                     </VBox>
                 </GridPane>
 
                 <!-- Summary Card: The numbers behind the momentum -->
-                <VBox spacing="18" styleClass="summary-card">
-                    <padding><Insets bottom="20" left="24" right="24" top="22" /></padding>
-
-                    <Label styleClass="summary-title" text="The numbers behind the momentum" />
+                <VBox spacing="18" styleClass="card, panel">
+                    <Label text="The numbers behind the momentum" styleClass="panel-title"/>
 
                     <GridPane hgap="24" vgap="12">
                         <columnConstraints>
-                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25" />
-                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25" />
-                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25" />
-                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25" />
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
                         </columnConstraints>
                         <rowConstraints>
-                            <RowConstraints vgrow="SOMETIMES" />
+                            <RowConstraints vgrow="SOMETIMES"/>
                         </rowConstraints>
 
                         <VBox spacing="6" GridPane.columnIndex="0">
-                            <Label styleClass="metric-eyebrow" text="WEEKLY VISITS" />
-                            <Label fx:id="weeklyVisitsLabel" styleClass="metric-value" text="1,184" />
-                            <Label styleClass="metric-sub" text="11–17 Nov 2026" />
+                            <Label text="WEEKLY VISITS" styleClass="eyebrow"/>
+                            <Label fx:id="weeklyVisitsLabel" text="0" styleClass="stat-value, stat-lilac"/>
+                            <Label text="Past 7 days" styleClass="stat-sub"/>
                         </VBox>
 
                         <VBox spacing="6" GridPane.columnIndex="1">
-                            <Label styleClass="metric-eyebrow" text="AVG. DAILY VISITS" />
-                            <Label fx:id="avgDailyVisitsLabel" styleClass="metric-value" text="169" />
-                            <Label styleClass="metric-sub" text="Rounded to nearest visit" />
+                            <Label text="AVG. DAILY VISITS" styleClass="eyebrow"/>
+                            <Label fx:id="avgDailyVisitsLabel" text="0" styleClass="stat-value, stat-text"/>
+                            <Label text="Rounded to nearest visit" styleClass="stat-sub"/>
                         </VBox>
 
                         <VBox spacing="6" GridPane.columnIndex="2">
-                            <Label styleClass="metric-eyebrow" text="PAID REVENUE" />
-                            <Label fx:id="paidRevenueLabel" styleClass="metric-value" text="₱1,474,800" />
-                            <Label styleClass="metric-sub" text="1–17 Nov 2026" />
+                            <Label text="PAID REVENUE" styleClass="eyebrow"/>
+                            <Label fx:id="paidRevenueLabel" text="₱0" styleClass="stat-value, stat-green"/>
+                            <Label text="All completed payments" styleClass="stat-sub"/>
                         </VBox>
 
                         <VBox spacing="6" GridPane.columnIndex="3">
-                            <Label styleClass="metric-eyebrow" text="PENDING TODAY" />
-                            <Label fx:id="pendingTodayLabel" styleClass="metric-value" text="₱3,660" />
-                            <Label styleClass="metric-sub" text="2 unpaid member balances" />
+                            <Label text="PENDING TODAY" styleClass="eyebrow"/>
+                            <Label fx:id="pendingTodayLabel" text="₱0" styleClass="stat-value, stat-amber"/>
+                            <Label text="Unpaid member balances" styleClass="stat-sub"/>
                         </VBox>
                     </GridPane>
 
-                    <Label styleClass="summary-footer-note" text="Reports are generated from member attendance records and payment status." />
+                    <Label text="Reports are generated from member attendance records and payment status." styleClass="helper-note"/>
                 </VBox>
+
             </VBox>
         </ScrollPane>
-    </center>
-</BorderPane>
+    </VBox>
+</HBox>

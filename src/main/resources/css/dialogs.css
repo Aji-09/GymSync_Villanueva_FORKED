@@ -1,0 +1,332 @@
+/* ===== Shared dark-theme styling for JavaFX Dialog and Alert popups ===== */
+
+.gymsync-dialog {
+    -bg:           #0d0f14;
+    -sidebar:      #101218;
+    -card:         #16181e;
+    -card-2:       #1c1e26;
+    -line:         #23252d;
+    -text:         #f4f4f6;
+    -muted:        #8b8e98;
+    -accent:       #c9b6f5;
+    -accent-hover: #d6c7f8;
+    -on-accent:    #14101f;
+    -green:        #a8e6c3;
+    -amber:        #f2c98a;
+
+    -fx-background-color: -card;
+    -fx-border-color: -line;
+    -fx-border-width: 1;
+    -fx-font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-padding: 0;
+}
+
+/* Header & Frameless Window Title Bar */
+.gymsync-dialog:header .header-panel {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.gymsync-dialog .dialog-titlebar {
+    -fx-padding: 0 0 0 14;
+}
+
+.gymsync-dialog .dialog-header-banner {
+    -fx-background-color: #211c30;
+    -fx-border-color: transparent transparent -line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 16 22 14 22;
+}
+
+.gymsync-dialog .dialog-header-title {
+    -fx-text-fill: -text;
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+}
+
+.gymsync-dialog > .content.label {
+    -fx-text-fill: -muted;
+    -fx-font-size: 13px;
+    -fx-padding: 18 22 10 22;
+    -fx-line-spacing: 3;
+}
+
+.gymsync-dialog > .content {
+    -fx-background-color: -card;
+    -fx-padding: 16 22 10 22;
+}
+
+.gymsync-dialog .label {
+    -fx-text-fill: -text;
+    -fx-font-size: 12px;
+}
+
+.gymsync-dialog .dialog-field-label {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.gymsync-dialog .dialog-highlight-value {
+    -fx-text-fill: -green;
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+}
+
+.gymsync-dialog .dialog-amber-value {
+    -fx-text-fill: -amber;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+.gymsync-dialog .dialog-muted-value {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+}
+
+/* Form Inputs */
+.gymsync-dialog .text-field,
+.gymsync-dialog .password-field {
+    -fx-background-color: -card-2;
+    -fx-text-fill: -text;
+    -fx-prompt-text-fill: -muted;
+    -fx-font-size: 12px;
+    -fx-pref-height: 38;
+    -fx-padding: 8 12 8 12;
+    -fx-background-radius: 9;
+    -fx-border-color: -line;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+}
+
+.gymsync-dialog .text-field:focused,
+.gymsync-dialog .password-field:focused {
+    -fx-border-color: -accent;
+}
+
+.gymsync-dialog .text-field:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* Report / Monospace TextArea */
+.gymsync-dialog .text-area {
+    -fx-background-color: -card-2;
+    -fx-text-fill: -text;
+    -fx-font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-background-radius: 10;
+    -fx-border-color: -line;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 4;
+}
+
+.gymsync-dialog .text-area .content {
+    -fx-background-color: -card-2;
+    -fx-background-radius: 8;
+}
+
+.gymsync-dialog .text-area .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.gymsync-dialog .text-area .scroll-bar .thumb {
+    -fx-background-color: #2a2c35;
+    -fx-background-radius: 6;
+}
+
+/* ComboBox */
+.gymsync-dialog .combo-box {
+    -fx-background-color: -card-2;
+    -fx-pref-height: 38;
+    -fx-background-radius: 9;
+    -fx-border-color: -line;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.gymsync-dialog .combo-box:hover,
+.gymsync-dialog .combo-box:focused {
+    -fx-border-color: -accent;
+}
+
+.gymsync-dialog .combo-box .list-cell {
+    -fx-text-fill: -text;
+    -fx-font-size: 12px;
+    -fx-background-color: transparent;
+    -fx-padding: 6 10 6 10;
+}
+
+.gymsync-dialog .combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.gymsync-dialog .combo-box .arrow {
+    -fx-background-color: -muted;
+}
+
+.gymsync-dialog .combo-box-popup .list-view {
+    -fx-background-color: -card;
+    -fx-border-color: -line;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+}
+
+.gymsync-dialog .combo-box-popup .list-view .list-cell {
+    -fx-background-color: -card;
+    -fx-text-fill: -text;
+    -fx-padding: 8 12 8 12;
+}
+
+.gymsync-dialog .combo-box-popup .list-view .list-cell:hover,
+.gymsync-dialog .combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #251f35;
+    -fx-text-fill: -text;
+}
+
+/* DatePicker */
+.gymsync-dialog .date-picker {
+    -fx-background-color: -card-2;
+    -fx-background-radius: 9;
+    -fx-border-color: -line;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+}
+
+.gymsync-dialog .date-picker:focused,
+.gymsync-dialog .date-picker:contains-focus {
+    -fx-border-color: -accent;
+}
+
+.gymsync-dialog .date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-pref-height: 36;
+}
+
+.gymsync-dialog .date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-padding: 0 10 0 6;
+}
+
+.gymsync-dialog .date-picker > .arrow-button > .arrow {
+    -fx-background-color: -muted;
+}
+
+.date-picker-popup {
+    -fx-background-color: #16181e;
+    -fx-border-color: #23252d;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #211c30;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 8 10 8 10;
+}
+
+.date-picker-popup > .month-year-pane .label {
+    -fx-text-fill: #f4f4f6;
+    -fx-font-weight: 600;
+}
+
+.date-picker-popup > .month-year-pane .spinner .button {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.date-picker-popup > .month-year-pane .spinner .button .left-arrow,
+.date-picker-popup > .month-year-pane .spinner .button .right-arrow {
+    -fx-background-color: #c9b6f5;
+}
+
+.date-picker-popup > .calendar-grid {
+    -fx-background-color: #16181e;
+    -fx-padding: 6;
+}
+
+.date-picker-popup .day-name-cell {
+    -fx-text-fill: #8b8e98;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f4f4f6;
+    -fx-background-radius: 6;
+    -fx-border-width: 0;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #251f35;
+}
+
+.date-picker-popup .day-cell.today {
+    -fx-border-color: #c9b6f5;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+}
+
+.date-picker-popup .day-cell.selected {
+    -fx-background-color: #c9b6f5;
+    -fx-text-fill: #14101f;
+    -fx-font-weight: 700;
+}
+
+.date-picker-popup .previous-month,
+.date-picker-popup .next-month {
+    -fx-text-fill: #4f525c;
+}
+
+/* Button Bar */
+.gymsync-dialog > .button-bar {
+    -fx-background-color: -card;
+    -fx-border-color: -line transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 14 22 18 22;
+}
+
+.gymsync-dialog .button-bar .button {
+    -fx-background-color: #1a1b23;
+    -fx-background-radius: 9;
+    -fx-border-color: #34363f;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-text-fill: -text;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.gymsync-dialog .button-bar .button:hover {
+    -fx-background-color: #20222b;
+}
+
+.gymsync-dialog .button-bar .button.dialog-btn-primary,
+.gymsync-dialog .button-bar .button:default {
+    -fx-background-color: -accent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -on-accent;
+    -fx-font-weight: 700;
+}
+
+.gymsync-dialog .button-bar .button.dialog-btn-primary:hover,
+.gymsync-dialog .button-bar .button:default:hover {
+    -fx-background-color: -accent-hover;
+}
+
+.gymsync-dialog .button-bar .button.dialog-btn-primary:pressed,
+.gymsync-dialog .button-bar .button:default:pressed {
+    -fx-background-color: #b9a4ea;
+}
+
+.gymsync-dialog .button-bar .button:disabled {
+    -fx-opacity: 0.45;
+}
