@@ -327,6 +327,7 @@ public class ReportsController extends BaseController {
         area.setPrefWidth(460);
         area.setPrefHeight(240);
         alert.getDialogPane().setContent(area);
+        styleDialog(alert);
         alert.showAndWait();
     }
 }

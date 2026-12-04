@@ -12,14 +12,14 @@
     <left>
         <StackPane prefWidth="520" styleClass="left-panel">
             <padding>
-                <Insets bottom="16" left="16" right="0" top="16" />
+                <Insets bottom="16" left="16" top="16" />
             </padding>
-            <StackPane maxHeight="Infinity" maxWidth="Infinity" styleClass="visual-card">
-                <!-- Optional: bind an Image in your controller or set via CSS -->
-                <ImageView fx:id="heroImageView" fitHeight="520" fitWidth="420" preserveRatio="true" smooth="true" />
-                <!-- Subtle decorative fallback shape when no image is set -->
-                <Region fx:id="fallbackArt" maxHeight="360" maxWidth="240" styleClass="iridescent-orb" />
-            </StackPane>
+             <!-- Optional: bind an Image in your controller or set via CSS -->
+             <ImageView fx:id="heroImageView" fitHeight="729.0" fitWidth="516.0" preserveRatio="true">
+            <image>
+               <Image url="@../images/login_photo.png" />
+            </image>
+         </ImageView>
         </StackPane>
     </left>
 
@@ -77,9 +77,9 @@
                         <Hyperlink fx:id="forgotPasswordLink" styleClass="inline-link" text="Forgot password?" GridPane.columnIndex="1" />
                     </GridPane>
 
-                    <Label fx:id="errorLabel" visible="false" managed="false" wrapText="true" >
+                    <Label fx:id="errorLabel" managed="false" visible="false" wrapText="true">
                         <VBox.margin>
-                            <Insets bottom="12"/>
+                            <Insets bottom="12" />
                         </VBox.margin>
 
                     </Label>

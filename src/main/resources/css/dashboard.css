@@ -200,6 +200,14 @@
 }
 .btn-ghost:hover { -fx-text-fill: -text; }
 
+.settings-button {
+    -fx-background-color: #1a1b23;
+    -fx-background-radius: 8;
+    -fx-text-fill: -accent;
+    -fx-padding: 7 10 7 10;
+}
+.settings-button:hover { -fx-background-color: #20222b; }
+
 .btn-soft {
     -fx-background-color: #20222b;
     -fx-background-radius: 9;

@@ -151,12 +151,12 @@
 
                     <TableView fx:id="membersTable" fixedCellSize="50" prefHeight="446" styleClass="data-table">
                         <columns>
-                            <TableColumn fx:id="colMember" prefWidth="210" text="Member"/>
-                            <TableColumn fx:id="colMemberId" prefWidth="140" text="Member ID"/>
-                            <TableColumn fx:id="colContact" prefWidth="210" text="Contact number"/>
-                            <TableColumn fx:id="colMembership" prefWidth="150" text="Membership"/>
+                            <TableColumn fx:id="colMember" prefWidth="195" text="Member"/>
+                            <TableColumn fx:id="colMemberId" prefWidth="185" text="Member ID"/>
+                            <TableColumn fx:id="colContact" prefWidth="200" text="Contact number"/>
+                            <TableColumn fx:id="colMembership" prefWidth="140" text="Membership"/>
                             <TableColumn fx:id="colStatus" prefWidth="130" text="Status"/>
-                            <TableColumn fx:id="colValidThrough" prefWidth="160" text="Valid through"/>
+                            <TableColumn fx:id="colValidThrough" prefWidth="150" text="Valid through"/>
                             <TableColumn fx:id="colAction" prefWidth="120" text=""/>
                         </columns>
                         <columnResizePolicy>

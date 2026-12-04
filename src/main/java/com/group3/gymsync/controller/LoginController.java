@@ -14,6 +14,7 @@ import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 
 import java.sql.SQLException;
@@ -45,6 +46,8 @@ public class LoginController extends BaseController {
     private Label errorLabel;
     @FXML
     private Button loginButton;
+    @FXML
+    private ImageView heroImageView;
 
     public LoginController(AppContext appContext) {
         super(appContext);
@@ -110,12 +113,14 @@ public class LoginController extends BaseController {
         if (loginButton != null) {
             loginButton.setDefaultButton(true);
         }
+
     }
 
     public Optional<Admin> authenticate(String username, String password) throws SQLException {
         Optional<Admin> admin = appContext.getAuthenticationService().login(username, password);
         admin.ifPresent(appContext::setCurrentAdmin);
         return admin;
+
     }
 
     @FXML
@@ -173,15 +178,14 @@ public class LoginController extends BaseController {
         PasswordField newPasswordField = new PasswordField();
         newPasswordField.setPromptText("Password");
 
-        GridPane grid = new GridPane();
-        grid.setHgap(10);
-        grid.setVgap(10);
-        grid.setPadding(new Insets(16));
-        grid.add(new Label("Username:"), 0, 0);
+        GridPane grid = createDialogGrid(96);
+        grid.add(dialogFieldLabel("Username:"), 0, 0);
         grid.add(newUsernameField, 1, 0);
-        grid.add(new Label("Password:"), 0, 1);
+        grid.add(dialogFieldLabel("Password:"), 0, 1);
         grid.add(newPasswordField, 1, 1);
         dialog.getDialogPane().setContent(grid);
+        dialog.getDialogPane().setPrefWidth(400);
+        styleDialog(dialog);
 
         Optional<ButtonType> result = dialog.showAndWait();
         if (result.isPresent() && result.get() == createBtn) {

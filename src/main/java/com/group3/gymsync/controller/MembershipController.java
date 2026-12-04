@@ -376,8 +376,10 @@ public class MembershipController extends BaseController {
             dialogMemberCombo.setMaxWidth(Double.MAX_VALUE);
 
             DatePicker dialogStartDate = new DatePicker(LocalDate.now());
+            dialogStartDate.setMaxWidth(Double.MAX_VALUE);
             TextField dialogCustomFee = new TextField("0");
             Label totalPreview = new Label("₱" + plan.getStandardFee());
+            totalPreview.getStyleClass().add("dialog-highlight-value");
             Node assignBtnNode = dialog.getDialogPane().lookupButton(assignBtn);
 
             dialogCustomFee.textProperty().addListener((obs, o, n) -> {
@@ -403,19 +405,18 @@ public class MembershipController extends BaseController {
                 }
             });
 
-            GridPane grid = new GridPane();
-            grid.setHgap(12);
-            grid.setVgap(10);
-            grid.setPadding(new Insets(16));
-            grid.add(new Label("Member:"), 0, 0);
+            GridPane grid = createDialogGrid(120);
+            grid.add(dialogFieldLabel("Member:"), 0, 0);
             grid.add(dialogMemberCombo, 1, 0);
-            grid.add(new Label("Start date:"), 0, 1);
+            grid.add(dialogFieldLabel("Start date:"), 0, 1);
             grid.add(dialogStartDate, 1, 1);
-            grid.add(new Label("Custom fee (₱):"), 0, 2);
+            grid.add(dialogFieldLabel("Custom fee (₱):"), 0, 2);
             grid.add(dialogCustomFee, 1, 2);
-            grid.add(new Label("Total due:"), 0, 3);
+            grid.add(dialogFieldLabel("Total due:"), 0, 3);
             grid.add(totalPreview, 1, 3);
             dialog.getDialogPane().setContent(grid);
+            dialog.getDialogPane().setPrefWidth(430);
+            styleDialog(dialog);
 
             Optional<ButtonType> result = dialog.showAndWait();
             if (result.isPresent() && result.get() == assignBtn) {

@@ -3,11 +3,29 @@ package com.group3.gymsync.controller;
 import com.group3.gymsync.config.AppContext;
 import com.group3.gymsync.model.Admin;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextInputControl;
+import javafx.scene.control.Tooltip;
+import javafx.scene.input.MouseButton;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import javafx.stage.StageStyle;
+import javafx.stage.Window;
 
+import java.net.URL;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -137,11 +155,181 @@ public abstract class BaseController {
         }
     }
 
+    /**
+     * Applies GymSync's dark-theme dialog stylesheet, custom close-only title bar, and button styling
+     * to a {@link Dialog} or {@link Alert}.
+     */
+    public static <T extends Dialog<?>> T styleDialog(T dialog) {
+        if (dialog == null) {
+            return null;
+        }
+        if (!dialog.isShowing()) {
+            try {
+                dialog.initStyle(StageStyle.UNDECORATED);
+            } catch (IllegalStateException ignored) {
+            }
+        }
+        DialogPane pane = dialog.getDialogPane();
+        if (!pane.getStyleClass().contains("gymsync-dialog")) {
+            pane.getStyleClass().add("gymsync-dialog");
+        }
+        addStylesheetIfMissing(pane, "/css/window-chrome.css");
+        addStylesheetIfMissing(pane, "/css/dialogs.css");
+
+        if (pane.lookup("#dialogCloseButton") == null) {
+            pane.setHeader(buildDialogHeader(dialog, pane));
+        }
+
+        for (ButtonType buttonType : pane.getButtonTypes()) {
+            ButtonBar.ButtonData data = buttonType.getButtonData();
+            if (data == ButtonBar.ButtonData.OK_DONE
+                    || data == ButtonBar.ButtonData.YES
+                    || data == ButtonBar.ButtonData.APPLY
+                    || data == ButtonBar.ButtonData.FINISH) {
+                Node button = pane.lookupButton(buttonType);
+                if (button != null && !button.getStyleClass().contains("dialog-btn-primary")) {
+                    button.getStyleClass().add("dialog-btn-primary");
+                }
+            }
+        }
+        return dialog;
+    }
+
+    private static void addStylesheetIfMissing(DialogPane pane, String resourcePath) {
+        URL cssUrl = BaseController.class.getResource(resourcePath);
+        if (cssUrl != null) {
+            String css = cssUrl.toExternalForm();
+            if (!pane.getStylesheets().contains(css)) {
+                pane.getStylesheets().add(css);
+            }
+        }
+    }
+
+    private static VBox buildDialogHeader(Dialog<?> dialog, DialogPane pane) {
+        Label brandLabel = new Label("prism fit");
+        brandLabel.getStyleClass().add("window-brand");
+
+        Label separatorLabel = new Label("·");
+        separatorLabel.getStyleClass().add("window-separator");
+
+        String initialTitle = dialog.getTitle();
+        Label titleLabel = new Label(initialTitle != null && !initialTitle.isBlank() ? initialTitle : "GymSync");
+        titleLabel.getStyleClass().add("window-title");
+        dialog.titleProperty().addListener((obs, oldVal, newVal) ->
+                titleLabel.setText(newVal != null && !newVal.isBlank() ? newVal : "GymSync"));
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        Button closeButton = new Button("✕");
+        closeButton.setId("dialogCloseButton");
+        closeButton.setFocusTraversable(false);
+        closeButton.getStyleClass().addAll("window-btn", "window-btn-close");
+        closeButton.setTooltip(new Tooltip("Close"));
+        closeButton.setOnAction(event -> closeDialogFromTitleBar(dialog, pane));
+
+        HBox titleBar = new HBox(8, brandLabel, separatorLabel, titleLabel, spacer, closeButton);
+        titleBar.setAlignment(Pos.CENTER_LEFT);
+        titleBar.setMaxWidth(Double.MAX_VALUE);
+        titleBar.getStyleClass().addAll("window-titlebar", "dialog-titlebar");
+        configureDialogTitleBarDrag(titleBar, pane);
+
+        VBox headerWrapper = new VBox(titleBar);
+        headerWrapper.setMaxWidth(Double.MAX_VALUE);
+
+        String headerText = pane.getHeaderText();
+        Node graphic = pane.getGraphic();
+        if (graphic != null) {
+            pane.setGraphic(null);
+        }
+        if ((headerText != null && !headerText.isBlank()) || graphic != null) {
+            HBox banner = new HBox(12);
+            banner.setAlignment(Pos.CENTER_LEFT);
+            banner.getStyleClass().add("dialog-header-banner");
+            if (headerText != null && !headerText.isBlank()) {
+                Label headerLabel = new Label(headerText);
+                headerLabel.setWrapText(true);
+                headerLabel.getStyleClass().add("dialog-header-title");
+                HBox.setHgrow(headerLabel, Priority.ALWAYS);
+                banner.getChildren().add(headerLabel);
+            } else {
+                Region bannerSpacer = new Region();
+                HBox.setHgrow(bannerSpacer, Priority.ALWAYS);
+                banner.getChildren().add(bannerSpacer);
+            }
+            if (graphic != null) {
+                banner.getChildren().add(graphic);
+            }
+            headerWrapper.getChildren().add(banner);
+        }
+
+        return headerWrapper;
+    }
+
+    private static void closeDialogFromTitleBar(Dialog<?> dialog, DialogPane pane) {
+        ButtonType cancelType = pane.getButtonTypes().stream()
+                .filter(bt -> bt.getButtonData().isCancelButton())
+                .findFirst()
+                .orElse(pane.getButtonTypes().size() == 1 ? pane.getButtonTypes().getFirst() : null);
+        if (cancelType != null) {
+            @SuppressWarnings("unchecked")
+            Dialog<Object> rawDialog = (Dialog<Object>) dialog;
+            rawDialog.setResult(cancelType);
+        }
+        dialog.close();
+        if (pane.getScene() != null && pane.getScene().getWindow() != null) {
+            pane.getScene().getWindow().hide();
+        }
+    }
+
+    private static void configureDialogTitleBarDrag(HBox titleBar, DialogPane pane) {
+        final double[] dragOffset = new double[2];
+        titleBar.setOnMousePressed(event -> {
+            Window window = pane.getScene() != null ? pane.getScene().getWindow() : null;
+            if (window != null && event.getButton() == MouseButton.PRIMARY) {
+                dragOffset[0] = event.getScreenX() - window.getX();
+                dragOffset[1] = event.getScreenY() - window.getY();
+            }
+        });
+        titleBar.setOnMouseDragged(event -> {
+            Window window = pane.getScene() != null ? pane.getScene().getWindow() : null;
+            if (window != null && event.getButton() == MouseButton.PRIMARY) {
+                window.setX(event.getScreenX() - dragOffset[0]);
+                window.setY(event.getScreenY() - dragOffset[1]);
+            }
+        });
+    }
+
+    protected static GridPane createDialogGrid(double labelColWidth) {
+        GridPane grid = new GridPane();
+        grid.setHgap(14);
+        grid.setVgap(12);
+        grid.setPadding(new Insets(4, 0, 8, 0));
+
+        ColumnConstraints labelCol = new ColumnConstraints();
+        labelCol.setMinWidth(labelColWidth);
+        labelCol.setPrefWidth(labelColWidth);
+
+        ColumnConstraints inputCol = new ColumnConstraints();
+        inputCol.setHgrow(Priority.ALWAYS);
+        inputCol.setFillWidth(true);
+
+        grid.getColumnConstraints().addAll(labelCol, inputCol);
+        return grid;
+    }
+
+    protected static Label dialogFieldLabel(String text) {
+        Label label = new Label(text);
+        label.getStyleClass().add("dialog-field-label");
+        return label;
+    }
+
     protected static void showAlert(Alert.AlertType type, String title, String header, String content) {
         Alert alert = new Alert(type);
         alert.setTitle(title);
         alert.setHeaderText(header);
         alert.setContentText(content);
+        styleDialog(alert);
         alert.showAndWait();
     }
 
@@ -150,6 +338,7 @@ public abstract class BaseController {
         alert.setTitle(title);
         alert.setHeaderText(header);
         alert.setContentText(content);
+        styleDialog(alert);
         Optional<ButtonType> result = alert.showAndWait();
         return result.isPresent() && result.get() == ButtonType.OK;
     }

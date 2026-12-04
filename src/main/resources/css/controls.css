@@ -125,6 +125,10 @@
     -fx-padding: 0 12 0 12;
 }
 
+.data-table .copyable-value-label {
+    -fx-text-fill: -text;
+}
+
 .data-table .placeholder .label {
     -fx-text-fill: -muted;
     -fx-font-size: 12px;
@@ -285,4 +289,43 @@
 
 .btn-danger:hover {
     -fx-background-color: #301d25;
+}
+
+/* Copy Icon Button (Members directory & MemberProfile) */
+.copy-icon-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+    -fx-padding: 3 4 3 4;
+    -fx-min-width: 24;
+    -fx-min-height: 24;
+    -fx-pref-width: 24;
+    -fx-pref-height: 24;
+    -fx-cursor: hand;
+}
+
+.copy-icon-btn:hover {
+    -fx-background-color: #251f35;
+}
+
+.copy-icon-btn .copy-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -muted;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.copy-icon-btn:hover .copy-icon {
+    -fx-stroke: -accent;
+}
+
+.copy-icon-btn-copied,
+.copy-icon-btn-copied:hover {
+    -fx-background-color: #182921;
+}
+
+.copy-icon-btn-copied .copy-icon,
+.copy-icon-btn-copied:hover .copy-icon {
+    -fx-stroke: -green;
 }

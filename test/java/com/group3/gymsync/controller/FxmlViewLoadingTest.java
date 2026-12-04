@@ -4,6 +4,7 @@ import com.group3.gymsync.GymSyncApp;
 import com.group3.gymsync.WindowChrome;
 import com.group3.gymsync.config.AppContext;
 import com.group3.gymsync.config.DatabaseConnection;
+import com.group3.gymsync.model.Admin;
 import com.group3.gymsync.model.Member;
 import com.group3.gymsync.model.Membership;
 import com.group3.gymsync.model.MembershipPlan;
@@ -12,8 +13,14 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+import javafx.scene.input.Clipboard;
+import javafx.scene.shape.SVGPath;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -88,6 +95,7 @@ class FxmlViewLoadingTest {
 
     @Test
     void primaryStageUsesFramelessChromeWithWindowControlsAndConsistentSceneSize() throws Throwable {
+        Admin admin = appContext.getAuthenticationService().findByUsername("admin").orElseThrow();
         runOnFxThread(() -> {
             Stage stage = new Stage();
             GymSyncApp app = new GymSyncApp();
@@ -103,18 +111,29 @@ class FxmlViewLoadingTest {
             assertNotNull(assertInstanceOf(Button.class, chrome.lookup("#windowMinimizeButton")));
             assertNotNull(assertInstanceOf(Button.class, chrome.lookup("#windowMaximizeButton")));
             assertNotNull(assertInstanceOf(Button.class, chrome.lookup("#windowCloseButton")));
+            assertNull(chrome.lookup("#windowSettingsButton"));
+            assertNull(chrome.lookup("#settingsButton"));
 
             double expectedWidth = initialScene.getWidth();
             double expectedHeight = initialScene.getHeight();
             assertTrue(expectedWidth >= stage.getMinWidth());
             assertTrue(expectedHeight >= stage.getMinHeight());
 
+            appContext.setCurrentAdmin(admin);
             app.navigateTo(ViewRoute.DASHBOARD);
+            Button settingsButton = assertInstanceOf(Button.class, chrome.lookup("#settingsButton"));
+            assertTrue(settingsButton.isVisible());
+            assertNotNull(settingsButton.getOnAction());
+            Label welcomeLabel = assertInstanceOf(Label.class, chrome.lookup("#welcomeLabel"));
+            HBox topbar = assertInstanceOf(HBox.class, welcomeLabel.getParent().getParent());
+            assertEquals(topbar.getChildren().indexOf(welcomeLabel.getParent()) + 1,
+                    topbar.getChildren().indexOf(settingsButton));
             assertSame(initialScene, stage.getScene());
             assertEquals(expectedWidth, stage.getScene().getWidth());
             assertEquals(expectedHeight, stage.getScene().getHeight());
 
             app.navigateTo(ViewRoute.MEMBERS);
+            assertNotNull(chrome.lookup("#settingsButton"));
             assertSame(initialScene, stage.getScene());
             assertEquals(expectedWidth, stage.getScene().getWidth());
             assertEquals(expectedHeight, stage.getScene().getHeight());
@@ -178,6 +197,72 @@ class FxmlViewLoadingTest {
             assertEquals("2", activeMembersLabel.getText());
             assertEquals("3", totalMembersLabel.getText());
         });
+    }
+
+    @Test
+    void dialogStylerAttachesDarkStylesheetAndPrimaryButtonClass() throws Throwable {
+        runOnFxThread(() -> {
+            Dialog<ButtonType> dialog = new Dialog<>();
+            dialog.setTitle("Assign Daily Membership");
+            dialog.setHeaderText("Daily (1 days · ₱100)");
+            ButtonType okBtn = new ButtonType("Assign", ButtonBar.ButtonData.OK_DONE);
+            dialog.getDialogPane().getButtonTypes().addAll(okBtn, ButtonType.CANCEL);
+
+            BaseController.styleDialog(dialog);
+
+            assertTrue(dialog.getDialogPane().getStyleClass().contains("gymsync-dialog"));
+            assertTrue(dialog.getDialogPane().getStylesheets().stream()
+                    .anyMatch(s -> s.endsWith("/css/window-chrome.css")));
+            assertTrue(dialog.getDialogPane().getStylesheets().stream()
+                    .anyMatch(s -> s.endsWith("/css/dialogs.css")));
+            assertNotNull(dialog.getDialogPane().getHeader());
+            assertNotNull(assertInstanceOf(Button.class, dialog.getDialogPane().lookup("#dialogCloseButton")));
+            assertNull(dialog.getDialogPane().lookup("#windowMinimizeButton"));
+            assertNull(dialog.getDialogPane().lookup("#windowMaximizeButton"));
+            assertTrue(dialog.getDialogPane().lookupButton(okBtn).getStyleClass()
+                    .contains("dialog-btn-primary"));
+            assertFalse(dialog.getDialogPane().lookupButton(ButtonType.CANCEL).getStyleClass()
+                    .contains("dialog-btn-primary"));
+        });
+    }
+
+    @Test
+    void memberProfileAndMembersTabCopyButtonsCopyIdAndContact() throws Throwable {
+        LoadedView profileView = loadRouteOnFxThread(ViewRoute.MEMBER_PROFILE, ignored -> {});
+        runOnFxThread(() -> {
+            Button copyContactButton = (Button) profileView.namespace().get("copyContactButton");
+            Button copyMemberIdButton = (Button) profileView.namespace().get("copyMemberIdButton");
+            SVGPath copyContactIcon = (SVGPath) profileView.namespace().get("copyContactIcon");
+            SVGPath copyMemberIdIcon = (SVGPath) profileView.namespace().get("copyMemberIdIcon");
+            Label feedbackLabel = (Label) profileView.namespace().get("feedbackLabel");
+            assertNotNull(copyContactButton);
+            assertNotNull(copyMemberIdButton);
+            assertTrue(copyContactButton.isVisible());
+            assertTrue(copyMemberIdButton.isVisible());
+
+            MemberController controller = (MemberController) profileView.controller();
+            controller.handleCopyContact();
+            assertEquals("Copied Contact number: " + seededMember.getContactNumber(), feedbackLabel.getText());
+            assertEquals("M20 6L9 17l-5-5", copyContactIcon.getContent());
+            assertTrue(copyContactButton.getStyleClass().contains("copy-icon-btn-copied"));
+            String clipboardContact = Clipboard.getSystemClipboard().getString();
+            if (clipboardContact != null) {
+                assertEquals(seededMember.getContactNumber(), clipboardContact);
+            }
+
+            controller.handleCopyMemberId();
+            assertEquals("Copied Member ID: " + seededMember.getMemberCode(), feedbackLabel.getText());
+            assertEquals("M20 6L9 17l-5-5", copyMemberIdIcon.getContent());
+            assertTrue(copyMemberIdButton.getStyleClass().contains("copy-icon-btn-copied"));
+            String clipboardCode = Clipboard.getSystemClipboard().getString();
+            if (clipboardCode != null) {
+                assertEquals(seededMember.getMemberCode(), clipboardCode);
+            }
+        });
+
+        LoadedView membersView = loadRouteOnFxThread(ViewRoute.MEMBERS, ignored -> {});
+        assertNotNull(membersView.namespace().get("colMemberId"));
+        assertNotNull(membersView.namespace().get("colContact"));
     }
 
     private LoadedView loadRouteOnFxThread(ViewRoute route, ViewNavigator navigator) throws Throwable {

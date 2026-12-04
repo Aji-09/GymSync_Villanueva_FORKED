@@ -141,7 +141,7 @@ class ControllerLayerTest {
                 ViewRoute.PAYMENTS,
                 ViewRoute.ATTENDANCE,
                 ViewRoute.REPORTS,
-                ViewRoute.MEMBERS,
+                ViewRoute.RECORD_LIST,
                 ViewRoute.ATTENDANCE,
                 ViewRoute.DASHBOARD,
                 ViewRoute.MEMBERS,

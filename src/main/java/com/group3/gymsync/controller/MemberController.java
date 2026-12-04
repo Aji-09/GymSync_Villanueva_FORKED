@@ -6,12 +6,14 @@ import com.group3.gymsync.model.Member;
 import com.group3.gymsync.model.Membership;
 import com.group3.gymsync.model.MembershipPlan;
 import com.group3.gymsync.model.Payment;
+import javafx.animation.PauseTransition;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -21,11 +23,17 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.SVGPath;
+import javafx.util.Duration;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -40,6 +48,9 @@ import java.util.Map;
  */
 public class MemberController extends BaseController {
     private static final int PAGE_SIZE = 8;
+    private static final String COPY_ICON_PATH =
+            "M9 9h11v11H9z M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1";
+    private static final String CHECK_ICON_PATH = "M20 6L9 17l-5-5";
 
     private final ObservableList<Member> members = FXCollections.observableArrayList();
     private final ObservableList<Member> pagedMembers = FXCollections.observableArrayList();
@@ -151,9 +162,17 @@ public class MemberController extends BaseController {
     @FXML
     private Label contactValue;
     @FXML
+    private Button copyContactButton;
+    @FXML
+    private SVGPath copyContactIcon;
+    @FXML
     private Label emailValue;
     @FXML
     private Label memberIdValue;
+    @FXML
+    private Button copyMemberIdButton;
+    @FXML
+    private SVGPath copyMemberIdIcon;
     @FXML
     private Label membershipPlanEyebrow;
     @FXML
@@ -564,11 +583,13 @@ public class MemberController extends BaseController {
         }
         if (colMemberId != null) {
             colMemberId.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getMemberCode()));
+            configureCopyableColumn(colMemberId, "Member ID");
         }
         if (colContact != null) {
             colContact.setCellValueFactory(cell -> new ReadOnlyStringWrapper(
                     cell.getValue().getContactNumber() != null ? cell.getValue().getContactNumber() : "—"
             ));
+            configureCopyableColumn(colContact, "Contact number");
         }
         if (colMembership != null) {
             colMembership.setCellValueFactory(cell -> new ReadOnlyStringWrapper(resolveMembershipPlanLabel(cell.getValue())));
@@ -842,6 +863,8 @@ public class MemberController extends BaseController {
             setLabel(headerNameLabel, "No member selected");
             setLabel(headerSubLabel, "Create or select a member from the Members directory.");
             setLabel(bannerNameLabel, "No member selected");
+            updateCopyButtonVisibility(copyContactButton, null);
+            updateCopyButtonVisibility(copyMemberIdButton, null);
             if (historyListBox != null) {
                 historyListBox.getChildren().clear();
             }
@@ -885,9 +908,13 @@ public class MemberController extends BaseController {
             setLabel(bannerNameLabel, target.getFullName());
             setLabel(bannerMetaLabel, target.getMemberCode() + "  ·  Member since " + target.getDateRegistered());
             setLabel(fullNameValue, target.getFullName());
-            setLabel(contactValue, target.getContactNumber() != null ? target.getContactNumber() : "—");
+            String contact = target.getContactNumber();
+            setLabel(contactValue, contact != null && !contact.isBlank() ? contact : "—");
+            updateCopyButtonVisibility(copyContactButton, contact);
             setLabel(emailValue, target.getEmail() != null ? target.getEmail() : "—");
-            setLabel(memberIdValue, target.getMemberCode());
+            String memberCode = target.getMemberCode();
+            setLabel(memberIdValue, memberCode != null && !memberCode.isBlank() ? memberCode : "—");
+            updateCopyButtonVisibility(copyMemberIdButton, memberCode);
 
             if (latestMembership != null) {
                 boolean expired = latestMembership.checkExpiration();
@@ -1032,5 +1059,103 @@ public class MemberController extends BaseController {
         if (statusComboBox != null) {
             statusComboBox.setValue(member.getStatus());
         }
+    }
+
+    @FXML
+    public void handleCopyContact() {
+        String value = contactValue != null ? contactValue.getText() : null;
+        copyValueToClipboard("Contact number", value, copyContactButton, copyContactIcon);
+    }
+
+    @FXML
+    public void handleCopyMemberId() {
+        String value = memberIdValue != null ? memberIdValue.getText() : null;
+        copyValueToClipboard("Member ID", value, copyMemberIdButton, copyMemberIdIcon);
+    }
+
+    private void configureCopyableColumn(TableColumn<Member, String> column, String fieldLabel) {
+        column.setCellFactory(col -> new TableCell<>() {
+            private final Label valueLabel = new Label();
+            private final SVGPath icon = new SVGPath();
+            private final Button copyButton = new Button();
+            private final HBox box = new HBox(6, valueLabel, copyButton);
+
+            {
+                box.setAlignment(Pos.CENTER_LEFT);
+                valueLabel.getStyleClass().add("copyable-value-label");
+                valueLabel.setMinWidth(0);
+                HBox.setHgrow(valueLabel, Priority.SOMETIMES);
+
+                icon.setContent(COPY_ICON_PATH);
+                icon.getStyleClass().add("copy-icon");
+                icon.setScaleX(0.56);
+                icon.setScaleY(0.56);
+
+                copyButton.setGraphic(icon);
+                copyButton.setFocusTraversable(false);
+                copyButton.getStyleClass().add("copy-icon-btn");
+                copyButton.setTooltip(new Tooltip("Copy " + fieldLabel.toLowerCase(Locale.ROOT)));
+                copyButton.setOnAction(event -> {
+                    copyValueToClipboard(fieldLabel, valueLabel.getText(), copyButton, icon);
+                    event.consume();
+                });
+            }
+
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+                valueLabel.setText(item);
+                boolean copyable = isCopyableValue(item);
+                copyButton.setVisible(copyable);
+                copyButton.setManaged(copyable);
+                setGraphic(box);
+                setText(null);
+            }
+        });
+    }
+
+    private void copyValueToClipboard(String fieldLabel, String value, Button triggerButton, SVGPath icon) {
+        if (!isCopyableValue(value)) {
+            return;
+        }
+        ClipboardContent content = new ClipboardContent();
+        content.putString(value);
+        Clipboard.getSystemClipboard().setContent(content);
+        showInfo(feedbackLabel, "Copied " + fieldLabel + ": " + value);
+
+        if (triggerButton != null && icon != null) {
+            Object existing = triggerButton.getProperties().get("copyResetTimer");
+            if (existing instanceof PauseTransition previous) {
+                previous.stop();
+            }
+            icon.setContent(CHECK_ICON_PATH);
+            if (!triggerButton.getStyleClass().contains("copy-icon-btn-copied")) {
+                triggerButton.getStyleClass().add("copy-icon-btn-copied");
+            }
+            PauseTransition reset = new PauseTransition(Duration.seconds(1.2));
+            reset.setOnFinished(e -> {
+                icon.setContent(COPY_ICON_PATH);
+                triggerButton.getStyleClass().remove("copy-icon-btn-copied");
+            });
+            triggerButton.getProperties().put("copyResetTimer", reset);
+            reset.play();
+        }
+    }
+
+    private static void updateCopyButtonVisibility(Button button, String value) {
+        if (button != null) {
+            boolean copyable = isCopyableValue(value);
+            button.setVisible(copyable);
+            button.setManaged(copyable);
+        }
+    }
+
+    private static boolean isCopyableValue(String value) {
+        return value != null && !value.isBlank() && !"—".equals(value.trim());
     }
 }

@@ -407,17 +407,22 @@ public class PaymentController extends BaseController {
             ComboBox<String> dialogMethodCombo = new ComboBox<>(FXCollections.observableArrayList(
                     Payment.METHOD_CASH, Payment.METHOD_CARD
             ));
+            dialogMethodCombo.setMaxWidth(Double.MAX_VALUE);
             dialogMethodCombo.getSelectionModel().select(Payment.METHOD_CASH);
 
             ComboBox<String> dialogStatusCombo = new ComboBox<>(FXCollections.observableArrayList(
                     Payment.STATUS_PAID, Payment.STATUS_PENDING
             ));
+            dialogStatusCombo.setMaxWidth(Double.MAX_VALUE);
             dialogStatusCombo.getSelectionModel().select(Payment.STATUS_PAID);
 
             TextField dialogReceivedField = new TextField();
             Label dialogChangeLabel = new Label("₱0");
+            dialogChangeLabel.getStyleClass().add("dialog-highlight-value");
             Label dialogBalanceLabel = new Label("₱0");
+            dialogBalanceLabel.getStyleClass().add("dialog-amber-value");
             DatePicker dialogDatePicker = new DatePicker(LocalDate.now());
+            dialogDatePicker.setMaxWidth(Double.MAX_VALUE);
             Node saveBtnNode = dialog.getDialogPane().lookupButton(saveBtn);
 
             Runnable updateBalanceAndPrefill = () -> {
@@ -478,27 +483,26 @@ public class PaymentController extends BaseController {
             updateBalanceAndPrefill.run();
             updateDialogChange.run();
 
-            GridPane grid = new GridPane();
-            grid.setHgap(12);
-            grid.setVgap(10);
-            grid.setPadding(new Insets(16));
-            grid.add(new Label("Membership:"), 0, 0);
+            GridPane grid = createDialogGrid(148);
+            grid.add(dialogFieldLabel("Membership:"), 0, 0);
             grid.add(dialogMembershipCombo, 1, 0);
-            grid.add(new Label("Remaining balance:"), 0, 1);
+            grid.add(dialogFieldLabel("Remaining balance:"), 0, 1);
             grid.add(dialogBalanceLabel, 1, 1);
-            grid.add(new Label("Amount (₱):"), 0, 2);
+            grid.add(dialogFieldLabel("Amount (₱):"), 0, 2);
             grid.add(dialogAmountField, 1, 2);
-            grid.add(new Label("Method:"), 0, 3);
+            grid.add(dialogFieldLabel("Method:"), 0, 3);
             grid.add(dialogMethodCombo, 1, 3);
-            grid.add(new Label("Payment status:"), 0, 4);
+            grid.add(dialogFieldLabel("Payment status:"), 0, 4);
             grid.add(dialogStatusCombo, 1, 4);
-            grid.add(new Label("Amount received (₱):"), 0, 5);
+            grid.add(dialogFieldLabel("Amount received (₱):"), 0, 5);
             grid.add(dialogReceivedField, 1, 5);
-            grid.add(new Label("Change:"), 0, 6);
+            grid.add(dialogFieldLabel("Change:"), 0, 6);
             grid.add(dialogChangeLabel, 1, 6);
-            grid.add(new Label("Date:"), 0, 7);
+            grid.add(dialogFieldLabel("Date:"), 0, 7);
             grid.add(dialogDatePicker, 1, 7);
             dialog.getDialogPane().setContent(grid);
+            dialog.getDialogPane().setPrefWidth(460);
+            styleDialog(dialog);
 
             Optional<ButtonType> result = dialog.showAndWait();
             if (result.isPresent() && result.get() == saveBtn) {
