@@ -1,12 +1,16 @@
 package com.group3.gymsync.controller;
 
 import com.group3.gymsync.config.AppContext;
+import com.group3.gymsync.model.Admin;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextInputControl;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -15,8 +19,16 @@ import java.util.Optional;
  * view navigation, and null-safe FXML UI helper methods.
  */
 public abstract class BaseController {
+    private static final DateTimeFormatter TOPBAR_DATE_FORMAT =
+            DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH);
+
     protected final AppContext appContext;
     protected ViewNavigator navigator;
+
+    @FXML
+    protected Label welcomeLabel;
+    @FXML
+    protected Label topbarDateLabel;
 
     protected BaseController(AppContext appContext) {
         this.appContext = Objects.requireNonNull(appContext, "appContext");
@@ -68,7 +80,15 @@ public abstract class BaseController {
 
     @FXML
     public void handleNavRecordList() {
-        navigate(ViewRoute.MEMBERS);
+        navigate(ViewRoute.RECORD_LIST);
+    }
+
+    protected void populateTopBarContext() {
+        Admin currentAdmin = appContext.getCurrentAdmin();
+        setLabel(welcomeLabel, currentAdmin != null
+                ? "Welcome, " + currentAdmin.getUsername()
+                : "Welcome");
+        setLabel(topbarDateLabel, LocalDate.now().format(TOPBAR_DATE_FORMAT));
     }
 
     @FXML

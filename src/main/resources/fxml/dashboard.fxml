@@ -1,270 +1,232 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.SVGPath?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.group3.gymsync.controller.DashboardController"
-      styleClass="root-pane" prefWidth="1369" prefHeight="851"
-      stylesheets="@../css/dashboard.css">
+<HBox prefHeight="760" prefWidth="1280" styleClass="root-pane" stylesheets="@../css/dashboard.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group3.gymsync.controller.DashboardController">
 
     <!-- ================= SIDEBAR ================= -->
-    <VBox styleClass="sidebar" prefWidth="218" minWidth="218" maxWidth="218">
+    <VBox maxWidth="218" minWidth="218" prefWidth="218" styleClass="sidebar">
 
-        <VBox styleClass="brand" spacing="6">
-            <Label text="prism fit" styleClass="brand-name"/>
-            <Label text="GYM OPERATIONS" styleClass="brand-sub"/>
+        <VBox spacing="6" styleClass="brand">
+            <Label styleClass="brand-name" text="prism fit" />
+            <Label styleClass="brand-sub" text="GYM OPERATIONS" />
         </VBox>
 
         <VBox spacing="6" styleClass="nav-list">
-            <Button text="Dashboard" styleClass="nav-item, nav-item-active"
-                    maxWidth="Infinity" onAction="#handleShowDashboard">
+            <Button maxWidth="Infinity" onAction="#handleShowDashboard" styleClass="nav-item, nav-item-active" text="Dashboard">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z"/>
+                    <SVGPath content="M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
-            <Button text="Members" styleClass="nav-item" maxWidth="Infinity" onAction="#handleShowMembers">
+            <Button maxWidth="Infinity" onAction="#handleShowMembers" styleClass="nav-item" text="Members">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75"/>
+                    <SVGPath content="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
-            <Button text="Memberships" styleClass="nav-item" maxWidth="Infinity" onAction="#handleShowMemberships">
+            <Button maxWidth="Infinity" onAction="#handleShowMemberships" styleClass="nav-item" text="Memberships">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M2 5h20v14H2z M2 10h20"/>
+                    <SVGPath content="M2 5h20v14H2z M2 10h20" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
-            <Button text="Payments" styleClass="nav-item" maxWidth="Infinity" onAction="#handleShowPayments">
+            <Button maxWidth="Infinity" onAction="#handleShowPayments" styleClass="nav-item" text="Payments">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M2 5h20v14H2z M2 10h20 M6 15h4"/>
+                    <SVGPath content="M2 5h20v14H2z M2 10h20 M6 15h4" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
-            <Button text="Attendance" styleClass="nav-item" maxWidth="Infinity" onAction="#handleShowAttendance">
+            <Button maxWidth="Infinity" onAction="#handleShowAttendance" styleClass="nav-item" text="Attendance">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    <SVGPath content="M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
-            <Button text="Reports" styleClass="nav-item" maxWidth="Infinity" onAction="#handleShowReports">
+            <Button maxWidth="Infinity" onAction="#handleShowReports" styleClass="nav-item" text="Reports">
                 <graphic>
-                    <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                             content="M4 20V10 M12 20V4 M20 20v-6"/>
+                    <SVGPath content="M4 20V10 M12 20V4 M20 20v-6" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
+                </graphic>
+            </Button>
+            <Button maxWidth="Infinity" onAction="#handleNavRecordList" styleClass="nav-item" text="Record list">
+                <graphic>
+                    <SVGPath content="M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
                 </graphic>
             </Button>
         </VBox>
 
-        <Region VBox.vgrow="ALWAYS"/>
+        <Region VBox.vgrow="ALWAYS" />
 
         <!-- Promo card (image set in CSS: .promo-image) -->
         <VBox styleClass="promo-card">
-            <Region styleClass="promo-image" prefHeight="180" minHeight="180"/>
-            <VBox styleClass="promo-text" spacing="4">
-                <Label text="Built for your next rep." styleClass="promo-title"/>
-                <Label text="One gym. Every detail." styleClass="promo-sub"/>
+            <Region minHeight="156" prefHeight="156" styleClass="promo-image" />
+            <VBox spacing="4" styleClass="promo-text">
+                <Label styleClass="promo-title" text="Built for your next rep." />
+                <Label styleClass="promo-sub" text="One gym. Every detail." />
             </VBox>
         </VBox>
 
-        <Button text="Sign out" styleClass="nav-item" maxWidth="Infinity" onAction="#handleLogout">
+        <Button maxWidth="Infinity" onAction="#handleLogout" styleClass="nav-item" text="Sign out">
             <graphic>
-                <SVGPath styleClass="icon-nav" scaleX="0.75" scaleY="0.75"
-                         content="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9"/>
+                <SVGPath content="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9" scaleX="0.75" scaleY="0.75" styleClass="icon-nav" />
             </graphic>
-            <VBox.margin><Insets top="12"/></VBox.margin>
+            <VBox.margin><Insets top="12" /></VBox.margin>
         </Button>
     </VBox>
 
     <!-- ================= MAIN AREA ================= -->
-    <VBox HBox.hgrow="ALWAYS" styleClass="main-area">
+    <VBox styleClass="main-area" HBox.hgrow="ALWAYS">
 
         <!-- Top bar -->
-        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="16">
-            <Label text="Workspace  /  Dashboard" styleClass="breadcrumb"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="statusLabel" styleClass="status-text"/>
-            <Label text="17 Nov 2026" styleClass="topbar-date"/>
-            <Button text="Refresh  ⟳" styleClass="btn-ghost" onAction="#handleRefresh"/>
-            <Button text="Quick check-in  ↗" styleClass="btn-outline" onAction="#handleShowAttendance"/>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="topbar">
+            <Label styleClass="breadcrumb" text="Workspace  /  Dashboard" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="statusLabel" styleClass="status-text" />
+            <Label fx:id="topbarDateLabel" styleClass="topbar-date" text="Today" />
+            <Button onAction="#handleRefresh" styleClass="btn-ghost" text="Refresh  ⟳" />
+            <Button onAction="#handleShowAttendance" styleClass="btn-outline" text="Quick check-in  ↗" />
             <VBox spacing="2" styleClass="user-chip">
-                <Label fx:id="welcomeLabel" text="Welcome" styleClass="user-name"/>
-                <Label text="Administrator" styleClass="user-role"/>
+                <Label fx:id="welcomeLabel" styleClass="user-name" text="Welcome" />
+                <Label styleClass="user-role" text="Administrator" />
             </VBox>
         </HBox>
 
         <!-- Page content (other screens can be loaded into this pane) -->
         <StackPane fx:id="contentPane" VBox.vgrow="ALWAYS">
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll">
-                <VBox styleClass="content" spacing="24">
+                <VBox spacing="24" styleClass="content">
 
                     <!-- Heading row -->
                     <HBox alignment="CENTER_LEFT" spacing="14">
                         <VBox spacing="6" HBox.hgrow="ALWAYS">
-                            <Label text="A stronger day starts here." styleClass="page-title"/>
-                            <Label text="Your gym at a glance. Keep every member moving." styleClass="page-sub"/>
+                            <Label styleClass="page-title" text="A stronger day starts here.">
+                        <font>
+                           <Font name="System Bold" size="12.0" />
+                        </font></Label>
+                            <Label styleClass="page-sub" text="Your gym at a glance. Keep every member moving." />
                         </VBox>
-                        <Button text="Main menu  ↗" styleClass="btn-outline" onAction="#handleShowDashboard"/>
-                        <Button text="Start transaction  ↗" styleClass="btn-primary" onAction="#handleShowPayments"/>
+                        <Button onAction="#handleShowDashboard" styleClass="btn-outline" text="Main menu  ↗" />
+                        <Button onAction="#handleShowPayments" styleClass="btn-primary" text="Start transaction  ↗" />
                     </HBox>
 
                     <!-- Banner -->
-                    <HBox styleClass="banner" prefHeight="145" minHeight="145" maxHeight="145">
-                        <VBox HBox.hgrow="ALWAYS" styleClass="banner-text" spacing="8">
-                            <Label text="YOUR FLOOR. YOUR FLOW." styleClass="eyebrow"/>
-                            <Label text="More momentum. Less admin." styleClass="banner-title"/>
-                            <Label text="Keep your members, payments, and check-ins in sync." styleClass="banner-sub"/>
+                    <HBox maxHeight="145" minHeight="145" prefHeight="145" styleClass="banner">
+                        <VBox spacing="8" styleClass="banner-text" HBox.hgrow="ALWAYS">
+                            <Label styleClass="eyebrow" text="YOUR FLOOR. YOUR FLOW." />
+                            <Label styleClass="banner-title" text="More momentum. Less admin." />
+                            <Label styleClass="banner-sub" text="Keep your members, payments, and check-ins in sync." />
                         </VBox>
                         <VBox alignment="BOTTOM_RIGHT" styleClass="banner-action">
-                            <Button text="Add member" styleClass="btn-primary" prefWidth="147"
-                                    onAction="#handleShowMembers"/>
+                            <Button onAction="#handleAddMember" prefWidth="147" styleClass="btn-primary" text="Add member" />
                         </VBox>
-                        <Region styleClass="banner-image" prefWidth="322" minWidth="322"/>
+                        <Region minWidth="322" prefWidth="322" styleClass="banner-image" />
                     </HBox>
 
                     <!-- Stat cards -->
                     <HBox spacing="24">
-                        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6">
-                            <Label text="Active members" styleClass="stat-title"/>
-                            <Label fx:id="activeMembershipsLabel" text="0" styleClass="stat-value, stat-green"/>
+                        <VBox maxWidth="Infinity" spacing="6" styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+                            <Label styleClass="stat-title" text="Active members" />
+                            <Label fx:id="activeMembershipsLabel" styleClass="stat-value, stat-green" text="0" />
                             <HBox spacing="4">
-                                <Label text="of" styleClass="stat-sub"/>
-                                <Label fx:id="totalMembersLabel" text="0" styleClass="stat-sub"/>
-                                <Label text="total members" styleClass="stat-sub"/>
+                                <Label styleClass="stat-sub" text="of" />
+                                <Label fx:id="totalMembersLabel" styleClass="stat-sub" text="0" />
+                                <Label styleClass="stat-sub" text="total members" />
                             </HBox>
                         </VBox>
-                        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6">
-                            <Label text="Check-ins today" styleClass="stat-title"/>
-                            <Label fx:id="dailyAttendanceLabel" text="0" styleClass="stat-value, stat-lilac"/>
-                            <Label text="Members through the door" styleClass="stat-sub"/>
+                        <VBox maxWidth="Infinity" spacing="6" styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+                            <Label styleClass="stat-title" text="Check-ins today" />
+                            <Label fx:id="dailyAttendanceLabel" styleClass="stat-value, stat-lilac" text="0" />
+                            <Label styleClass="stat-sub" text="Members through the door" />
                         </VBox>
-                        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6">
-                            <Label text="Payments received" styleClass="stat-title"/>
-                            <Label fx:id="totalPaymentsLabel" text="0" styleClass="stat-value, stat-green"/>
-                            <Label text="Total collected" styleClass="stat-sub"/>
+                        <VBox maxWidth="Infinity" spacing="6" styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+                            <Label styleClass="stat-title" text="Payments received" />
+                            <Label fx:id="totalPaymentsLabel" styleClass="stat-value, stat-green" text="0" />
+                            <Label styleClass="stat-sub" text="Total collected" />
                         </VBox>
-                        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="6">
-                            <Label text="Outstanding balance" styleClass="stat-title"/>
-                            <Label fx:id="outstandingBalanceLabel" text="0" styleClass="stat-value, stat-amber"/>
-                            <Label text="Keep their momentum going" styleClass="stat-sub"/>
+                        <VBox maxWidth="Infinity" spacing="6" styleClass="card, stat-card" HBox.hgrow="ALWAYS">
+                            <Label styleClass="stat-title" text="Outstanding balance" />
+                            <Label fx:id="outstandingBalanceLabel" styleClass="stat-value, stat-amber" text="0" />
+                            <Label styleClass="stat-sub" text="Keep their momentum going" />
                         </VBox>
                     </HBox>
 
                     <!-- Chart + expiring -->
                     <HBox spacing="24">
-                        <VBox styleClass="card, panel" HBox.hgrow="ALWAYS" maxWidth="Infinity" spacing="4">
-                            <Label text="Check-ins this week" styleClass="panel-title"/>
-                            <Label text="11-17 Nov 2026  ·  1,184 visits" styleClass="panel-sub"/>
+                        <VBox maxWidth="Infinity" spacing="4" styleClass="card, panel" HBox.hgrow="ALWAYS">
+                            <Label styleClass="panel-title" text="Check-ins this week" />
+                            <Label fx:id="checkInsWeekSubLabel" styleClass="panel-sub" text="Past 7 days  ·  0 visits" />
 
-                            <!-- Static sample bars; bind to real data later -->
-                            <HBox alignment="BOTTOM_CENTER" spacing="42" prefHeight="190">
-                                <padding><Insets top="16"/></padding>
+                            <HBox alignment="BOTTOM_CENTER" prefHeight="190" spacing="42">
+                                <padding><Insets top="16" /></padding>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8">
-                                    <Label text="156" styleClass="bar-value"/>
-                                    <Region styleClass="bar" prefWidth="38" prefHeight="86"/>
-                                    <Label text="Wed" styleClass="bar-day"/>
+                                    <Label fx:id="dashBarVal1" styleClass="bar-value" text="0" />
+                                    <Region fx:id="dashBar1" prefHeight="20" prefWidth="38" styleClass="bar" />
+                                    <Label fx:id="dashBarDay1" styleClass="bar-day" text="Mon" />
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8">
-                                    <Label text="172" styleClass="bar-value"/>
-                                    <Region styleClass="bar" prefWidth="38" prefHeight="95"/>
-                                    <Label text="Thu" styleClass="bar-day"/>
+                                    <Label fx:id="dashBarVal2" styleClass="bar-value" text="0" />
+                                    <Region fx:id="dashBar2" prefHeight="20" prefWidth="38" styleClass="bar" />
+                                    <Label fx:id="dashBarDay2" styleClass="bar-day" text="Tue" />
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8">
-                                    <Label text="164" styleClass="bar-value"/>
-                                    <Region styleClass="bar" prefWidth="38" prefHeight="90"/>
-                                    <Label text="Fri" styleClass="bar-day"/>
+                                    <Label fx:id="dashBarVal3" styleClass="bar-value" text="0" />
+                                    <Region fx:id="dashBar3" prefHeight="20" prefWidth="38" styleClass="bar" />
+                                    <Label fx:id="dashBarDay3" styleClass="bar-day" text="Wed" />
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8">
-                                    <Label text="201" styleClass="bar-value"/>
-                                    <Region styleClass="bar" prefWidth="38" prefHeight="111"/>
-                                    <Label text="Sat" styleClass="bar-day"/>
+                                    <Label fx:id="dashBarVal4" styleClass="bar-value" text="0" />
+                                    <Region fx:id="dashBar4" prefHeight="20" prefWidth="38" styleClass="bar" />
+                                    <Label fx:id="dashBarDay4" styleClass="bar-day" text="Thu" />
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8">
-                                    <Label text="127" styleClass="bar-value"/>
-                                    <Region styleClass="bar" prefWidth="38" prefHeight="70"/>
-                                    <Label text="Sun" styleClass="bar-day"/>
+                                    <Label fx:id="dashBarVal5" styleClass="bar-value" text="0" />
+                                    <Region fx:id="dashBar5" prefHeight="20" prefWidth="38" styleClass="bar" />
+                                    <Label fx:id="dashBarDay5" styleClass="bar-day" text="Fri" />
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8">
-                                    <Label text="178" styleClass="bar-value"/>
-                                    <Region styleClass="bar" prefWidth="38" prefHeight="98"/>
-                                    <Label text="Mon" styleClass="bar-day"/>
+                                    <Label fx:id="dashBarVal6" styleClass="bar-value" text="0" />
+                                    <Region fx:id="dashBar6" prefHeight="20" prefWidth="38" styleClass="bar" />
+                                    <Label fx:id="dashBarDay6" styleClass="bar-day" text="Sat" />
                                 </VBox>
                                 <VBox alignment="BOTTOM_CENTER" spacing="8">
-                                    <Label text="186" styleClass="bar-value"/>
-                                    <Region styleClass="bar, bar-active" prefWidth="38" prefHeight="103"/>
-                                    <Label text="Tue" styleClass="bar-day"/>
+                                    <Label fx:id="dashBarVal7" styleClass="bar-value" text="0" />
+                                    <Region fx:id="dashBar7" prefHeight="20" prefWidth="38" styleClass="bar, bar-active" />
+                                    <Label fx:id="dashBarDay7" styleClass="bar-day" text="Sun" />
                                 </VBox>
                             </HBox>
                         </VBox>
 
-                        <VBox styleClass="card, panel" prefWidth="342" minWidth="342" maxWidth="342" spacing="4">
-                            <Label text="Keep them coming back." styleClass="panel-title"/>
-                            <Label text="Memberships expiring soon" styleClass="panel-sub"/>
+                        <VBox maxWidth="342" minWidth="342" prefWidth="342" spacing="4" styleClass="card, panel">
+                            <Label styleClass="panel-title" text="Keep them coming back." />
+                            <Label styleClass="panel-sub" text="Memberships expiring soon" />
 
                             <HBox alignment="CENTER_LEFT" styleClass="list-row">
-                                <Label text="Expired memberships" styleClass="row-name"/>
-                                <Region HBox.hgrow="ALWAYS"/>
-                                <Label fx:id="expiredMembershipsLabel" text="0" styleClass="row-date-amber"/>
+                                <Label styleClass="row-name" text="Expired memberships" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label fx:id="expiredMembershipsLabel" styleClass="row-date-amber" text="0" />
                             </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="list-row">
-                                <Label text="Ethan Brooks" styleClass="row-name"/>
-                                <Region HBox.hgrow="ALWAYS"/>
-                                <Label text="20 Nov" styleClass="row-date-amber"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="list-row">
-                                <Label text="Amara Wilson" styleClass="row-name"/>
-                                <Region HBox.hgrow="ALWAYS"/>
-                                <Label text="21 Nov" styleClass="row-date-amber"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="list-row">
-                                <Label text="Daniel Kim" styleClass="row-name"/>
-                                <Region HBox.hgrow="ALWAYS"/>
-                                <Label text="22 Nov" styleClass="row-date-amber"/>
-                            </HBox>
+                            <VBox fx:id="expiringListBox" spacing="2" />
 
-                            <Region VBox.vgrow="ALWAYS"/>
-                            <Button text="View memberships" styleClass="btn-soft" maxWidth="Infinity"
-                                    onAction="#handleShowMemberships"/>
+                            <Region VBox.vgrow="ALWAYS" />
+                            <Button maxWidth="Infinity" onAction="#handleShowMemberships" styleClass="btn-soft" text="View memberships" />
                         </VBox>
                     </HBox>
 
                     <!-- On the floor -->
-                    <VBox styleClass="card, panel" spacing="10">
+                    <VBox spacing="10" styleClass="card, panel">
                         <HBox alignment="CENTER_LEFT">
-                            <Label text="On the floor" styleClass="panel-title"/>
-                            <Region HBox.hgrow="ALWAYS"/>
-                            <Button text="View attendance  ↗" styleClass="btn-soft" onAction="#handleShowAttendance"/>
+                            <Label styleClass="panel-title" text="On the floor" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button onAction="#handleShowAttendance" styleClass="btn-soft" text="View attendance  ↗" />
                         </HBox>
 
-                        <GridPane hgap="12" vgap="14">
+                        <GridPane fx:id="onFloorGrid" hgap="12" vgap="14">
                             <columnConstraints>
-                                <ColumnConstraints percentWidth="28"/>
-                                <ColumnConstraints percentWidth="16"/>
-                                <ColumnConstraints percentWidth="16"/>
-                                <ColumnConstraints percentWidth="22"/>
-                                <ColumnConstraints percentWidth="18"/>
+                                <ColumnConstraints percentWidth="28" />
+                                <ColumnConstraints percentWidth="16" />
+                                <ColumnConstraints percentWidth="16" />
+                                <ColumnConstraints percentWidth="22" />
+                                <ColumnConstraints percentWidth="18" />
                             </columnConstraints>
-
-                            <Label text="Maya Chen"  styleClass="row-name"  GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                            <Label text="PF-1042"    styleClass="row-muted" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                            <Label text="Monthly"    styleClass="row-muted" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
-                            <Label text="10:42 AM"   styleClass="row-muted" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
-                            <Label text="Access granted" styleClass="row-ok" GridPane.rowIndex="0" GridPane.columnIndex="4"/>
-
-                            <Label text="Nina Patel" styleClass="row-name"  GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                            <Label text="PF-1097"    styleClass="row-muted" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                            <Label text="Daily"      styleClass="row-muted" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
-                            <Label text="10:38 AM"   styleClass="row-muted" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
-                            <Label text="Access granted" styleClass="row-ok" GridPane.rowIndex="1" GridPane.columnIndex="4"/>
                         </GridPane>
                     </VBox>
 

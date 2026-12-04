@@ -29,6 +29,7 @@ public final class AppContext {
     private final ReportService reportService;
     private Admin currentAdmin;
     private Member selectedMember;
+    private String rememberedUsername;
 
     public AppContext(DatabaseConnection databaseConnection) {
         this.databaseConnection = Objects.requireNonNull(databaseConnection, "databaseConnection");
@@ -101,6 +102,14 @@ public final class AppContext {
 
     public void setSelectedMember(Member selectedMember) {
         this.selectedMember = selectedMember;
+    }
+
+    public String getRememberedUsername() {
+        return rememberedUsername;
+    }
+
+    public void setRememberedUsername(String rememberedUsername) {
+        this.rememberedUsername = rememberedUsername;
     }
 
     public void clearSession() {

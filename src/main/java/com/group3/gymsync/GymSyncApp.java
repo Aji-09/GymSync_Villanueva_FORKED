@@ -10,14 +10,16 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
-
+import javafx.stage.StageStyle;
 import java.io.IOException;
 import java.net.URL;
 import java.sql.SQLException;
@@ -26,9 +28,15 @@ import java.sql.SQLException;
  * JavaFX application entry point wired to {@link AppContext} and FXML views.
  */
 public class GymSyncApp extends Application {
+    public static final double DEFAULT_WINDOW_WIDTH = 1280;
+    public static final double DEFAULT_WINDOW_HEIGHT = 760;
+    private static final double MIN_WINDOW_WIDTH = 800;
+    private static final double MIN_WINDOW_HEIGHT = 600;
+
     private AppContext appContext;
     private SQLException initializationError;
     private Stage primaryStage;
+    private WindowChrome windowChrome;
 
     @Override
     public void init() {
@@ -50,12 +58,27 @@ public class GymSyncApp extends Application {
             Platform.exit();
             return;
         }
-
-        this.primaryStage = primaryStage;
-        primaryStage.setMinWidth(420);
-        primaryStage.setMinHeight(340);
+        configurePrimaryStage(primaryStage, appContext);
         navigateTo(ViewRoute.LOGIN);
         primaryStage.show();
+    }
+
+    /**
+     * Configures an undecorated primary stage with custom window controls, edge/corner resizing, and minimum dimensions.
+     */
+    public void configurePrimaryStage(Stage stage, AppContext context) {
+        this.primaryStage = stage;
+        this.appContext = context;
+        if (!stage.isShowing() && stage.getStyle() != StageStyle.UNDECORATED) {
+            stage.initStyle(StageStyle.UNDECORATED);
+        }
+        Rectangle2D visualBounds = Screen.getPrimary().getVisualBounds();
+        double minWidth = Math.min(MIN_WINDOW_WIDTH, Math.max(420, visualBounds.getWidth() - 40));
+        double minHeight = Math.min(MIN_WINDOW_HEIGHT, Math.max(340, visualBounds.getHeight() - 60));
+        stage.setResizable(true);
+        stage.setMinWidth(minWidth);
+        stage.setMinHeight(minHeight);
+        this.windowChrome = new WindowChrome(stage);
     }
 
     public void navigateTo(ViewRoute route) {
@@ -70,8 +93,7 @@ public class GymSyncApp extends Application {
             loader.setControllerFactory(this::createController);
             Parent root = loader.load();
 
-            primaryStage.setTitle(route.getWindowTitle());
-            primaryStage.setScene(new Scene(root));
+            applySceneRoot(root, route);
         } catch (IOException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("View Load Error");
@@ -119,9 +141,26 @@ public class GymSyncApp extends Application {
         VBox root = new VBox(12, welcomeLabel, pendingLabel, dbLabel, summaryLabel, logoutButton);
         root.setPadding(new Insets(24));
         root.setAlignment(Pos.CENTER_LEFT);
-        root.setPrefWidth(520);
 
+        applySceneRoot(root, route);
+    }
+
+    /**
+     * Reuses the primary scene and custom window chrome when navigating so window dimensions stay consistent across screens.
+     */
+    private void applySceneRoot(Parent root, ViewRoute route) {
         primaryStage.setTitle(route.getWindowTitle());
-        primaryStage.setScene(new Scene(root));
+        windowChrome.setContent(root, route.getWindowTitle());
+        if (primaryStage.getScene() == null) {
+            Rectangle2D visualBounds = Screen.getPrimary().getVisualBounds();
+            double initialWidth = Math.min(DEFAULT_WINDOW_WIDTH, Math.max(primaryStage.getMinWidth(), visualBounds.getWidth() - 40));
+            double initialHeight = Math.min(
+                    DEFAULT_WINDOW_HEIGHT + WindowChrome.TITLE_BAR_HEIGHT,
+                    Math.max(primaryStage.getMinHeight(), visualBounds.getHeight() - 20));
+            Scene scene = new Scene(windowChrome, initialWidth, initialHeight);
+            windowChrome.attachResizeHandlers(scene);
+            primaryStage.setScene(scene);
+            primaryStage.centerOnScreen();
+        }
     }
 }

@@ -38,6 +38,10 @@ public class LoginController extends BaseController {
     @FXML
     private Hyperlink forgotPasswordLink;
     @FXML
+    private Hyperlink privacyPolicyLink;
+    @FXML
+    private Hyperlink termsLink;
+    @FXML
     private Label errorLabel;
     @FXML
     private Button loginButton;
@@ -78,6 +82,31 @@ public class LoginController extends BaseController {
             ));
         }
 
+        if (privacyPolicyLink != null) {
+            privacyPolicyLink.setOnAction(event -> showAlert(
+                    Alert.AlertType.INFORMATION,
+                    "Privacy Policy",
+                    "GymSync Local Data Policy",
+                    "All member, membership, payment, and attendance records are stored locally in the active SQLite database."
+            ));
+        }
+
+        if (termsLink != null) {
+            termsLink.setOnAction(event -> showAlert(
+                    Alert.AlertType.INFORMATION,
+                    "Terms of Use",
+                    "GymSync Operations Terms",
+                    "Authorized administrators are responsible for verifying member access and safeguarding operational records."
+            ));
+        }
+
+        if (usernameField != null && appContext.getRememberedUsername() != null) {
+            usernameField.setText(appContext.getRememberedUsername());
+            if (rememberMeCheckBox != null) {
+                rememberMeCheckBox.setSelected(true);
+            }
+        }
+
         if (loginButton != null) {
             loginButton.setDefaultButton(true);
         }
@@ -98,6 +127,11 @@ public class LoginController extends BaseController {
             Optional<Admin> admin = authenticate(username, password);
 
             if (admin.isPresent()) {
+                if (rememberMeCheckBox != null && rememberMeCheckBox.isSelected()) {
+                    appContext.setRememberedUsername(admin.get().getUsername());
+                } else {
+                    appContext.setRememberedUsername(null);
+                }
                 setLabel(errorLabel, "");
                 navigate(ViewRoute.DASHBOARD);
             } else {

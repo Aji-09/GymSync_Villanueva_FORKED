@@ -10,6 +10,7 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -118,6 +119,8 @@ public class MemberController extends BaseController {
     @FXML
     private Button page3Btn;
     @FXML
+    private Label pageEllipsisLabel;
+    @FXML
     private Button lastPageBtn;
     @FXML
     private Button nextPageBtn;
@@ -152,6 +155,8 @@ public class MemberController extends BaseController {
     @FXML
     private Label memberIdValue;
     @FXML
+    private Label membershipPlanEyebrow;
+    @FXML
     private Label membershipPriceLabel;
     @FXML
     private Label membershipPeriodLabel;
@@ -164,6 +169,7 @@ public class MemberController extends BaseController {
 
     @FXML
     public void initialize() {
+        populateTopBarContext();
         configureLegacyControls();
         configureMembersDirectoryControls();
         handleRefresh();
@@ -221,8 +227,12 @@ public class MemberController extends BaseController {
 
     @FXML
     public void handleRefresh() {
+        populateTopBarContext();
         try {
             loadMembers();
+            if (isEditOrProfileView()) {
+                loadSelectedMemberDetails();
+            }
             setLabel(feedbackLabel, "");
         } catch (SQLException e) {
             showError(feedbackLabel, e);
@@ -295,6 +305,10 @@ public class MemberController extends BaseController {
                     readText(contactNumberField),
                     readText(emailField)
             );
+            if (statusComboBox != null && statusComboBox.getValue() != null) {
+                setMemberStatus(updated.getMemberId(), statusComboBox.getValue());
+                updated.setStatus(statusComboBox.getValue());
+            }
             appContext.setSelectedMember(updated);
             showInfo(feedbackLabel, "Saved changes for " + updated.getFullName() + ".");
             navigate(ViewRoute.MEMBER_PROFILE);
@@ -592,13 +606,17 @@ public class MemberController extends BaseController {
                     viewBtn.getStyleClass().add("row-action-btn");
                     editBtn.getStyleClass().add("row-action-btn");
                     viewBtn.setOnAction(e -> {
-                        Member m = getTableView().getItems().get(getIndex());
-                        openProfile(m);
+                        Member m = getTableRow() != null ? getTableRow().getItem() : null;
+                        if (m != null) {
+                            openProfile(m);
+                        }
                     });
                     editBtn.setOnAction(e -> {
-                        Member m = getTableView().getItems().get(getIndex());
-                        appContext.setSelectedMember(m);
-                        navigate(ViewRoute.EDIT_MEMBER);
+                        Member m = getTableRow() != null ? getTableRow().getItem() : null;
+                        if (m != null) {
+                            appContext.setSelectedMember(m);
+                            navigate(ViewRoute.EDIT_MEMBER);
+                        }
                     });
                 }
 
@@ -719,6 +737,11 @@ public class MemberController extends BaseController {
         updatePageButton(page1Btn, 1, totalPages);
         updatePageButton(page2Btn, 2, totalPages);
         updatePageButton(page3Btn, 3, totalPages);
+        if (pageEllipsisLabel != null) {
+            boolean showEllipsis = totalPages > 4;
+            pageEllipsisLabel.setVisible(showEllipsis);
+            pageEllipsisLabel.setManaged(showEllipsis);
+        }
         if (lastPageBtn != null) {
             lastPageBtn.setText(String.valueOf(totalPages));
             lastPageBtn.setVisible(totalPages > 3);
@@ -844,9 +867,10 @@ public class MemberController extends BaseController {
             setText(recordStatusField, target.getStatus());
             if (latestMembership != null) {
                 String planLabel = latestPlan != null ? latestPlan.getPlanName() : "Plan #" + latestMembership.getPlanId();
-                setLabel(currentPlanLabel, planLabel + " · " + latestMembership.getStatus());
+                String status = latestMembership.checkExpiration() ? Membership.STATUS_EXPIRED : latestMembership.getStatus();
+                setLabel(currentPlanLabel, planLabel + " · " + status);
                 setLabel(currentValidityLabel, "Valid through " + latestMembership.getEndDate());
-                setLabel(currentRateLabel, "$" + latestMembership.getTotalFee() + " total fee");
+                setLabel(currentRateLabel, "₱" + latestMembership.getTotalFee() + " total fee");
             } else {
                 setLabel(currentPlanLabel, "No membership assigned");
                 setLabel(currentValidityLabel, "Assign a plan in Memberships");
@@ -867,17 +891,36 @@ public class MemberController extends BaseController {
 
             if (latestMembership != null) {
                 boolean expired = latestMembership.checkExpiration();
-                String statusText = expired ? "Expired membership" : latestMembership.getStatus() + " membership";
-                setLabel(membershipBadgeLabel, statusText);
-                setLabel(membershipPriceLabel, "$" + latestMembership.getTotalFee());
+                String effectiveStatus = expired ? Membership.STATUS_EXPIRED : latestMembership.getStatus();
+                boolean isActiveBadge = Membership.STATUS_ACTIVE.equals(effectiveStatus);
+                setLabel(membershipBadgeLabel, effectiveStatus + " membership");
+                updateBadgeStyle(membershipBadgeLabel, isActiveBadge);
+                String eyebrowText = latestPlan != null
+                        ? latestPlan.getPlanName().toUpperCase(Locale.ROOT) + " MEMBERSHIP"
+                        : "MEMBERSHIP";
+                setLabel(membershipPlanEyebrow, eyebrowText);
+                setLabel(membershipPriceLabel, "₱" + latestMembership.getTotalFee());
                 setLabel(membershipPeriodLabel, latestMembership.getStartDate() + " – " + latestMembership.getEndDate());
             } else {
                 setLabel(membershipBadgeLabel, "No membership");
-                setLabel(membershipPriceLabel, "$0");
+                updateBadgeStyle(membershipBadgeLabel, false);
+                setLabel(membershipPlanEyebrow, "MEMBERSHIP");
+                setLabel(membershipPriceLabel, "₱0");
                 setLabel(membershipPeriodLabel, "No active plan assigned");
             }
             populateProfileHistory(target);
         }
+    }
+
+    private static void updateBadgeStyle(Label badge, boolean active) {
+        if (badge == null) {
+            return;
+        }
+        badge.getStyleClass().removeAll("badge-active", "badge-expired");
+        badge.getStyleClass().add(active ? "badge-active" : "badge-expired");
+    }
+
+    private record HistoryEntry(String sortKey, GridPane row) {
     }
 
     private void populateProfileHistory(Member member) {
@@ -885,7 +928,7 @@ public class MemberController extends BaseController {
             return;
         }
         historyListBox.getChildren().clear();
-        List<GridPane> rows = new ArrayList<>();
+        List<HistoryEntry> entries = new ArrayList<>();
         try {
             List<Attendance> attendances = appContext.getAttendanceService().getAttendanceByMember(member.getMemberId());
             for (Attendance a : attendances) {
@@ -893,33 +936,37 @@ public class MemberController extends BaseController {
                         ? "Access granted"
                         : "Denied: " + (a.getDenialReason() != null ? a.getDenialReason() : "");
                 String note = a.getCheckOut() != null ? "Checked out " + a.getCheckOut() : "Gym visit";
-                rows.add(buildHistoryRow(a.getCheckIn(), "Check-in", statusText, note,
-                        Attendance.ACCESS_GRANTED.equals(a.getAccessResult())));
+                String sortKey = a.getCheckIn() != null ? a.getCheckIn() : "";
+                entries.add(new HistoryEntry(sortKey, buildHistoryRow(a.getCheckIn(), "Check-in", statusText, note,
+                        Attendance.ACCESS_GRANTED.equals(a.getAccessResult()))));
             }
 
             List<Membership> subs = appContext.getMembershipService().getMembershipsByMember(member.getMemberId());
             for (Membership sub : subs) {
                 List<Payment> payments = appContext.getPaymentService().getPaymentsByMembership(sub.getMembershipId());
                 for (Payment p : payments) {
-                    rows.add(buildHistoryRow(p.getPaymentDate(), "Payment · " + p.getPaymentCode(),
-                            p.getStatus() + " $" + p.getAmount(), p.getPaymentMethod(),
-                            Payment.STATUS_PAID.equals(p.getStatus())));
+                    String sortKey = p.getPaymentDate() != null ? p.getPaymentDate() : "";
+                    entries.add(new HistoryEntry(sortKey, buildHistoryRow(p.getPaymentDate(),
+                            "Payment · " + p.getPaymentCode(),
+                            p.getStatus() + " ₱" + p.getAmount(), p.getPaymentMethod(),
+                            Payment.STATUS_PAID.equals(p.getStatus()))));
                 }
             }
         } catch (SQLException e) {
             showError(feedbackLabel, e);
         }
 
-        if (rows.isEmpty()) {
+        if (entries.isEmpty()) {
             Label emptyLabel = new Label("No payment or attendance history recorded yet.");
             emptyLabel.getStyleClass().add("history-note");
             historyListBox.getChildren().add(emptyLabel);
             return;
         }
 
-        for (int i = 0; i < rows.size(); i++) {
-            GridPane row = rows.get(i);
-            if (i == rows.size() - 1) {
+        entries.sort(Comparator.comparing(HistoryEntry::sortKey, Comparator.reverseOrder()));
+        for (int i = 0; i < entries.size(); i++) {
+            GridPane row = entries.get(i).row();
+            if (i == entries.size() - 1) {
                 row.getStyleClass().add("history-row-last");
             }
             historyListBox.getChildren().add(row);
@@ -945,6 +992,7 @@ public class MemberController extends BaseController {
         statusLbl.getStyleClass().add(ok ? "history-status-ok" : "history-note");
         Label noteLbl = new Label(note != null ? note : "");
         noteLbl.getStyleClass().add("history-note");
+        GridPane.setHalignment(noteLbl, HPos.RIGHT);
 
         grid.add(timeLbl, 0, 0);
         grid.add(eventLbl, 1, 0);
