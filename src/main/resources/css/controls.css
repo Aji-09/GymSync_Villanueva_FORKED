@@ -1,0 +1,288 @@
+/* ===== Shared workspace controls extending dashboard.css tokens ===== */
+
+/* Inputs & Search */
+.dark-input,
+.search-input {
+    -fx-background-color: -card-2;
+    -fx-text-fill: -text;
+    -fx-prompt-text-fill: -muted;
+    -fx-font-size: 12px;
+    -fx-pref-height: 40;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 9;
+    -fx-border-color: -line;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+}
+
+.dark-input:focused,
+.search-input:focused {
+    -fx-border-color: -accent;
+}
+
+.readonly-input {
+    -fx-background-color: #13151b;
+    -fx-text-fill: -muted;
+    -fx-border-color: -line;
+}
+
+.field-label {
+    -fx-text-fill: -text;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+/* Filter ComboBox (matches .btn-outline) */
+.filter-combo {
+    -fx-background-color: #1a1b23;
+    -fx-pref-height: 40;
+    -fx-background-radius: 9;
+    -fx-border-color: #34363f;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.filter-combo:hover {
+    -fx-background-color: #20222b;
+}
+
+.filter-combo .list-cell {
+    -fx-text-fill: -text;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-background-color: transparent;
+}
+
+.filter-combo .arrow {
+    -fx-background-color: -muted;
+}
+
+.filter-combo .list-view {
+    -fx-background-color: -card;
+    -fx-border-color: -line;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+}
+
+.filter-combo .list-view .list-cell {
+    -fx-padding: 8 12 8 12;
+}
+
+.filter-combo .list-view .list-cell:hover,
+.filter-combo .list-view .list-cell:selected {
+    -fx-background-color: #251f35;
+    -fx-text-fill: -text;
+}
+
+/* Unified Data TableView */
+.data-table {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-table-cell-border-color: -line;
+    -fx-padding: 0;
+}
+
+.data-table .column-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-pref-height: 42;
+}
+
+.data-table .column-header,
+.data-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.data-table .column-header .label {
+    -fx-text-fill: -muted;
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 12;
+}
+
+.data-table .table-row-cell {
+    -fx-background-color: -card;
+    -fx-border-color: transparent transparent -line transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.data-table .table-row-cell:hover {
+    -fx-background-color: -card-2;
+}
+
+.data-table .table-row-cell:selected {
+    -fx-background-color: #251f35;
+}
+
+.data-table .table-cell {
+    -fx-text-fill: -text;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 12 0 12;
+}
+
+.data-table .placeholder .label {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+}
+
+.data-table .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.data-table .scroll-bar .thumb {
+    -fx-background-color: #2a2c35;
+    -fx-background-radius: 6;
+}
+
+/* Cell Variants & Status Pills */
+.member-name-cell {
+    -fx-text-fill: -text;
+    -fx-font-weight: 600;
+}
+
+.payment-id-cell {
+    -fx-text-fill: -accent;
+    -fx-font-weight: 600;
+}
+
+.muted-cell {
+    -fx-text-fill: -muted;
+}
+
+.status-paid-cell,
+.access-granted-cell,
+.status-active {
+    -fx-text-fill: -green;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.status-pending-cell,
+.access-denied-cell,
+.status-expiring {
+    -fx-text-fill: -amber;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.status-expired {
+    -fx-text-fill: #e58c96;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.badge-active {
+    -fx-background-color: #182921;
+    -fx-text-fill: -green;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 6;
+}
+
+.badge-expired {
+    -fx-background-color: #2b2317;
+    -fx-text-fill: -amber;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 6;
+}
+
+/* Table Row Actions */
+.row-action-btn,
+.row-action-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: -accent;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 4 8 4 8;
+    -fx-cursor: hand;
+}
+
+.row-action-btn:hover,
+.row-action-link:hover {
+    -fx-text-fill: -accent-hover;
+    -fx-underline: true;
+}
+
+/* Pagination */
+.pagination-bar {
+    -fx-background-color: -card;
+    -fx-background-radius: 0 0 16 16;
+}
+
+.pagination-info {
+    -fx-text-fill: -muted;
+    -fx-font-size: 11px;
+}
+
+.page-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+    -fx-min-width: 28;
+    -fx-pref-height: 28;
+    -fx-padding: 0 6 0 6;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+}
+
+.page-btn:hover {
+    -fx-background-color: -card-2;
+    -fx-text-fill: -text;
+}
+
+.page-btn-active,
+.page-btn-active:hover {
+    -fx-background-color: -accent;
+    -fx-text-fill: -on-accent;
+    -fx-font-weight: 700;
+}
+
+.page-ellipsis {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+    -fx-padding: 0 4 0 4;
+}
+
+/* Dividers & Footnotes */
+.card-divider {
+    -fx-background-color: -line;
+}
+
+.helper-note {
+    -fx-text-fill: -muted;
+    -fx-font-size: 11px;
+}
+
+.feedback-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+/* Highlighted accent card (matches dashboard .banner) */
+.accent-card {
+    -fx-background-color: #211c30;
+    -fx-background-radius: 16;
+}
+
+/* Danger button (MemberProfile delete) */
+.btn-danger {
+    -fx-background-color: #24171d;
+    -fx-text-fill: #e58c96;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 11 18 11 18;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #301d25;
+}
